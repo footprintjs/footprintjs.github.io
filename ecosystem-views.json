@@ -699,7 +699,8 @@
         }
       },
       "ring": "default",
-      "short": "footprintjs"
+      "short": "footprintjs",
+      "short_line": "Build an app as a flow. Each run is recorded."
     },
     {
       "id": "foottrace",
@@ -708,6 +709,11 @@
       "group": "foundations",
       "icon": "trace",
       "links": [
+        {
+          "href": "https://footprintjs.github.io/foottrace/",
+          "productLabel": "See it in action",
+          "technicalLabel": "Docs"
+        },
         {
           "href": "https://github.com/footprintjs/foottrace",
           "productLabel": "GitHub",
@@ -738,7 +744,8 @@
         }
       },
       "ring": "read",
-      "short": "Foottrace"
+      "short": "Foottrace",
+      "short_line": "Read a record: walk back, go back in time, find the gaps."
     },
     {
       "id": "agentfootprint",
@@ -781,7 +788,8 @@
         }
       },
       "ring": "default",
-      "short": "Agent"
+      "short": "Agent",
+      "short_line": "Build an AI agent, and check its words against its record."
     },
     {
       "id": "blueprint",
@@ -815,7 +823,8 @@
         }
       },
       "ring": "default",
-      "short": "Blueprint"
+      "short": "Blueprint",
+      "short_line": "Ready-made parts for a platform, built on footprintjs."
     },
     {
       "id": "smallbusiness",
@@ -849,7 +858,8 @@
         }
       },
       "ring": "default",
-      "short": "Shop"
+      "short": "Shop",
+      "short_line": "Shop workflows you can set up for your own shop."
     },
     {
       "id": "storyreel",
@@ -888,14 +898,14 @@
         }
       },
       "ring": "default",
-      "short": "Reel"
+      "short": "Reel",
+      "short_line": "Make a film from a script and a recipe."
     },
     {
       "id": "hcifootprint",
       "name": "HACI Footprint",
       "packageName": "hcifootprint",
       "group": "frameworks",
-      "status": "beta",
       "icon": "pointer",
       "links": [
         {
@@ -938,18 +948,28 @@
         }
       },
       "ring": "code",
-      "short": "HACI"
+      "short": "HACI",
+      "short_line": "Let an agent use your app, with your rules in charge."
     },
     {
       "id": "vizfootprint",
       "name": "VizFootprint",
       "group": "frameworks",
       "icon": "branchchart",
-      "status": "alpha",
       "links": [
         {
+          "href": "https://footprintjs.github.io/vizfootprint/",
+          "productLabel": "See it in action",
+          "technicalLabel": "Docs"
+        },
+        {
+          "href": "https://footprintjs.github.io/vizfootprint-demos/",
+          "productLabel": "Live demos",
+          "technicalLabel": "Live demos"
+        },
+        {
           "href": "https://github.com/footprintjs/vizfootprint",
-          "productLabel": "Explore the project",
+          "productLabel": "GitHub",
           "technicalLabel": "Source"
         },
         {
@@ -976,7 +996,8 @@
         }
       },
       "ring": "code",
-      "short": "Viz"
+      "short": "Viz",
+      "short_line": "Charts that people and agents work on together."
     },
     {
       "id": "footprintjs-ml",
@@ -985,6 +1006,11 @@
       "status": "beta",
       "icon": "neuron",
       "links": [
+        {
+          "href": "https://footprintjs.github.io/footprintjs-ml/",
+          "productLabel": "See the story",
+          "technicalLabel": "Visual story"
+        },
         {
           "href": "https://github.com/footprintjs/footprintjs-ml/blob/main/QUICKSTART.md",
           "productLabel": "Quickstart",
@@ -1014,7 +1040,8 @@
         }
       },
       "ring": "hybrid",
-      "short": "ML"
+      "short": "ML",
+      "short_line": "Keep the evidence behind the release of a model. Your trainer stays yours."
     },
     {
       "id": "datapipeline",
@@ -1048,7 +1075,8 @@
         }
       },
       "ring": "code",
-      "short": "Datapipeline"
+      "short": "Datapipeline",
+      "short_line": "Collect data, and keep how each result was made."
     },
     {
       "id": "explainable-ui",
@@ -1092,7 +1120,8 @@
         }
       },
       "ring": "read",
-      "short": "Flow"
+      "short": "Flow",
+      "short_line": "A recorded run as a flowchart, step by step."
     },
     {
       "id": "lens",
@@ -1131,7 +1160,8 @@
         }
       },
       "ring": "read",
-      "short": "Why"
+      "short": "Why",
+      "short_line": "A recorded agent run, grouped by its reasons."
     },
     {
       "id": "thinking-ui",
@@ -1175,7 +1205,8 @@
         }
       },
       "ring": "read",
-      "short": "Story"
+      "short": "Story",
+      "short_line": "A recorded agent run, told as a story."
     },
     {
       "id": "storydeck",
@@ -1184,6 +1215,11 @@
       "group": "more",
       "icon": "slides",
       "links": [
+        {
+          "href": "https://footprintjs.github.io/storydeck/",
+          "productLabel": "See the demo",
+          "technicalLabel": "Demo"
+        },
         {
           "href": "https://github.com/footprintjs/storydeck",
           "productLabel": "GitHub",
@@ -1212,7 +1248,8 @@
           "title": "Present the same material in several formats",
           "description": "Use one structured source for reading, scrolling and presenting. Choose whether your application needs the optional FootPrint integration."
         }
-      }
+      },
+      "short_line": "One text as an article, a scrolling story or slides."
     },
     {
       "id": "contextfootprint",
@@ -1249,7 +1286,8 @@
           "title": "Find where your sources disagree",
           "description": "Compares the statements you supply and flags conflicts. It does not decide which one is true."
         }
-      }
+      },
+      "short_line": "Find claims in your context that contradict each other."
     }
   ],
   "groupCategory": {
@@ -1262,35 +1300,72 @@
   "faq": [
     {
       "q": "What is footprintjs?",
-      "a": "footprintjs is a family of open source TypeScript libraries for execution provenance. Recorders capture the steps, tracked state and decisions behind a result as connected notes, so people and coding agents can walk back from it, replay it and audit it."
+      "a": "footprintjs is a family of open-source TypeScript libraries for execution provenance. While an app or an AI agent runs, they keep a record of the steps, the data and the decisions, so people and coding agents can walk back from a result to what is behind it."
     },
     {
       "q": "What is execution provenance?",
-      "a": "It is a record of how a result was produced: which steps ran, what they read and wrote, and which decisions they took, joined by the edges between them. Logs give you facts. Provenance also gives you the links between them."
+      "a": "A record of how a result came to be: which steps ran, what they read and wrote, which way they decided, and how these things hang together."
     },
     {
       "q": "How is this different from logs and traces?",
-      "a": "Logs record messages, and traces record order. A footprintjs record also keeps the decisions and the data behind them, so you can follow one result back through its dependencies instead of searching everything."
+      "a": "Logs keep messages. Traces keep the order of calls. A footprintjs record also keeps what each step read and wrote, and why it decided the way it did. So you can follow one result back, and leave the rest aside."
     },
     {
-      "q": "How do I debug why an AI agent gave an answer?",
-      "a": "Build the agent with AgentFootprint, which records its context, tool calls, model calls and decisions as it runs. Start at the answer and follow the recorded evidence backward, or inspect the run in Why Lens. An LLM can explain those findings, but it does not invent the history."
+      "q": "How do I find out why an AI agent gave an answer?",
+      "a": "Build the agent with AgentFootprint. It records what the model was shown, which tools ran and what they gave back. Start at the answer and walk back, or look at the run in Why Lens. An LLM can put the findings into words, but it does not write the record."
     },
     {
-      "q": "Do I have to rewrite my app to use it?",
-      "a": "No. Software built in the pattern is stitched by default. For what you cannot rebuild, you stitch in code: HACI Footprint and VizFootprint bind a framework's events into actions, Datapipeline does the same at the collector level, and footprintjs-ml coordinates workflows around your existing trainer."
+      "q": "Do I have to rewrite my app?",
+      "a": "No. A new app can be built as a flow from the start, and then the record comes with it. For what is already there you connect the parts: HACI Footprint for a web app, VizFootprint for charts, Datapipeline for collectors, footprintjs-ml around your own trainer."
     },
     {
-      "q": "What happens when a link in the record is missing?",
-      "a": "It stays a labelled gap with a reason, such as not-collected or no-match. When backward evidence is incomplete, Foottrace withholds the root cause and reports its gaps instead of guessing."
+      "q": "What if something was not recorded?",
+      "a": "Then the record says so. A gap stays a gap, with its reason. Foottrace marks an answer as incomplete, and does not fill the gap with a guess."
     },
     {
-      "q": "Does recording need an LLM?",
-      "a": "No. An ordinary application can keep an execution record without an LLM. You enable the recorders you need before the run."
+      "q": "Do I need an AI model for this?",
+      "a": "No. An ordinary app keeps its record without one. You choose what is recorded before the run."
     },
     {
-      "q": "Can the record be used as an audit trail?",
-      "a": "Yes, as a side effect. The same record that lets you walk back and replay gives security monitoring a trail to read. It is evidence of what was observed. It does not by itself prove correctness, compliance or the cause of an outside event."
+      "q": "Can I use the record for an audit?",
+      "a": "It can be a source for one. It shows what was observed. By itself it does not prove that a result is correct, that a rule was met, or what caused something outside the app."
+    }
+  ],
+  "family": [
+    {
+      "title": "Build with a record",
+      "ids": [
+        "footprintjs",
+        "agentfootprint",
+        "blueprint",
+        "smallbusiness"
+      ]
+    },
+    {
+      "title": "Connect what you already have",
+      "ids": [
+        "hcifootprint",
+        "vizfootprint",
+        "datapipeline",
+        "footprintjs-ml"
+      ]
+    },
+    {
+      "title": "Read and check",
+      "ids": [
+        "foottrace",
+        "explainable-ui",
+        "lens",
+        "thinking-ui",
+        "contextfootprint"
+      ]
+    },
+    {
+      "title": "Tell the story",
+      "ids": [
+        "storyreel",
+        "storydeck"
+      ]
     }
   ]
 }

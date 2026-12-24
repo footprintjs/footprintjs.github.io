@@ -1,0 +1,23 @@
+{
+  "madeBy": "record/refund.mjs",
+  "ran": [
+    "asked",
+    "find",
+    "points",
+    "rule",
+    "no"
+  ],
+  "state": {
+    "order": "A-17",
+    "daysAgo": 45,
+    "points": 120,
+    "answer": "No refund"
+  },
+  "says": "SLICE for 'answer' — reads via: custom-fn\nSay no (no#4) [wrote: answer]\n  Within 30 days? (rule#3) ← [control]\n    Find the order (find#1) ← via daysAgo [wrote: daysAgo]\n      ⚠ also consumed args — slice may be incomplete here\n      Refund asked (asked#0) ← via order [wrote: order]\n        ⚠ also consumed args — slice may be incomplete here",
+  "behindTheAnswer": [
+    "no",
+    "rule",
+    "find",
+    "asked"
+  ]
+}

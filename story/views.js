@@ -325,7 +325,7 @@
     edge();
   }
 
-  fetch('./ecosystem-views.json', { cache: 'no-cache' })
+  fetch('/ecosystem-views.json', { cache: 'no-cache' })
     .then(function (response) {
       if (!response.ok) throw new Error('Unable to load ecosystem-views.json');
       return response.json();

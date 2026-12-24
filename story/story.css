@@ -11,7 +11,7 @@
   --chip: #f4f3ee;
   --fg: #18181b;
   --fg-muted: #55585f;
-  --fg-faint: #898c93;
+  --fg-faint: #6a6d75;
   --border: #e7e5df;
   --border-strong: #d6d5d0;
   --yellow: #ffc700;
@@ -59,7 +59,7 @@ html.dark {
   --chip: #1c1f26;
   --fg: #fafafa;
   --fg-muted: #a7a8ad;
-  --fg-faint: #75777f;
+  --fg-faint: #8e9099;
   --border: #262628;
   --border-strong: #3a3a3d;
   --yellow-ink: #ffd84d;
@@ -707,3 +707,7 @@ details[open] .lib-more::after { transform: rotate(0); }
   .loop-comet { stroke-dasharray: none; }
   .loop-word:first-child { opacity: 1; }
 }
+
+/* small green words on a light ground */
+html:not(.dark) :is(.hd-word em, [data-category='read'] .libs-cat-title) { color: #237a16; }
+html:not(.dark) [data-category='default'] .libs-cat-title { color: #0a7468; }

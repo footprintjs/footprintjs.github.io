@@ -1,0 +1,31 @@
+/* The page works without this file. It plays the pictures, switches light and dark, and copies the note for an agent. */
+import { playPictures } from './assets/pictures/play.js';
+
+playPictures();
+
+const page = document.documentElement;
+document.getElementById('theme').addEventListener('click', () => {
+  const dark = page.dataset.theme ? page.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+  page.dataset.theme = dark ? 'light' : 'dark';
+  try { localStorage.setItem('theme', page.dataset.theme); } catch { /* the choice lasts for this visit */ }
+});
+
+/* What is copied says what the libraries are and where to read more. It gives the agent no orders. */
+const NOTE = [
+  'footprintjs is a family of open-source TypeScript libraries for execution provenance.',
+  'They keep a record of the steps, data and decisions behind a result, so people and coding agents can walk back from it.',
+  'A record is evidence to look into. By itself it does not prove that a result is correct, or what caused something outside the app.',
+  '',
+  'List of the libraries, written for coding agents: https://footprintjs.github.io/llms.txt',
+  'Quick start: https://footprintjs.github.io/footPrint/getting-started/quick-start/',
+  'Source: https://github.com/footprintjs',
+].join('\n');
+const share = document.getElementById('share-agent');
+if (navigator.clipboard) share.addEventListener('click', (event) => {
+  event.preventDefault();
+  navigator.clipboard.writeText(NOTE).then(() => {
+    const before = share.textContent;
+    share.textContent = 'Copied. Paste it to your agent';
+    setTimeout(() => { share.textContent = before; }, 2600);
+  }, () => { location.href = share.href; });
+});
