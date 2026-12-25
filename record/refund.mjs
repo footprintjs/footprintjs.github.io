@@ -12,12 +12,12 @@ const chart = flowChart('Refund asked', (scope) => {
   const { asksFor } = scope.$getArgs();
   scope.order = asksFor;
 }, 'asked')
-  .addFunction('Find the order', (scope) => {
+  .addFunction('Find order', (scope) => {
     const { today } = scope.$getArgs();
     scope.daysAgo = Math.round((Date.parse(today) - Date.parse(ORDERS[scope.order].bought)) / DAY);
   }, 'find')
   .addFunction('Count points', (scope) => { scope.points = ORDERS[scope.order].points; }, 'points')
-  .addDeciderFunction('Within 30 days?', (scope) => decide(scope, [
+  .addDeciderFunction('In time?', (scope) => decide(scope, [
     { when: { daysAgo: { lte: 30 } }, then: 'pay', label: 'Within 30 days' },
   ], 'no'), 'rule')
   .addFunctionBranch('pay', 'Pay back', (scope) => { scope.answer = 'Refund sent'; })

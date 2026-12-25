@@ -8,7 +8,7 @@ const text = (data, page) => `# footprintjs
 
 While an app or an AI agent runs, the record keeps which steps ran, what they read and wrote, and how they decided. From a result you can walk back to the steps behind it, and leave the rest aside. A new app or agent can be built as a flow, and then the record comes with it. A web app, charts, collectors or a trainer that are already there get connected in code.
 
-What it does not promise: a record is evidence of what was observed. By itself it does not prove that a result is correct, that a rule was met, or what caused something outside the app. What was not recorded stays unknown and is named as a gap. What is captured, and the format, differ by library. No saving of tokens, time or money is claimed.
+What it does not promise: a record is evidence of what was observed. By itself it does not prove that a result is correct, that a rule was met, or what caused something outside the app. What was not recorded stays unknown. Gaps that the record can see are named; what a step used without the record noticing leaves no mark. What is captured, and the format, differ by library. No saving of tokens, time or money is claimed for keeping a record.
 
 ${data.family.map(({ title, ids }) => `## ${title}
 

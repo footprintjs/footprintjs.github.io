@@ -799,6 +799,11 @@
       "icon": "blueprint",
       "links": [
         {
+          "href": "https://github.com/footprintjs/footprint-blueprint",
+          "productLabel": "GitHub",
+          "technicalLabel": "Source"
+        },
+        {
           "href": "https://www.npmjs.com/package/footprint-blueprint",
           "productLabel": "npm",
           "technicalLabel": "npm",
@@ -833,6 +838,11 @@
       "group": "own",
       "icon": "shop",
       "links": [
+        {
+          "href": "https://github.com/footprintjs/smallbusiness-footprint",
+          "productLabel": "GitHub",
+          "technicalLabel": "Source"
+        },
         {
           "href": "https://www.npmjs.com/package/smallbusiness-footprint",
           "productLabel": "npm",
@@ -982,7 +992,7 @@
         "product": {
           "tag": "accountable exploration",
           "title": "Preserve recorded exploration paths",
-          "description": "Keep supported human and agent branches of an analysis, compare paths and replay retained findings. Recording settings and declared statistical obligations still matter."
+          "description": "Keep supported human and agent branches of an analysis, compare paths and replay retained findings. Recording settings and declared statistical obligations still matter. No npm release yet: install it from GitHub."
         },
         "technical": {
           "tag": "foottrail provenance",
@@ -1050,6 +1060,11 @@
       "group": "collectors",
       "icon": "pipe",
       "links": [
+        {
+          "href": "https://github.com/footprintjs/footprintjs-datapipeline",
+          "productLabel": "GitHub",
+          "technicalLabel": "Source"
+        },
         {
           "href": "https://www.npmjs.com/package/footprintjs-datapipeline",
           "productLabel": "npm",
@@ -1236,17 +1251,17 @@
         "product": {
           "tag": "structured content",
           "title": "One story, several ways to read it",
-          "description": "Turn structured content into an article, a scrolling story or a presentation. FootPrint integration is optional."
+          "description": "Turn structured content into an article, a scrolling story or a presentation. It is built with footprintjs."
         },
         "technical": {
           "tag": "content views",
           "title": "One content model, multiple presentations",
-          "description": "Article, scrollytelling and deck views from structured content. The published package declares FootPrint as an optional peer, not an AgentFootprint dependency."
+          "description": "Article, scrollytelling and deck views from structured content. The published package uses FootPrint and Foottrace. It does not need AgentFootprint."
         },
         "business": {
           "tag": "reusable content",
           "title": "Present the same material in several formats",
-          "description": "Use one structured source for reading, scrolling and presenting. Choose whether your application needs the optional FootPrint integration."
+          "description": "Use one structured source for reading, scrolling and presenting."
         }
       },
       "short_line": "One text as an article, a scrolling story or slides."
@@ -1320,7 +1335,7 @@
     },
     {
       "q": "What if something was not recorded?",
-      "a": "Then the record says so. A gap stays a gap, with its reason. Foottrace marks an answer as incomplete, and does not fill the gap with a guess."
+      "a": "Where the record can see a gap, it says so, and Foottrace marks the answer as incomplete there. It does not fill the gap with a guess. Something that a step used without the record noticing leaves no mark."
     },
     {
       "q": "Do I need an AI model for this?",

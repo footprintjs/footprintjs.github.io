@@ -103,6 +103,7 @@ main > section:not(.hero) { padding-block: clamp(3.25rem, 7.5vw, 6rem); }
 .play { display: inline-flex; align-items: center; gap: 0.6rem; min-height: 2.75rem; padding: 0.4rem 1rem; border: 1.5px solid var(--line); border-radius: 0.6rem; background: var(--card); color: inherit; font: inherit; font-weight: 550; cursor: pointer; }
 .play[hidden] { display: none; }
 .play i { width: 0.75rem; height: 0.85rem; border-inline: 0.27rem solid currentColor; }
+.run .play { margin: 0 0 0.6rem; border-color: rgb(255 255 255 / 0.45); background: none; font-size: 0.95rem; }
 .play[data-state='paused'] i { width: 0; border-block: 0.45rem solid transparent; border-inline: 0.75rem solid currentColor; border-right: 0; }
 
 /* three ways to look */

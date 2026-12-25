@@ -6,6 +6,8 @@ playPictures();
 const page = document.documentElement;
 // a reader who asked for less motion keeps all the words of the first picture
 if (!matchMedia('(prefers-reduced-motion: reduce)').matches) page.classList.add('moves');
+// and so does one who stops the pictures
+for (const button of document.querySelectorAll('[data-play-pictures]')) button.addEventListener('click', () => page.classList.toggle('moves', button.dataset.state === 'playing'));
 document.getElementById('theme').addEventListener('click', () => {
   const dark = page.dataset.theme ? page.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
   page.dataset.theme = dark ? 'light' : 'dark';

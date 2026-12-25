@@ -34,10 +34,10 @@ const frames = (sheet) => `<script type="application/json" data-frames>${sheet.d
 const told = universe();
 const runSheet = told.sheet;
 const TURNS = [
-  ['Logs are a pile.', 'Many lines, and nothing says which belong together.'],
+  ['Logs are a pile.', 'Many lines, and often nothing says which belong together.'],
   ['A flow gives each line its place.', 'You decide the steps. The run leaves footprints on them.'],
   ['Ask why, and walk back.', 'Only the steps behind the answer light up. The points played no part.'],
-  ['One pattern. A family around it.', 'The libraries build on the flow, or read what it leaves.'],
+  ['One pattern. A family around it.', 'These libraries build on the flow, or read what it leaves.'],
 ];
 const turns = TURNS.map(([title, text], i) => {
   const from = told.turns[i];
@@ -52,8 +52,9 @@ const turns = TURNS.map(([title, text], i) => {
 }).join('');
 const run = `<figure class="run" data-picture style="${colours(told.picture)}">
             <div class="picture">${drawnAs(told.drawn, told.picture, 'Loose lines of a log become a flow of six steps. A refund is asked for. The order is 45 days old, the limit is 30, and the answer is: no refund. A person asks why. The steps behind the answer light up in green: say no, in time, find order, refund asked. Count points stays dark. Then the flow becomes small and is the middle, and the libraries go around it.')}</div>
+            <button type="button" class="play" data-play-pictures hidden><i aria-hidden="true"></i><span>Pause the pictures</span></button>
             <ol class="turns">${turns}</ol>
-            <details class="says"><summary>This is a real run. See what the library prints.</summary><pre tabindex="0">${esc(told.says)}</pre><p>The lines with ⚠ say that a step also used something from outside the record. <a href="https://github.com/footprintjs/footprintjs.github.io/blob/main/record/refund.mjs">The code of this run</a></p></details>
+            <details class="says"><summary>This is a real run. See what the library prints.</summary><pre tabindex="0">${esc(told.says)}</pre><p>The lines with ⚠ say that a step also used something from outside the record, so the way back may be incomplete there. The table with the orders is outside too, and the library does not notice that. <a href="https://github.com/footprintjs/footprintjs.github.io/blob/main/record/refund.mjs">The code of this run</a></p></details>
             ${frames(runSheet)}
           </figure>`;
 

@@ -1,7 +1,7 @@
 /* What must stay true of the finished page. Run it with:  npm test */
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 
@@ -16,7 +16,10 @@ const words = (page) => page.replace(/<(script|style)[\s\S]*?<\/\1>/g, ' ').repl
 test('the finished files are what the build makes from their sources', () => {
   const before = MADE.map(read);
   execFileSync(process.execPath, ['--no-warnings', 'scripts/build.mjs'], { cwd: root });
-  MADE.forEach((path, i) => assert.equal(read(path), before[i], `${path} is out of date: run "npm run build"`));
+  const made = MADE.map(read);
+  // the test repairs nothing: what was out of date stays so until somebody builds it
+  MADE.forEach((path, i) => { if (made[i] !== before[i]) writeFileSync(root + path, before[i]); });
+  MADE.forEach((path, i) => assert.equal(made[i], before[i], `${path} is out of date: run "npm run build"`));
 });
 
 test('the run on the page is the recorded run', () => {
