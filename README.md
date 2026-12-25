@@ -21,7 +21,7 @@ The home page is built round one idea. A record is notes with edges between them
 
 Either way you get a stitched record you can walk back and replay. A side effect is an audit trail for security monitoring. Default stitching can still have gaps, and record formats and capture limits differ by library.
 
-The top of the home page ends with a solar system: the flowchart pattern is the middle, and seven of the libraries go around it. Smallbusiness is the moon of Blueprint, because it is built on it. `pictures/planets.ts` draws what stands on each planet. The last shot of the film draws all of them, and there the rings carry the two categories.
+The story at the top of the home page ends with the family: roads lead from the flowchart pattern to seven of the libraries, and Smallbusiness stands next to Blueprint, because it is built on it. In the drawn picture they go around the pattern like planets, and `pictures/planets.ts` draws what stands on each. The last shot of the film draws all of them, and there the rings carry the two categories.
 
 ## Libraries
 
