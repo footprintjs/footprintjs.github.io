@@ -10,5 +10,5 @@ export const WORLDS = {
   foottrace: { near: '#3c5fae', far: '#0d1a44', top: '#7f9fe0', left: '#2a4688', right: '#4b6ebd', edge: '#dbe6ff' },
   stories: { near: '#9a2a63', far: '#350a22', top: '#c94a86', left: '#641a40', right: '#8e2c5e', edge: '#ffb3d6' },
   blueprint: { near: '#11699a', far: '#052436', top: '#2f8dbd', left: '#0c4869', right: '#17648c', edge: '#b5e4ff' },
-  smallbusiness: { near: '#2f7a3b', far: '#0b2a13', top: '#4f9f55', left: '#1f5429', right: '#34783c', edge: '#c9f5c4' },
+  smallbusiness: { near: '#fffaf6', far: '#fbe6e0', top: '#f4c9c7', left: '#cc9293', right: '#dfadac', edge: '#fff6f3' },
 } as const satisfies Record<string, World>;

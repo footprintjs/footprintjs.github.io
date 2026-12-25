@@ -20,7 +20,7 @@ export function log(follow: Follow, { comes, tears, flies, from, steps, wrote }:
     const text = wrote[step]!;
     const wide = text.length * 7.300 + 20;
     const [tx, ty] = steps[step]!;
-    return moving(follow(new Track({ o: 0, x, y: y + 10 }).to(comes + 1 + i * 0.25, 0.3, { o: 1, y }, 'out').to(flies + i * 0.14, 0.6, { x: tx, y: ty, s: 0.55 }).to(flies + 0.55 + i * 0.14, 0.15, { o: 0 })), `${box(-wide / 2, -11, wide, 22, '#d9f7e6', 4, ' stroke="#0a111d" stroke-opacity=".25"')}<text class="told mono" y="4">${text}</text>`);
+    return moving(follow(new Track({ o: 0, x, y: y + 10 }).to(comes + 1 + i * 0.25, 0.3, { o: 1, y }, 'out').to(flies + i * 0.14, 0.6, { x: tx, y: ty, s: 0.55 }).to(flies + 0.55 + i * 0.14, 0.15, { o: 0 })), `${box(-wide / 2, -11, wide, 22, '#ffe7e1', 4, ' stroke="#0a111d" stroke-opacity=".25"')}<text class="told mono" y="4">${text}</text>`);
   }).join('');
   return `${moving(follow(grows), half('log-left', `M0 0${EDGE}L0 300Z`, -260, -7) + half('log-right', `M400 0${EDGE}L400 300Z`, 260, 7))}${at(0, 0, lines)}`;
 }

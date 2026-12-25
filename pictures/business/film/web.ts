@@ -20,6 +20,6 @@ export function order(follow: Follow, { comes, taps, paid, stuck }: Readonly<Rec
   const row = (y: number, name: string, end: string) => `<text class="told big" x="-78" y="${y + 5}" style="text-anchor:start">${name}</text>${at(92, y, end)}`;
   const shakes = new Track();
   for (const [i, x] of [6, -6, 4, -3, 0].entries()) shakes.to(stuck + i * 0.07, 0.07, { x });
-  const slip = `<g ${follow(shakes)}>${box(-150, -74, 300, 148, '#fff', 14, ` stroke="${ROSE}" stroke-opacity=".35" stroke-width="2"`)}${at(-112, -34, dress(DRESSES[1]), 1.05)}<text class="told serif small" x="-78" y="-42" style="text-anchor:start">One dress, $52</text>${row(-10, 'Paid', pops(paid, pill('yes', '#1f8a5b')))}${row(34, 'On its way', pops(stuck, pill('stuck', '#c93a2c')))}</g>`;
+  const slip = `<g ${follow(shakes)}>${box(-150, -74, 300, 148, '#fff', 14, ` stroke="${ROSE}" stroke-opacity=".35" stroke-width="2"`)}${at(-112, -34, dress(DRESSES[1]), 1.05)}<text class="told serif small" x="-78" y="-42" style="text-anchor:start">One dress, $52</text>${row(-10, 'Paid', pops(paid, pill('yes', '#437b60')))}${row(34, 'On its way', pops(stuck, pill('stuck', '#c93a2c')))}</g>`;
   return `${press}${hand}<g transform="translate(200 172)"><g ${follow(new Track({ o: 0, y: 40 }).to(taps + 0.45, 0.4, { o: 1, y: 0 }, 'out'))}>${slip}</g></g>`;
 }

@@ -1,0 +1,35 @@
+
+/* Smallbusiness is the light one of the family: cream and blush, warm brown letters, dusty rose. The class is on the body. */
+.smallbusiness {
+  --gold: #a54c5b; --warm: #3d2c2c; --mild: #654d4a;
+  --paper: light-dark(#fffaf7, #0b0d16); --band: light-dark(#fcf0ec, #10131f); --line: light-dark(#eed8d3, #2b3044);
+}
+.smallbusiness :is(.button.main, .skip) { color: #fff; }
+.smallbusiness .hero { background: radial-gradient(60rem 44rem at 74% 42%, var(--near), transparent 75%), var(--far); color: var(--warm); }
+.smallbusiness .hero.again { background: linear-gradient(#fff7f3, #fdeee9); border-top-color: #f0d0cb; }
+.smallbusiness .hero :is(.lead, .says, .acts span) { color: var(--mild); }
+.smallbusiness :is(.says, .start) pre { background: #33262a; }
+.smallbusiness .which { border-color: #c99a98; }
+.smallbusiness .stage .play { border-color: #a06a69; }
+.smallbusiness .deal .card { border-color: transparent; border-left-color: var(--tone); background: #33262a; box-shadow: 0 0.4rem 1.1rem rgb(120 60 60 / 0.16); }
+.smallbusiness .deal .what { color: #dccfcf; }
+.smallbusiness .deal code { color: #c9b8b8; }
+.smallbusiness .end { color: var(--warm); }
+.smallbusiness .end .made { color: var(--mild); }
+.smallbusiness .end .name { color: inherit; }
+
+/* the marks of the pictures, which elsewhere stand on a dark ground */
+.smallbusiness #lines path { stroke: #b56a72; stroke-opacity: 0.17; }
+.smallbusiness .picture .shade { fill: rgb(130 70 70 / 0.2); }
+.smallbusiness .picture .way { stroke: rgb(190 120 122 / 0.24); }
+.smallbusiness .picture .name:not(.dark) { fill: #4a2a2f; }
+.smallbusiness .picture .foot { fill: #a04a5a; }
+.smallbusiness .picture .who { fill: #4a2a2f; stroke: #fff6f2; }
+.smallbusiness .picture .found { fill: #a8dbbd; stroke: #f1fff6; }
+.smallbusiness .picture .thread { stroke: #58a981; }
+.smallbusiness .picture .sign path { stroke: #b98a89; }
+.smallbusiness .picture .sign rect { fill: #fff; stroke: #dcb0ae; }
+.smallbusiness .picture .sign.yes rect { fill: #bfe8cf; stroke: #7dbd98; }
+.smallbusiness .picture .sign.no rect { fill: #ffc4a3; stroke: #e39a73; }
+.smallbusiness .picture .sign.why rect { fill: #ffdf8e; stroke: #d9af45; }
+.smallbusiness .picture .sign text { fill: #3d2c2c; }

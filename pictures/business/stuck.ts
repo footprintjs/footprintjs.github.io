@@ -8,7 +8,7 @@ import { Scene, seen, stay, type At, type Block } from '../kit/iso.ts';
 import { Track } from '../kit/track.ts';
 import { WORLDS } from '../worlds.ts';
 import type { Told } from './plan.ts';
-import { flight, shop, van } from './street.ts';
+import { flight, shop, van, YOURS } from './street.ts';
 
 interface Kept {
   readonly ran: readonly string[]; readonly prices: number; readonly status: string; readonly back: { readonly nodes: Readonly<Record<string, { readonly stageId: string }>> };
@@ -63,7 +63,7 @@ function tell(until: number, start: number, comes: number): { readonly s: Scene;
   s.way([[[-28, 226], order!.at, paid!.at, price!.at, go!.at]]);
   const store: At = [-112, 4];
   const [first, second]: [At, At] = [[2, -118], [92, -104]];
-  s.thing(store, shop(world, { name: 'YOUR SHOP', board: ['#a9565f', '#7c3a43', '#914750', '#f6d3d6'], roof: ['#e79aa6', '#fff'], goods: DRESSES }), undefined, 'stands', 0);
+  s.thing(store, shop(world, { ...YOURS, goods: DRESSES }), undefined, 'stands', 0);
   s.room(store, { w: 96, d: 74, h: 66 });
   for (const at of [first, second]) s.room(at, { w: 40, d: 70, h: 44 });
   const above = ([x, y]: At, z = 46): At => [x, y, z];

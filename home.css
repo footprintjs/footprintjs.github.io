@@ -486,7 +486,7 @@ main > section:not(.hero) { padding-block: clamp(3.25rem, 7.5vw, 6rem); }
 .picture .coin { fill: #4a3500; font: 800 13px Inter, system-ui, sans-serif; text-anchor: middle; }
 .picture .who { fill: #fff; font: 650 12.5px Inter, system-ui, sans-serif; text-anchor: middle; paint-order: stroke; stroke: rgb(0 0 0 / 0.45); stroke-width: 3px; stroke-linejoin: round; }
 /* the first part of the story of Smallbusiness: the words in the room, at the desks and in the log */
-.picture .told { fill: #17331f; font: 700 12.5px Inter, system-ui, sans-serif; text-anchor: middle; }
+.picture .told { fill: #3d2c2c; font: 700 12.5px Inter, system-ui, sans-serif; text-anchor: middle; }
 .picture .told.light { fill: #fff; font-size: 12px; }
 .picture .told.large { font-size: 23px; font-weight: 800; }
 .picture .told.first { text-anchor: start; }

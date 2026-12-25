@@ -171,7 +171,7 @@ export function writeLibraries({ data, shared, logo }) {
     const node = data.nodes.find((one) => one.id === id);
     const [url, code, npm] = [`${SITE}${name}/`, `https://github.com/footprintjs/${name}`, `https://www.npmjs.com/package/${name}`];
     const all = {
-      ...page, ...slots, url, code, npm, shared, logo, run, far: picture.world.far, colours: colours(picture), start: start({ name, ...first }),
+      ...page, ...slots, id, url, code, npm, shared, logo, run, far: picture.world.far, colours: colours(picture), start: start({ name, ...first }),
       image: `${SITE}assets/og-${id}.png`, imageSays: esc(seen),
       jsonld: `    <script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', ...appOf(node) }).replace(/</g, '\\u003c')}</script>`,
       note: JSON.stringify([note, '', `Page: ${url}`, `Guide and source: ${code}`, `All libraries of the family, for coding agents: ${SITE}llms.txt`].join('\n')).replace(/</g, '\\u003c'),
@@ -184,5 +184,5 @@ export function writeLibraries({ data, shared, logo }) {
     mkdirSync(at(name), { recursive: true });
     writeFileSync(at(`${name}/index.html`), fill(shell));
   }
-  writeFileSync(at('library.css'), read('page/library/library.css') + read('page/library/stage.css'));
+  writeFileSync(at('library.css'), ['library', 'stage', 'smallbusiness'].map((name) => read(`page/library/${name}.css`)).join(''));
 }
