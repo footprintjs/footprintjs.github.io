@@ -1,0 +1,42 @@
+{
+  "madeBy": "record/both.mjs",
+  "buttons": {
+    "open-order": "Open order",
+    "send-voucher": "Send voucher"
+  },
+  "boxes": {
+    "points": "Count points",
+    "rule": "Enough?",
+    "ten": "10 euros",
+    "five": "5 euros"
+  },
+  "presses": [
+    {
+      "button": "open-order",
+      "by": "user"
+    },
+    {
+      "button": "send-voucher",
+      "by": "agent"
+    }
+  ],
+  "runs": 2,
+  "state": {
+    "order": "A-17",
+    "answer": "No refund",
+    "voucher": "10 euros",
+    "points": 120
+  },
+  "rule": "100 points or more",
+  "behind": {
+    "onTheScreen": [
+      "send-voucher",
+      "open-order"
+    ],
+    "inTheRun": [
+      "ten",
+      "rule",
+      "points"
+    ]
+  }
+}

@@ -17,9 +17,9 @@ import { ISLES, MIDDLES } from '../film/isles.ts';
 import { FROM, WORDS } from '../film/script.ts';
 import { FLOW, PLACES } from '../pictures/run.ts';
 import { FILES, nameOf } from '../pictures/today.ts';
-import { FOR, planned, wandering } from '../pictures/trails.ts';
+import { FOR, planned, together, wandering } from '../pictures/trails.ts';
 import { CALLS, universe } from '../pictures/universe.ts';
-import { NAMED, NEEDS, SESSION } from '../pictures/session.ts';
+import { BOTH, NAMED, NEEDS, SESSION } from '../pictures/session.ts';
 import { ASKED, system } from '../pictures/system.ts';
 import { TILES } from '../pictures/tiles.ts';
 import { drawnAs, figure, frames } from './figure.mjs';
@@ -105,6 +105,13 @@ const because = (() => {
   if (back.length !== 2 || NEEDS.button !== SESSION.presses[last].button || !(NEEDS.key in SESSION.presses[first].wrote)) throw new Error('The words about the way back do not fit the record.');
   return `Print ${last + 1} was only allowed because <code>${esc(NEEDS.key)}</code> was <code>${esc(NEEDS.value)}</code>. That was written by print ${first + 1}. The photos and the note played no part.`;
 })();
+/* where both meet, in words: from the voucher into the run, and from the press to the screen */
+const joined = (() => {
+  const { state, rule, behind, presses } = BOTH;
+  const who = (id) => presses.find(({ button }) => button === id).by;
+  if (behind.inTheRun.join() !== 'ten,rule,points' || behind.onTheScreen.join() !== 'send-voucher,open-order' || who('send-voucher') !== 'agent' || who('open-order') !== 'user' || state.answer !== 'No refund') throw new Error('The words about both patterns do not fit the record.');
+  return `Why <code>${esc(state.voucher)}</code>? The order had ${state.points} points, and the rule is “${esc(rule)}”. And why could the agent send it? A person had opened the order, and its answer was <code>${esc(state.answer)}</code>.`;
+})();
 const dots = (xs) => xs.map((x) => `<circle cx="${x}" cy="28" r="5.5"/>`).join('');
 const slots = {
   jsonld: structured(data, page),
@@ -119,7 +126,7 @@ const slots = {
   draw: STEPS.draw(), build: STEPS.build(), runs: STEPS.run(), ask: STEPS.ask(),
   code: CALLS.map(({ before, name }) => `${before.startsWith('.') ? '  ' : ''}${esc(before)}<b>${esc(name)}</b>', …)`).join('\n'),
   // the other pattern: its two drawings, the code of the buttons, and what each press left
-  planned: planned(), wandering: wandering(), understand: FOR.understand(), better: FOR.build(), debug: FOR.debug(), watch: FOR.watch(),
+  planned: planned(), wandering: wandering(), together: together(), joined, understand: FOR.understand(), better: FOR.build(), debug: FOR.debug(), watch: FOR.watch(),
   named: NAMED.map(({ before, name, when }) => (when ? `${esc(before).replace('{ ', '{\n  ')}<b>${esc(name)}</b>',\n  ${esc(when.slice(2))}, … },` : `${esc(before)}<b>${esc(name)}</b>', … },`)).join('\n'),
   presses: SESSION.presses.map(({ button, by, wrote }, i) => `<tr class="${by}${SESSION.behindTheVoucher.includes(button) ? ' behind' : ''}"><td>${i + 1}</td><td>${by === 'user' ? 'Person' : 'Agent'}</td><td>${esc(SESSION.buttons[button])}</td><td>${Object.entries(wrote).map(([key, value]) => `<code>${esc(key)}: ${esc(value)}</code>`).join(' ')}</td></tr>`).join(''),
   because,

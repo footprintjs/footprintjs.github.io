@@ -115,7 +115,12 @@ h1 { isolation: isolate; }
 .record .behind td { background: light-dark(#d6f5e3, #17422f); }
 .record .user td:nth-child(2) { color: var(--blue); font-weight: 650; }
 .record .agent td:nth-child(2) { color: var(--red); font-weight: 650; }
-.same :is(p, .record) code { font: 600 0.92em 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; white-space: nowrap; }
+.pair + .plus { margin-block: 0.9rem; text-align: center; }
+.both { display: grid; gap: 1rem clamp(1.5rem, 4vw, 3rem); align-items: center; }
+.both > * { min-width: 0; }
+.both :is(h3, p) + p { margin-top: 0.6rem; }
+.both + .same { margin-top: 3rem; }
+:is(.both p, .same p, .record) code { font: 600 0.92em 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; white-space: nowrap; }
 .record code { display: block; }
 .board :is(.under, .same p) { text-wrap: pretty; }
 @media (max-width: 30rem) { .record :is(th, td) { padding-inline: 0.4rem; font-size: 0.92rem; } .record tr > :first-child { padding-left: 0.8rem; } .record code { font-size: 0.8em !important; } }
@@ -143,6 +148,7 @@ h1 { isolation: isolate; }
   .pair .sheet-card { height: 100%; }
   .plus.arrow { rotate: none; }
   .same { grid-template-columns: 0.9fr 1fr; }
+  .both { grid-template-columns: 1fr 1fr; padding-block: 1.6rem; }
 }
 
 /* what is built from what */

@@ -160,7 +160,7 @@
       <section class="trail" id="trail" aria-labelledby="trail-title">
         <div class="wide">
           <h2 id="trail-title" data-hand>And if nobody knows the way?</h2>
-          <p class="under">A refund goes along the same steps each time, so you can draw them first. A person on a screen goes another way each time. For that there is a second pattern.</p>
+          <p class="under">Ask who picks the next step. In a refund it is your code, so you can draw the steps first. On a screen it is a person or an AI agent, and each one goes their own way. For that there is a second pattern.</p>
           <div class="pair">
             <div class="sheet-card">
               <h3 data-hand>With a plan</h3>
@@ -172,6 +172,16 @@
               <h3 data-hand>Without a plan</h3>
               {{wandering}}
               <p>You name what can be done, and people and agents do it in any order. The prints show the way. That is <a href="/blog/the-trail-pattern/">the trail pattern</a>.</p>
+            </div>
+          </div>
+          <p class="plus" aria-hidden="true">=</p>
+          <div class="sheet-card both">
+            {{together}}
+            <div>
+              <h3 data-hand>Many apps have both</h3>
+              <p>One sits inside the other. A press on a screen can start a run that has a plan. Here an agent sends a voucher, and a flowchart decides how much it is worth.</p>
+              <p>{{joined}}</p>
+              <p class="asked">From a recorded run with HACI Footprint and footprintjs: a script pressed the buttons. The code of the app keeps the name of the run beside the press, so the way back goes through both records. <a href="https://github.com/footprintjs/footprintjs.github.io/blob/main/record/both.mjs">The code of this run</a></p>
             </div>
           </div>
           <div class="same">
@@ -272,7 +282,7 @@
             <dl>
               <div class="is-idea"><dt data-hand>The idea</dt><dd>Work leaves connected prints, so you and your AI can walk back.</dd></div>
               <div class="is-inner"><dt data-hand>The two parts</dt><dd><a href="https://footprintjs.github.io/footPrint/">footprintjs</a> is the flowchart pattern in JavaScript and TypeScript: it runs your plan. <a href="https://footprintjs.github.io/foottrace/">foottrace</a> is the record, and the way back through it. Every library on the outer ring needs both.</dd></div>
-              <div class="is-plan"><dt data-hand>With a plan</dt><dd>Somebody draws the steps first, and each run follows them: an AI agent, a small shop, a film. That is <a href="/blog/the-flowchart-pattern/">the flowchart pattern</a>.</dd></div>
+              <div class="is-plan"><dt data-hand>With a plan</dt><dd>Somebody draws the steps first, and each run follows them: the loop of an AI agent, a small shop, a film. That is <a href="/blog/the-flowchart-pattern/">the flowchart pattern</a>.</dd></div>
               <div class="is-trail"><dt data-hand>Without a plan</dt><dd>Apps and charts that people use as they like. An agent can use the same screen, and act on it. Each action leaves a print. That is <a href="/blog/the-trail-pattern/">the trail pattern</a>.</dd></div>
             </dl>
           </div>

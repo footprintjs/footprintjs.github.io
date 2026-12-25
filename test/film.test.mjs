@@ -47,6 +47,18 @@ test('the other pattern shows the code, the presses and the way back of the reco
   assert.deepEqual(rows.map(([, by, found, name]) => [by, Boolean(found), name]), presses.map(({ button, by }) => [by, behind.includes(button), buttons[button]]));
 });
 
+test('the card about both patterns shows what the two records hold', () => {
+  const { buttons, boxes, presses, runs, state, rule, behind } = JSON.parse(readFileSync(root + 'record/both.json', 'utf8'));
+  const card = html.match(/<div class="sheet-card both">[\s\S]*?The code of this run/)[0];
+  const seen = card.match(/aria-label="([^"]+)"/)[1].toLowerCase();
+  for (const name of [...Object.values(buttons), boxes.points, boxes.ten, boxes.five]) assert.ok(seen.includes(name.toLowerCase()), name);
+  for (const word of [state.voucher, `${state.points} points`, rule, state.answer]) assert.ok(card.includes(word), word);
+  assert.deepEqual(presses, [{ button: 'open-order', by: 'user' }, { button: 'send-voucher', by: 'agent' }]);
+  // two runs were there, and the name beside the press led to the right one. What is behind the voucher is green, and nothing else
+  assert.deepEqual([runs, behind], [2, { onTheScreen: ['send-voucher', 'open-order'], inTheRun: ['ten', 'rule', 'points'] }]);
+  assert.equal(card.match(/class="pen-line good"/g).length, behind.onTheScreen.length + behind.inTheRun.length);
+});
+
 test('the page says what the patterns are for, and that nobody has measured how much they help', () => {
   const part = html.match(/<section class="made-for"[\s\S]*?<\/section>/)[0];
   for (const word of ['Understand', 'Build', 'Debug', 'Watch']) assert.ok(part.includes(`>${word}</span>`), word);

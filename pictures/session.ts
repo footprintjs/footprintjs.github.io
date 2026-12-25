@@ -19,3 +19,13 @@ export const NAMED = Object.entries(SESSION.buttons).map(([id, name]) => {
 });
 /** The press that the screen refused, because the record had not yet what it needs. */
 export const NEEDS = { button: SESSION.early.button, key: SESSION.early.needs[0]![0], value: SESSION.early.needs[0]![1] };
+
+/** Where both patterns meet (record/both.mjs): the agent presses a button of a screen, and the press starts a small flowchart. */
+export const BOTH = JSON.parse(read('both.json')) as {
+  readonly buttons: Readonly<Record<string, string>>;
+  readonly boxes: Readonly<Record<string, string>>;
+  readonly presses: readonly { readonly button: string; readonly by: Who }[];
+  readonly state: { readonly answer: string; readonly voucher: string; readonly points: number };
+  readonly rule: string;
+  readonly behind: { readonly onTheScreen: readonly string[]; readonly inTheRun: readonly string[] };
+};
