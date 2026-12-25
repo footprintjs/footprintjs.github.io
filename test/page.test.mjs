@@ -70,6 +70,9 @@ test('the pages of Blueprint and Smallbusiness tell what was recorded', () => {
   assert.equal(stuck.secondCarrierAsked, 1);
   for (const { outcome } of stuck.answers) assert.ok(business.includes(outcome), outcome);
   for (const text of [stuck.asked.says, stuck.asked.asks]) assert.ok(business.includes(text), text);
+  // the story is told on the page itself, and it says which part of it nobody recorded
+  assert.doesNotMatch(read(LIBRARIES[1]), /youtu\.?be/);
+  assert.ok(business.includes('is a drawn example'));
   for (const { name, says } of kinds.shops) for (const word of [name, ...Object.values(says)]) assert.ok(business.includes(word), word);
 });
 

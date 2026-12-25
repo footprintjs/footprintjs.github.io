@@ -4,6 +4,8 @@
 .lead { color: #f3f7fa; }
 .run .turns span, .says, .made { color: rgb(255 255 255 / 0.88); }
 .says pre { background: rgb(0 0 0 / 0.45); color: #fff; }
+/* the story begins in a room that fills its place, down to the edge */
+.run .play { margin-top: 0.8rem; }
 .which { display: inline-block; margin-bottom: 0.9rem; padding: 0.2rem 0.8rem; border: 1.5px solid rgb(255 255 255 / 0.55); border-radius: 1rem; font-weight: 650; }
 
 /* the second story of a page: the same place, a smaller title */

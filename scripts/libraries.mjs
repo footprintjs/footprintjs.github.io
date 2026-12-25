@@ -1,9 +1,9 @@
 /* The pages of Blueprint and Smallbusiness. Each has one moving picture, and everything it tells comes from record/business. */
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { filmPicture } from '../pictures/business/film.ts';
 import { planPicture } from '../pictures/business/plan.ts';
 import { shopPicture } from '../pictures/business/shop.ts';
 import { shops, shopsPicture } from '../pictures/business/shops.ts';
-import { stuckPicture } from '../pictures/business/stuck.ts';
 import { colours, Sheet } from '../pictures/kit/frames.ts';
 import { appOf, esc, SITE } from './facts.mjs';
 import { drawnAs, figure, frames } from './figure.mjs';
@@ -104,17 +104,17 @@ const LIBRARIES = [
     note: 'Blueprint (npm: footprint-blueprint) is an open-source TypeScript library for apps that serve many kinds of customers. Modules and profiles are defined once. From them it derives the enabled modules, the words, the roles, the first data and the actions that each customer may use.',
   },
   {
-    id: 'smallbusiness', name: 'smallbusiness-footprint', body: 'page/library/smallbusiness.html', told: stuckPicture,
+    id: 'smallbusiness', name: 'smallbusiness-footprint', body: 'page/library/smallbusiness.html', told: filmPicture,
     title: 'Smallbusiness: your shop explains itself',
     description: 'A TypeScript library for small shops: orders, returns, refunds and stock. When an order gets stuck, the shop finds the step, asks the owner, and acts once.',
     words: [
-      ['An order gets stuck.', 'The carrier sends no price, so the order cannot go.'],
-      ['The shop walks back.', 'From “stuck” to the cause. “Paid” had nothing to do with it.'],
-      ['It asks you.', `“${stuck.asked.says} ${stuck.asked.asks}”`],
-      ['Your yes counts once.', 'The order goes. A second tap does nothing more.'],
+      ['An order gets stuck.', 'Two orders go out. The third one does not, and you do not know why.'],
+      ['The question goes round.', 'Support, level 2, a developer. It can take days, and the answer lies in a log.'],
+      ['This shop walks back.', 'Every step leaves footprints. They lead from “stuck” to the missing price.'],
+      ['It asks you, and acts once.', `“${stuck.asked.says} ${stuck.asked.asks}” A second yes changes nothing.`],
     ],
-    seen: 'A small shop with candles in the window, its owner, and two delivery vans. An order goes over the steps Order, Paid, Delivery price and Can it go. The first carrier sends no price, so the order is stuck. The owner asks why. The steps behind it light up in green: Can it go, Delivery price with 0 prices, Order. Paid stays dark. The shop asks the owner: ask the second carrier? The owner says yes, the second carrier sends a price of 6.90 dollars, and the order is sent. A second yes changes nothing: it is done already.',
-    more: `<details class="says"><summary>This is a real run. See what came out.</summary><pre tabindex="0">${esc(found)}</pre><p>footprintjs runs the order, foottrace walks back, and Smallbusiness asks and acts once. The two carriers and the words for the owner are the shop’s own, played in memory. <a href="https://github.com/footprintjs/footprintjs.github.io/blob/main/record/business/stuck.mjs">The code of this run</a></p></details>`,
+    seen: 'First, how it often goes: a shopkeeper opens a candle shop. Two orders are sent, the third is stuck. The shopkeeper calls support, and the question “Why?” goes from support to level 2 to a developer, while the calendar goes from day 1 to day 3. The answer lies in a dark wall of log lines. Then the lines go to their steps: Order, Paid, Delivery price, Can it go. The order runs over them, the first carrier sends no price, and it is stuck. The shopkeeper asks why. The steps behind it light up in green: Can it go, Delivery price with 0 prices, Order. Paid stays dark. The shop asks: ask the second carrier? The shopkeeper says yes, the second carrier sends a price of 6.90 dollars, and the order is sent. A second yes changes nothing: it is done already.',
+    more: `<details class="says"><summary>The walk back is a real run. See what came out.</summary><pre tabindex="0">${esc(found)}</pre><p>footprintjs runs the order, foottrace walks back, and Smallbusiness asks and acts once. The two carriers and the words for the owner are the shop’s own, played in memory. The first part, up to the log, is a drawn example. <a href="https://github.com/footprintjs/footprintjs.github.io/blob/main/record/business/stuck.mjs">The code of this run</a></p></details>`,
     slots: {
       told: happened, toldToPay: times(shop.bank.toldToPay), words,
       refund: second({

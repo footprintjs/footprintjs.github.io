@@ -1,12 +1,12 @@
 /**
- * The picture at the top of the page of Smallbusiness, after the film "Your app explains itself": an order gets stuck, the shop
- * walks back over its own steps to the cause, asks the owner, and puts it right once. What happens comes from ../../record/business.
+ * The second part of the story at the top of the page of Smallbusiness: an order gets stuck, the shop walks back over its own
+ * steps to the cause, asks the owner, and puts it right once. What happens comes from ../../record/business.
+ * The first part, which leads here, is in film.ts.
  */
 import { readFileSync } from 'node:fs';
 import { Scene, seen, stay, type At, type Block } from '../kit/iso.ts';
 import { Track } from '../kit/track.ts';
 import { WORLDS } from '../worlds.ts';
-import { inApron } from './keepers.ts';
 import type { Told } from './plan.ts';
 import { flight, shop, van } from './street.ts';
 
@@ -24,13 +24,28 @@ const PARCEL = '<g transform="translate(0 -8)"><path d="M-13 -5L0 1.500V15L-13 8
 const CANDLES = [['#ff7a59', 15], ['#9b87f5', 25], ['#ffc83a', 35], ['#22b39c', 45]].map(([fill, x]) => `<rect x="${Number(x) - 2.5}" y="-18" width="5" height="8.500" rx="1" fill="${fill}"/><path d="M${x} -23.500q2.200 3 0 5q-2.200 -2 0 -5Z" fill="#ff9d1f"/>`).join('');
 const question = '<circle r="12" fill="#ffc83a"/><text class="coin" y="5">?</text>';
 
-export function stuckPicture(): Told {
-  const { ends } = tell(Infinity);
-  const { s, turns } = tell(ends);
-  return { picture: s.done(0.5, ends + 0.7), still: ends - 0.3, turns };
+export interface Stuck extends Told {
+  /** Where each step is in the picture, and where there is room for the owner. */
+  readonly steps: Readonly<Record<string, readonly [number, number]>>;
+  readonly owner: readonly [number, number];
+  /** When the owner asks why, sees the question of the shop, says yes, and says it once more. */
+  readonly asks: Readonly<Record<'why' | 'sees' | 'yes' | 'again', number>>;
+  /** When its last look is over. */
+  readonly ends: number;
+  /** What the record says at each step: its name in the log, or what it found. */
+  readonly wrote: Readonly<Record<string, string>>;
 }
 
-function tell(until: number): { readonly s: Scene; readonly ends: number; readonly turns: readonly number[] } {
+/** It begins at `start`. The owner comes in from the first part, and is there from `comes` on. */
+export function stuckPicture({ start, comes }: { readonly start: number; readonly comes: number }): Stuck {
+  const { ends } = tell(Infinity, start, comes);
+  const { s, places, owner, asks } = tell(ends, start, comes);
+  const picture = s.done(0.5, ends + 0.7);
+  const steps = Object.fromEntries(Object.entries(places).map(([id, at]) => [id, picture.place(at)]));
+  return { picture, still: ends - 0.3, turns: [start, asks.why, asks.sees, asks.yes], steps, owner: picture.place(owner), asks, ends, wrote: { ...Object.fromEntries(kept.ran.map((id) => [id, id])), price: `prices: ${kept.prices}`, 'can-go': kept.status } };
+}
+
+function tell(until: number, start: number, comes: number): { readonly s: Scene; readonly ends: number; readonly asks: Stuck['asks']; readonly places: Readonly<Record<string, At>>; readonly owner: At } {
   const found = Object.values(kept.back.nodes).map(({ stageId }) => stageId);
   const answers = kept.answers.map(({ outcome, order }) => `${outcome} ${order}`).join();
   if (kept.ran.join() !== 'order,paid,price,can-go,stuck' || found.join() !== `stuck,${BACK.join()}` || kept.prices !== 0 || kept.beforeYes.status !== 'stuck' || kept.beforeYes.secondCarrierAsked !== 0
@@ -56,7 +71,7 @@ function tell(until: number): { readonly s: Scene; readonly ends: number; readon
   const owner: At = [-6, 36];
 
   // the order runs, and the carrier sends no price
-  const starts = 0.4;
+  const starts = start + 0.4;
   const came = s.walk([[-28, 226], stay(order!, 0.5), stay(paid!, 0.5), stay(price!, 1.9), stay(go!, 0.5)], starts, { speed: 150, until });
   const asks = came[3]! + 0.1;
   const flies = (what: string, a: At, b: At, at: number, long: number, more = {}) => s.thing([0, 0], (follow) => `<g ${follow(flight(a, b, at, long, more))}>${what}</g>`);
@@ -102,11 +117,8 @@ function tell(until: number): { readonly s: Scene; readonly ends: number; readon
   s.sign(above(owner, 64), 'Yes!', again, again + 1.1);
   s.sign(above(owner, 64), 'Done already', again + 1.2, ends, 'yes');
 
-  const arm = new Track({ r: 0 });
-  for (const [from, to] of [[back - 0.8, back + 1], [yes, yes + 1.4], [again, again + 1.1]] as const) arm.to(from, 0.3, { r: -120 }, 'back').to(to, 0.3, { r: 0 });
-  s.thing(owner, '<text class="who" y="17">You</text>');
-  s.thing(owner, (follow) => `<g transform="scale(1.25)">${inApron(follow(arm))}</g>`, undefined, 'stands', 6);
+  s.thing(owner, '<text class="who" y="17">You</text>', new Track({ o: 0 }).to(comes, 0.2, { o: 1 }));
   s.thing(first, van(world, ['#e9edf3', '#8d98a8', '#b9c2cf'], ''), undefined, 'stands', 0);
   s.thing(second, van(world, ['#ffd25e', '#c28d10', '#eeb52c'], ''), undefined, 'stands', 0);
-  return { s, ends, turns: [0, back - 0.8, tells, yes] };
+  return { s, ends, asks: { why: back - 0.8, sees: tells, yes, again }, places: Object.fromEntries(Object.entries(blocks).map(([id, { at }]) => [id, at])), owner };
 }
