@@ -73,7 +73,7 @@ test('the pages of Blueprint and Smallbusiness tell what was recorded', () => {
   // the story is told on the page itself, and it says which part of it nobody recorded
   assert.doesNotMatch(read(LIBRARIES[1]), /youtu\.?be/);
   assert.ok(business.includes('are a drawn example'));
-  // a card stands for an answer of the library, and nothing else does
+  // a card stands for a recorded answer, and nothing else does
   const cards = (page) => [...read(page).matchAll(/<div class="card"[\s\S]*?<code>([^<]+)<\/code>/g)].map(([, word]) => word);
   assert.deepEqual(cards(LIBRARIES[0]), plan.asked.map(({ status, errorCode }) => errorCode ?? status));
   assert.deepEqual(cards(LIBRARIES[1]), [`prices: ${stuck.prices}`, stuck.status, stuck.asked.finding, stuck.answers[1].outcome, stuck.answers[2].outcome, ...shop.told.map(({ state, refused }) => state ?? refused.code)]);

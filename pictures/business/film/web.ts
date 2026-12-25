@@ -8,7 +8,7 @@ const PLACES = [68, 200, 332];
 export function shopPage(): string {
   const goods = PLACES.map((x, i) => at(x, 0, `${box(-58, 112, 116, 174, '#fff', 10)}${box(-51, 119, 102, 108, '#fbe6e4', 7)}${at(0, 134, dress(DRESSES[i]!), 1.15)}<text class="told" x="-48" y="246" style="text-anchor:start">$${[48, 52, 45][i]}</text>${box(-48, 254, 96, 24, ROSE, 12)}<text class="told light" y="270.500">Buy</text>`)).join('');
   return browser('your-shop.example', '#fff3ee', `${twig(24, 104, 1.1)}${twig(376, 104, 1.1)}${flower(38, 52, 1.1)}${flower(362, 52, 1.1)}${flower(54, 88, 0.8, '#f6d3d6')}${flower(346, 88, 0.8, '#f6d3d6')}`
-    + `<text class="told serif" x="200" y="70">Dresses for little dancers</text><text class="told soft" x="200" y="92">Made by hand, one at a time</text>${goods}`);
+    + `<text class="told serif" x="200" y="70">Dresses for little dancers</text><text class="told soft" x="200" y="92">Each one made by hand</text>${goods}`);
 }
 
 /** Somebody buys a dress. The order is paid, and then it does not go out. */

@@ -1,5 +1,5 @@
-/* A story that is told in one place: the moving picture, beside it the words of this moment, and a card for each thing that
-   the library really answered. Without motion all words and all cards stand there. page/library/stage.css has the looks. */
+/* A story that is told in one place: the moving picture, beside it the words of this moment, and a card for each
+   recorded answer. Without motion all words and all cards stand there. page/library/stage.css has the looks. */
 import { colours } from '../pictures/kit/frames.ts';
 import { Track } from '../pictures/kit/track.ts';
 import { esc } from './facts.mjs';

@@ -78,7 +78,8 @@ function tell(until: number): { readonly s: Scene; readonly ends: number; readon
   s.sign(above(stands, 60), 'Pay back!', early, early + 1.2);
   s.sign(above(stands, 60), 'Not yet', early + 1.3, early + 2.8, 'no');
   const agrees = early + 2.9;
-  s.sign(corner(yes), 'waits', waits + 0.1, agrees - 0.1, 'why');
+  // it makes room while the customer is told no
+  for (const [from, to] of [[waits + 0.1, tries + 1.5], [tries + 3.1, agrees - 0.1]] as const) s.sign(corner(yes), 'waits', from, to, 'why');
   s.sign(above(stands, 60), 'Yes', agrees, agrees + 1.6, 'yes');
   const on = s.walk([rules, stay(yes, 0.5)], agrees + 0.3, { speed: 150, until });
 

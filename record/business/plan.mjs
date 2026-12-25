@@ -26,12 +26,13 @@ const derive = (modules) => {
 };
 const first = derive(parts());
 // one line of the plan changes: a visit now needs reminders
-const changed = derive(parts({ visitsNeed: ['people', 'reminders'], more: [defineModule({ id: 'reminders', name: 'Reminders', domain: 'core' })] }));
+const today = parts({ visitsNeed: ['people', 'reminders'], more: [defineModule({ id: 'reminders', name: 'Reminders', domain: 'core' })] });
+const changed = derive(today);
 
-// the same action, asked for in three ways and in two places
+// after that change: the same action, asked for in three ways and in two places
 const written = [];
 const platform = createPlatform({
-  registry: createModuleRegistry({ modules: parts(), profileTypes: kinds }),
+  registry: createModuleRegistry({ modules: today, profileTypes: kinds }),
   profileStore: createMemoryProfileStore(kinds.map(({ type }) => ({ tenantId: type, unitId: type, revision: 1, profileType: type, createdAt: '2026-12-24T00:00:00Z' }))),
   actionRegistry: createActionRegistry({ actions: [{ id: 'write-grade', name: 'Write a grade', description: 'Writes one grade.', domain: 'school', category: 'crud', requiredModules: ['grades'], parameters: [{ name: 'grade', type: 'string', description: 'The grade', required: true }] }] }),
   authorizer: ({ context }) => context.userId === 'teacher',
