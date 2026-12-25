@@ -1,0 +1,49 @@
+WEBVTT
+
+00:00:00.721 --> 00:00:03.587
+A customer asks: why does my order go by road?
+
+00:00:04.401 --> 00:00:07.888
+Often, that choice is one small if, somewhere in the code.
+
+00:00:08.542 --> 00:00:09.946
+And the log does not say why.
+
+00:00:11.011 --> 00:00:13.577
+In footprintjs, the choice is a step of its own.
+
+00:00:14.313 --> 00:00:15.255
+It is called a fork.
+
+00:00:16.401 --> 00:00:19.227
+This order is a big one, so it is premium.
+
+00:00:19.981 --> 00:00:22.366
+The rule matches, and it goes by air.
+
+00:00:23.713 --> 00:00:24.555
+This one is small.
+
+00:00:25.211 --> 00:00:27.218
+The rule does not match, so it goes by road.
+
+00:00:28.162 --> 00:00:29.026
+Here is the code.
+
+00:00:29.582 --> 00:00:30.986
+One rule, and two ways.
+
+00:00:32.132 --> 00:00:33.174
+Switch on a recorder.
+
+00:00:33.870 --> 00:00:37.178
+It writes down which rule was asked, and what that rule saw.
+
+00:00:37.851 --> 00:00:39.977
+So now you can answer the customer.
+
+00:00:41.123 --> 00:00:41.946
+That is a fork.
+
+00:00:42.461 --> 00:00:44.567
+The flow decides, and it can tell you why.
