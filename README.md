@@ -37,13 +37,14 @@ These are different libraries, with different dependencies and maturity. They do
 
 ## Editing and previewing
 
-`npm run build` puts the finished files together (Node 24, nothing to install). `npm test` checks that they are up to date, that the links inside the site work, and that the words claim no saving. `npm start` serves the site on http://127.0.0.1:4482/.
+`npm run build` puts the finished files together (Node 24, nothing to install). `npm test` checks that they are up to date, that the links inside the site work, and that the words claim no saving. `npm run film` puts the story in 3D into one file; only this needs `npm install`. `npm start` serves the site on http://127.0.0.1:4482/.
 
 | Where | What |
 |---|---|
 | `page/` | The front page: `home.html` (words and order), `home.css`, `home.js`, `tiles.json` (the six tiles). |
 | `page/library/` | The pages of Blueprint and Smallbusiness: one shell, the words of each, and what they add to `home.css`. Their pictures are in `pictures/business/`. The people in the first part of the story of Smallbusiness come from the film “Your app explains itself”: `pictures/business/cast/` has them as paths, and the script that wrote them; `pictures/business/film/` has the scenes. `scripts/stage.mjs` and `stage.css` tell a story in one place: the picture, the words of the moment, and a card for each recorded answer. `page/library/smallbusiness.css` makes that page the light one: cream, blush and dusty rose. |
 | `ecosystem-views.json` | The libraries, their links, the family list, the questions, and all words of the film. |
+| `film/` | The story in 3D at the top of the page, with three.js. It has no clock: `play(t)` draws the moment `t`, and the scrolling is the time, so it runs in both directions. `script.ts` has the words and the times, `eye.ts` the camera for a wide and for a high window, `scene/` the things, `strokes.ts` turns the marker strokes of `pictures/kit/hand.ts` into ribbons. The build puts the drawing, the code and the recorded values into the page, and the film reads them there. `page/film.css` has the layout. A reader without WebGL, without scripts, or with less motion gets the drawn picture from `pictures/universe.ts`, which tells the same story. To look at one moment: `document.querySelector('.story').dispatchEvent(new CustomEvent('film:to', { detail: 5.6 }))`. |
 | `pictures/` | The moving pictures, drawn from code. `kit/` comes from the site of footprintjs (`docs-site/src/motion`) with two additions: a green face for a step that was found, and a walk that can end early. |
 | `record/` | The run at the top of the page. `cd record && npm install && npm run record` runs it again and writes `refund.json`. |
 | `record/business/` | The runs on the pages of Blueprint and Smallbusiness, and their first lines of code, with the packages from npm. `cd record/business && npm install && npm run record` runs them again. |
@@ -51,7 +52,7 @@ These are different libraries, with different dependencies and maturity. They do
 | `scripts/` | The build. |
 | `story/` | The film. `film.js` draws on one canvas; `draw(t, clock)` only depends on the moment, so scrolling is scrubbing. `views.js` renders the list and owns the view switch. `FootprintFilm.seek(t)` in the console jumps to any frame. |
 
-Made by the build, so do not edit them by hand: `index.html`, `home.css`, `home.js`, `library.css`, `llms.txt`, `footprint-blueprint/`, `smallbusiness-footprint/`, `assets/pictures/`, and the library list in `story/index.html`.
+Made by the build, so do not edit them by hand: `index.html`, `home.css`, `home.js`, `library.css`, `llms.txt`, `footprint-blueprint/`, `smallbusiness-footprint/`, `assets/pictures/`, `assets/film/`, and the library list in `story/index.html`.
 
 The page is complete without scripts: the pictures then show one still moment, as they do for readers who ask for less motion. `assets/og.png`, `og-blueprint.png` and `og-smallbusiness.png` are the tops of the three pages at 1200 × 630. `assets/logo.svg` is the source of the mark; the favicons and the copies in `blog/`, `primer/` and `storydeck/` are rendered from it.
 

@@ -44,6 +44,7 @@ export interface Whiteboard {
   /** The board as somebody draws on it. */ readonly board: (follow: Moves) => string;
   /** What stays of the drawing on the floor, below the blocks. */ readonly floor: string;
   /** When everything is drawn. */ readonly drawn: number;
+  /** Every stroke in the order of the pen, and what it belongs to: a step, the ways between them, or the note. */ readonly strokes: readonly { readonly d: string; readonly kind: string; readonly of: string }[];
   /** The boxes by their step, and the arrows between them. */ readonly boxes: Readonly<Record<string, Piece>>; readonly arrows: readonly Piece[];
 }
 
@@ -58,14 +59,15 @@ const cutOut = ([x, y]: Spot, outline: string, words = ''): Piece => {
 };
 
 export function whiteboard({ draws, cut, back, lies, long }: Times, run: Picture): Whiteboard {
-  const marks: { d: string; kind: string; from: number; to: number }[] = [];
+  const marks: { d: string; kind: string; of: string; from: number; to: number }[] = [];
+  let of = '';
   const boxes: Record<string, Piece> = {};
   const arrows: Piece[] = [];
   const pen: { at: Spot; t: number }[] = [];
   /** What stays on the floor: all but the note. */
   const light: string[] = [];
   let t = draws;
-  const mark = (d: string, kind: string, takes: number) => { marks.push({ d, kind, from: t, to: t + takes }); t += takes; };
+  const mark = (d: string, kind: string, takes: number) => { marks.push({ d, kind, of, from: t, to: t + takes }); t += takes; };
   const moves = (at: Spot, takes: number) => { pen.push({ at, t }); t += takes; pen.push({ at, t }); };
   const write = (text: string, at: Spot, size: number, kind: string, stays = true, each = 0.026) => {
     const letters = written(text, at, size);
@@ -78,6 +80,7 @@ export function whiteboard({ draws, cut, back, lies, long }: Times, run: Picture
     const [x, y] = PLACES[id]!;
     const [w, h] = half(id);
     // the arrow to it comes first
+    of = 'ways';
     ways.filter(({ b }) => b === id).forEach(({ a, from, to }) => {
       const [shaft, tip] = [line([from, to], i + 3, 1), head(from, to)];
       light.push(shaft, tip);
@@ -88,6 +91,7 @@ export function whiteboard({ draws, cut, back, lies, long }: Times, run: Picture
       mark(tip, 'ink way-ink', 0.06);
       if (a === RULE) write(to[1] < from[1] ? 'yes' : 'no', [x + 20, (from[1] + to[1]) / 2 + 5], 1.25, to[1] < from[1] ? 'ink yes-ink' : 'ink no-ink');
     });
+    of = id;
     const corners = closed(id === RULE ? [[x, y - h], [x + w, y], [x, y + h], [x - w, y]] : [[x - w, y - h], [x + w, y - h], [x + w, y + h], [x - w, y + h]], i + 1);
     const outline = line(corners, i + 20);
     light.push(outline);
@@ -99,6 +103,7 @@ export function whiteboard({ draws, cut, back, lies, long }: Times, run: Picture
     boxes[id] = cutOut([x, y], outline, words.map((word, k) => write(word, [x, y + (k - (words.length - 1) / 2) * 21 + 5 * size], size, 'ink')).join(''));
   });
   // the rule behind the decision, on a note
+  of = 'note';
   moves([-20, 178], 0.06);
   const note: Spot = [-6, 214];
   const noted = t;
@@ -127,7 +132,7 @@ export function whiteboard({ draws, cut, back, lies, long }: Times, run: Picture
     return `<g ${follow(new Track().to(cut, 0.4, { o: 0 }).to(back, 0.45, { o: 1 }).to(lies + long - 0.15, 0.25, { o: 0 }))}><g ${follow(lie)}><g ${follow(turn)}><g ${follow(paper)}><rect class="note" x="-46" y="-36" width="92" height="76" rx="2"/></g>${strokes}`
       + `<g ${follow(hand)}><g transform="rotate(38)"><path class="nib" d="M-2.5 -9L0 0L2.5 -9Z"/><rect class="pen" x="-7" y="-78" width="14" height="70" rx="5"/><rect class="pen-label" x="-7" y="-56" width="14" height="30"/></g></g></g></g></g>`;
   };
-  return { board, floor: `<path class="chalk" d="${light.join('')}"/>`, drawn, boxes, arrows };
+  return { board, floor: `<path class="chalk" d="${light.join('')}"/>`, drawn, strokes: marks.map(({ d, kind, of: owner }) => ({ d, kind, of: owner })), boxes, arrows };
 }
 /** Lays the drawing of the board flat, where the flow stands. */
 export const onFloor = (run: Picture, inner: string): string => {

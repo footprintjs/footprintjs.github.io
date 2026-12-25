@@ -1,0 +1,4 @@
+{
+  "compilerOptions": { "target": "es2023", "module": "esnext", "moduleResolution": "bundler", "lib": ["es2024", "dom", "dom.iterable"], "strict": true, "noUncheckedIndexedAccess": true, "noPropertyAccessFromIndexSignature": true, "allowImportingTsExtensions": true, "noEmit": true, "skipLibCheck": true, "types": [], "verbatimModuleSyntax": true, "erasableSyntaxOnly": true },
+  "include": ["**/*.ts"]
+}

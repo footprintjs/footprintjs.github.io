@@ -11,7 +11,7 @@ import { Track } from './kit/track.ts';
 import { PLANETS, type Planet } from './planets.ts';
 import { FLOW, runPicture } from './run.ts';
 import { today } from './today.ts';
-import { onFloor, whiteboard } from './whiteboard.ts';
+import { onFloor, whiteboard, type Whiteboard } from './whiteboard.ts';
 import { WORLDS } from './worlds.ts';
 
 const [W, H] = [400, 372];
@@ -38,7 +38,7 @@ export const CALLS = Object.values(FLOW.boxes).map((name) => {
   return { before: call.slice(0, -name.length - 1), name, long: `${call}, …)`.length };
 });
 
-export interface Story { readonly sheet: Sheet; readonly picture: Picture; readonly drawn: string; readonly turns: readonly number[]; readonly says: string }
+export interface Story { /** The drawing on the whiteboard. */ readonly strokes: Whiteboard['strokes']; readonly sheet: Sheet; readonly picture: Picture; readonly drawn: string; readonly turns: readonly number[]; readonly says: string }
 
 export function universe(): Story {
   const around = 8.2;
@@ -100,5 +100,5 @@ export function universe(): Story {
   // the ways of the flow go with it; only the lines of the floor stay where they are
   const part = run.picture.ground.indexOf('<g transform');
   const [floor, ways] = [run.picture.ground.slice(0, part), run.picture.ground.slice(part)];
-  return { sheet, picture: { ...outer, ground: floor }, drawn: outer.at(still).replace('¤', () => `<g data-m="${ground['data-m']}" style="${ground.style}">${ways}${onFloor(run.picture, board.floor)}</g>` + run.picture.at(still, first)), turns: [0, cut - 0.1, logs - 0.1, reads - 0.1, back - 0.1, run.turns[1]!, away + 0.4], says: run.says };
+  return { strokes: board.strokes, sheet, picture: { ...outer, ground: floor }, drawn: outer.at(still).replace('¤', () => `<g data-m="${ground['data-m']}" style="${ground.style}">${ways}${onFloor(run.picture, board.floor)}</g>` + run.picture.at(still, first)), turns: [0, cut - 0.1, logs - 0.1, reads - 0.1, back - 0.1, run.turns[1]!, away + 0.4], says: run.says };
 }

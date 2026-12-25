@@ -4,6 +4,13 @@ import { playPictures } from './assets/pictures/play.js';
 playPictures();
 
 const page = document.documentElement;
+/* The story in 3D. Its file is large, so it comes after everything that can be read. If it cannot play here, the drawn picture stays. */
+const story = document.getElementById('story');
+if (story && page.classList.contains('flies')) {
+  const bar = document.querySelector('.top');
+  new ResizeObserver(() => page.style.setProperty('--bar', `${bar.offsetHeight}px`)).observe(bar);
+  import('./assets/film/film.js').then(({ play }) => play(story)).catch((error) => { page.classList.remove('flies'); console.warn('The story cannot play in 3D here.', error); });
+}
 // a reader who asked for less motion keeps all the words of the first picture
 if (!matchMedia('(prefers-reduced-motion: reduce)').matches) page.classList.add('moves');
 // and so does one who stops the pictures

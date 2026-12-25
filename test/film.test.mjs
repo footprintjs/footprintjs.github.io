@@ -1,0 +1,119 @@
+/* The story in 3D at the top of the page: its words, its lines, and whether every moment of it can be drawn. It needs `npm install`. */
+import assert from 'node:assert/strict';
+import { existsSync, readFileSync } from 'node:fs';
+import { test } from 'node:test';
+import { fileURLToPath } from 'node:url';
+import { FROM, SAYS, STOPS, T, WORDS } from '../film/script.ts';
+import { along, ribbons } from '../film/strokes.ts';
+import { ISLES } from '../film/isles.ts';
+import { written } from '../pictures/kit/hand.ts';
+import { sourcesOf } from '../scripts/film-sources.mjs';
+
+const root = fileURLToPath(new URL('..', import.meta.url));
+const html = readFileSync(root + 'index.html', 'utf8');
+const told = JSON.parse(html.match(/<script type="application\/json" data-told>([\s\S]*?)<\/script>/)[1]);
+const kept = JSON.parse(readFileSync(root + 'record/refund.json', 'utf8'));
+
+test('the film on the page is made from the sources', () => {
+  const made = readFileSync(root + 'assets/film/film.js', 'utf8').slice(0, 300).match(/Sources: (\w+)/)?.[1];
+  assert.equal(made, sourcesOf(root), 'assets/film/film.js is out of date: run "npm install && npm run film"');
+});
+
+test('the film shows the drawing, the code and the values of the recorded run', () => {
+  assert.deepEqual([told.boxes, told.ran, told.behind, told.state], [kept.boxes, kept.ran, kept.behindTheAnswer, kept.state]);
+  assert.deepEqual(told.calls.map(({ name }) => name), Object.values(kept.boxes));
+  assert.deepEqual(Object.keys(told.places), Object.keys(kept.boxes));
+  for (const id of Object.keys(kept.boxes)) assert.ok(told.marks.some(({ of }) => of === id), id);
+  assert.deepEqual([...new Set(told.marks.map(({ of }) => of))].sort(), [...Object.keys(kept.boxes), 'note', 'ways'].sort());
+});
+
+test('the words come one after the other, and each says where its picture comes from', () => {
+  assert.equal(SAYS.length, WORDS.length + 1);
+  SAYS.slice(1).forEach(([from], i) => assert.ok(from >= SAYS[i][1]));
+  STOPS.forEach((stop, i) => assert.ok(stop <= T.end && stop < SAYS[i][1] && stop >= SAYS[i][0], `stop ${i}`));
+  // nothing before the board comes back is recorded, and the page says so
+  for (const { title, from } of WORDS) {
+    const card = html.match(new RegExp(`data-say><p class="film-title"><span class="read">${title.replace('.', '\\.')}</span>[\\s\\S]*?</div>`))?.[0];
+    assert.ok(card, title);
+    if (from) assert.ok(card.includes(FROM[from]), title);
+  }
+  assert.deepEqual(WORDS.map(({ from }) => from), ['drawn', 'drawn', 'drawn', 'code', 'run', 'run', '']);
+});
+
+test('every island leads to a library of the page', () => {
+  const data = readFileSync(root + 'ecosystem-views.json', 'utf8');
+  for (const { id, href } of ISLES) {
+    assert.ok(data.includes(`"href": "${href}"`), id);
+    assert.ok(html.includes(`href="${href}" data-isle="${id}"`), id);
+  }
+});
+
+test('without 3D and without scripts the drawn picture is there', () => {
+  assert.match(html, /<figure class="run" data-picture/);
+  const css = readFileSync(root + 'board.css', 'utf8');
+  assert.match(css, /\.stage > :is\(canvas, \.tells, \.isles, \.scroll-on, \.parts\) \{ display: none; \}/);
+  assert.match(css, /\.flies \.stage > \.run \{ display: none; \}/);
+});
+
+test('a path becomes points, and a ribbon is drawn from its beginning to its end', () => {
+  assert.deepEqual(along('M0 0L3 0L3 4'), [[[0, 0], [3, 0], [3, 4]]]);
+  const curve = along('M0 0C1 0 2 0 3 0', 3)[0];
+  assert.deepEqual([curve.length, curve[0], curve.at(-1)], [4, [0, 0], [3, 0]]);
+  assert.throws(() => along('M0 0H4'), /does not know/);
+  const lines = written('Say no', [0, 0]).map(({ d }) => ({ d, color: '#1d2a5c', wide: 1 }));
+  const all = ribbons(lines);
+  assert.equal(all.position.length, all.color.length);
+  assert.ok(Math.max(...all.index) < all.position.length / 3);
+  let before = -1;
+  for (let i = 0; i <= 50; i += 1) { const now = all.upTo(i / 50); assert.ok(now >= before && now % 3 === 0); before = now; }
+  assert.deepEqual([all.upTo(0), all.upTo(1)], [0, all.index.length]);
+  // the pen is where the line ends
+  const { x, y } = all.pen(1);
+  const last = along(lines.at(-1).d).at(-1).at(-1);
+  assert.ok(Math.hypot(x - last[0], y - last[1]) < 1e-6);
+});
+
+test('every moment can be drawn, in both directions, on a wide and on a high window', { skip: !existsSync(root + 'node_modules/three') && 'npm install' }, async () => {
+  // a page without a screen
+  const pen = new Proxy({}, { get: (_, name) => (name === 'measureText' ? (text) => ({ width: text.length * 38 }) : () => {}), set: () => true });
+  globalThis.document = { createElement: () => ({ width: 0, height: 0, getContext: () => pen }) };
+  const { Group, Mesh } = await import('three');
+  const { parts } = await import('../film/film.ts');
+  for (const narrow of [false, true]) {
+    const world = new Group();
+    const { play, names } = parts(world, told, { narrow, many: 60 });
+    const look = (t) => {
+      play(t, 2 + t, 1);
+      world.updateMatrixWorld(true);
+      const seen = [];
+      world.traverseVisible((one) => {
+        assert.ok(one.matrixWorld.elements.every(Number.isFinite), `at ${t}`);
+        if (one instanceof Mesh) seen.push(one.matrixWorld.elements.map((each) => each.toFixed(4)).join());
+      });
+      return seen;
+    };
+    const moments = Array.from({ length: 76 }, (_, i) => i / 10);
+    const forward = moments.map(look);
+    const back = [...moments].reverse().map(look).reverse();
+    forward.forEach((seen, i) => assert.deepEqual(back[i], seen, `the picture at ${moments[i]} is another one on the way back`));
+    for (const seen of forward) assert.ok(seen.length > 5);
+    look(T.end);
+    assert.deepEqual(names().map(({ id }) => id).sort(), ['flow', ...ISLES.map(({ id }) => id)].sort());
+    assert.ok(names().every(({ there }) => there === 1));
+    look(T.away - 0.1);
+    assert.equal(names().length, 0);
+  }
+});
+
+test('the eye passes its places without going further than the next one, and rests at the end', async (t) => {
+  if (!existsSync(root + 'node_modules/three')) return t.skip('npm install');
+  const { glide, NARROW, WIDE } = await import('../film/eye.ts');
+  for (const shots of [WIDE, NARROW]) {
+    shots.slice(1).forEach(([when], i) => assert.ok(when > shots[i][0]));
+    assert.ok(shots.at(-1)[0] >= T.end);
+    for (const which of [1, 2, 3, 4, 5, 6, 7]) shots.slice(1).forEach((shot, i) => {
+      const [low, high] = [Math.min(shot[which], shots[i][which]), Math.max(shot[which], shots[i][which])];
+      for (let u = 0; u <= 1; u += 0.1) { const now = glide(shots, shots[i][0] + (shot[0] - shots[i][0]) * u, which); assert.ok(now >= low - 1e-9 && now <= high + 1e-9); }
+    });
+  }
+});
