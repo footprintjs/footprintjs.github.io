@@ -7,12 +7,12 @@ a:I[7150,[],""]
 :HL["/storydeck/_next/static/css/14e45a5764c69de6.css","style"]
 6:T84e,
   *{box-sizing:border-box}
-  .deck-scope{margin:0;padding:0;background:#0a0a0b}
+  .deck-scope{margin:0;padding:0;background:#2a0719}
   .deck-scope{
-    --bg:#0a0a0b;--surface:#141416;--surf2:#1c1c1f;--text:#fafafa;--muted:#a1a1a1;
-    --line:rgba(250,250,250,.10);--line2:rgba(250,250,250,.17);
+    --bg:#2a0719;--surface:#42112c;--surf2:#521a39;--text:#fff5fa;--muted:#e6bfd1;
+    --line:rgba(255,179,214,.18);--line2:rgba(255,179,214,.28);
     --yellow:#ffc700;--run:#2aa8e6;--why:#5ec22e;--navy:#13294d;
-    --eco-core:#ffc700;--eco-agent:#f97316;--eco-ui:#3b82f6;--eco-lens:#10b981;--eco-think:#8b5cf6;
+    --eco-core:#ffc700;--eco-agent:#f97316;--eco-ui:#8db8ff;--eco-lens:#10b981;--eco-think:#8b5cf6;
     --sans:'Space Grotesk',-apple-system,system-ui,sans-serif;
     --mono:'JetBrains Mono',ui-monospace,SFMono-Regular,monospace;
   }
@@ -45,12 +45,12 @@ f:I[4431,[],"OutletBoundary"]
 16:"$Sreact.suspense"
 c:T604,<section data-label="Write once" style="background:var(--bg);color:var(--text);width:1920px;height:1080px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;padding:0 200px;font-family:var(--sans)"><p style="font-family:var(--mono);font-size:30px;letter-spacing:.18em;text-transform:uppercase;color:var(--yellow);margin:0 0 34px">the idea</p><h2 style="font-size:120px;font-weight:700;letter-spacing:-.03em;line-height:1.02;margin:0">Write it once.<br>Show it three&nbsp;ways.</h2><div style="display:flex;gap:32px;margin-top:80px"><div style="flex:1;border:2px solid var(--eco-ui);border-radius:28px;padding:48px;background:rgba(255,255,255,.02)"><div style="font-size:52px;font-weight:600;color:var(--eco-ui)">Read</div><div style="font-size:32px;color:var(--muted);margin-top:16px;line-height:1.4">A detailed article. The SEO surface.</div></div><div style="flex:1;border:2px solid var(--why);border-radius:28px;padding:48px;background:rgba(255,255,255,.02)"><div style="font-size:52px;font-weight:600;color:var(--why)">Scroll</div><div style="font-size:32px;color:var(--muted);margin-top:16px;line-height:1.4">Scrollytelling — a pinned figure that advances.</div></div><div style="flex:1;border:2px solid var(--eco-agent);border-radius:28px;padding:48px;background:rgba(255,255,255,.02)"><div style="font-size:52px;font-weight:600;color:var(--eco-agent)">Watch</div><div style="font-size:32px;color:var(--muted);margin-top:16px;line-height:1.4">An animated, click-through deck.</div></div></div></section>d:T604,<section data-label="Write once" style="background:var(--bg);color:var(--text);width:1920px;height:1080px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;padding:0 200px;font-family:var(--sans)"><p style="font-family:var(--mono);font-size:30px;letter-spacing:.18em;text-transform:uppercase;color:var(--yellow);margin:0 0 34px">the idea</p><h2 style="font-size:120px;font-weight:700;letter-spacing:-.03em;line-height:1.02;margin:0">Write it once.<br>Show it three&nbsp;ways.</h2><div style="display:flex;gap:32px;margin-top:80px"><div style="flex:1;border:2px solid var(--eco-ui);border-radius:28px;padding:48px;background:rgba(255,255,255,.02)"><div style="font-size:52px;font-weight:600;color:var(--eco-ui)">Read</div><div style="font-size:32px;color:var(--muted);margin-top:16px;line-height:1.4">A detailed article. The SEO surface.</div></div><div style="flex:1;border:2px solid var(--why);border-radius:28px;padding:48px;background:rgba(255,255,255,.02)"><div style="font-size:52px;font-weight:600;color:var(--why)">Scroll</div><div style="font-size:32px;color:var(--muted);margin-top:16px;line-height:1.4">Scrollytelling — a pinned figure that advances.</div></div><div style="flex:1;border:2px solid var(--eco-agent);border-radius:28px;padding:48px;background:rgba(255,255,255,.02)"><div style="font-size:52px;font-weight:600;color:var(--eco-agent)">Watch</div><div style="font-size:32px;color:var(--muted);margin-top:16px;line-height:1.4">An animated, click-through deck.</div></div></div></section>e:T84e,
   *{box-sizing:border-box}
-  .deck-scope{margin:0;padding:0;background:#0a0a0b}
+  .deck-scope{margin:0;padding:0;background:#2a0719}
   .deck-scope{
-    --bg:#0a0a0b;--surface:#141416;--surf2:#1c1c1f;--text:#fafafa;--muted:#a1a1a1;
-    --line:rgba(250,250,250,.10);--line2:rgba(250,250,250,.17);
+    --bg:#2a0719;--surface:#42112c;--surf2:#521a39;--text:#fff5fa;--muted:#e6bfd1;
+    --line:rgba(255,179,214,.18);--line2:rgba(255,179,214,.28);
     --yellow:#ffc700;--run:#2aa8e6;--why:#5ec22e;--navy:#13294d;
-    --eco-core:#ffc700;--eco-agent:#f97316;--eco-ui:#3b82f6;--eco-lens:#10b981;--eco-think:#8b5cf6;
+    --eco-core:#ffc700;--eco-agent:#f97316;--eco-ui:#8db8ff;--eco-lens:#10b981;--eco-think:#8b5cf6;
     --sans:'Space Grotesk',-apple-system,system-ui,sans-serif;
     --mono:'JetBrains Mono',ui-monospace,SFMono-Regular,monospace;
   }
