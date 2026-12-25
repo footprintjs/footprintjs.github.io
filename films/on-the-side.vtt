@@ -1,0 +1,37 @@
+WEBVTT
+
+00:00:00.683 --> 00:00:01.526
+The order is done.
+
+00:00:02.041 --> 00:00:04.909
+But the customer still waits, because the shop sends a mail first.
+
+00:00:06.911 --> 00:00:11.358
+In footprintjs, you can start another flow on the side, and not wait for it.
+
+00:00:13.762 --> 00:00:14.905
+The order is taken.
+
+00:00:15.662 --> 00:00:17.327
+The mail starts on the side.
+
+00:00:18.002 --> 00:00:19.386
+And the thank you comes at once.
+
+00:00:20.082 --> 00:00:21.526
+The mail is done a little later.
+
+00:00:24.433 --> 00:00:25.335
+Here is the code.
+
+00:00:25.971 --> 00:00:29.158
+One call starts the mail, and the next step does not wait for it.
+
+00:00:31.040 --> 00:00:35.028
+The recorder keeps the steps of the main way, and where the mail was started.
+
+00:00:38.012 --> 00:00:39.355
+That is on the side.
+
+00:00:40.131 --> 00:00:42.416
+The main way goes on, and the rest follows.

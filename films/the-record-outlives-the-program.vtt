@@ -1,0 +1,43 @@
+WEBVTT
+
+00:00:00.702 --> 00:00:02.246
+The program crashed in the night.
+
+00:00:02.941 --> 00:00:04.667
+Its notes were in its memory.
+
+00:00:05.343 --> 00:00:06.304
+So they are gone too.
+
+00:00:07.571 --> 00:00:11.337
+In footprintjs, each step can go to a file as soon as it is done.
+
+00:00:12.701 --> 00:00:14.987
+The first step is done, and goes to the file.
+
+00:00:15.741 --> 00:00:17.847
+The second step is done, and goes to the file.
+
+00:00:18.582 --> 00:00:19.924
+Then the program is killed.
+
+00:00:22.733 --> 00:00:23.635
+Here is the code.
+
+00:00:24.272 --> 00:00:25.615
+One line names the file.
+
+00:00:26.411 --> 00:00:28.776
+And one line reads it, also after a crash.
+
+00:00:30.722 --> 00:00:31.805
+We killed it for this film.
+
+00:00:32.441 --> 00:00:34.868
+And the file still has both steps, and what they wrote.
+
+00:00:37.391 --> 00:00:39.497
+That is a record that outlives the program.
+
+00:00:40.111 --> 00:00:42.218
+You can read every step that reached the file.

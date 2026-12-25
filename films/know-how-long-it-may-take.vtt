@@ -1,0 +1,37 @@
+WEBVTT
+
+00:00:00.741 --> 00:00:03.228
+How long can this take, if everything goes wrong?
+
+00:00:03.861 --> 00:00:06.808
+Most of the time, nobody knows, until it happens.
+
+00:00:07.951 --> 00:00:10.817
+In footprintjs, each step can have a time limit.
+
+00:00:11.530 --> 00:00:14.358
+And the chart adds them up, before anything runs.
+
+00:00:15.421 --> 00:00:17.447
+The order gets one hundred milliseconds.
+
+00:00:18.061 --> 00:00:20.567
+The card may try three times, and wait in between.
+
+00:00:21.322 --> 00:00:23.106
+And sending gets five hundred.
+
+00:00:25.473 --> 00:00:26.375
+Here is the code.
+
+00:00:26.991 --> 00:00:29.838
+A limit for each step, and one question to the whole chart.
+
+00:00:31.481 --> 00:00:33.367
+In the worst case, that is four seconds.
+
+00:00:34.062 --> 00:00:35.666
+You have five, so it fits.
+
+00:00:38.111 --> 00:00:41.377
+Now you know how long it may take, before the first customer has to wait.

@@ -1,0 +1,43 @@
+WEBVTT
+
+00:00:00.721 --> 00:00:03.548
+A customer asks: why did my payment take so long?
+
+00:00:04.122 --> 00:00:05.685
+The log only says: paid.
+
+00:00:07.351 --> 00:00:11.958
+In footprintjs, you say how often a step may try, and how long it waits in between.
+
+00:00:13.781 --> 00:00:15.207
+The bank does not answer.
+
+00:00:15.781 --> 00:00:17.806
+So the step waits, and tries again.
+
+00:00:18.502 --> 00:00:19.546
+Still no answer.
+
+00:00:20.183 --> 00:00:21.287
+It waits a little longer.
+
+00:00:21.841 --> 00:00:23.968
+And the third time, the bank answers.
+
+00:00:26.173 --> 00:00:27.075
+Here is the code.
+
+00:00:27.711 --> 00:00:30.377
+One line: three attempts, and a longer wait each time.
+
+00:00:31.841 --> 00:00:33.546
+The failed tries are in the record too.
+
+00:00:34.181 --> 00:00:37.168
+You see each one, why it failed, and how long it waited.
+
+00:00:39.112 --> 00:00:40.657
+That is try again.
+
+00:00:41.211 --> 00:00:43.737
+You set the limit, and every try is in the record.

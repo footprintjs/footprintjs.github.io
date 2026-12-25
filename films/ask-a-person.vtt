@@ -1,0 +1,43 @@
+WEBVTT
+
+00:00:00.722 --> 00:00:02.446
+A customer wants the money back.
+
+00:00:03.161 --> 00:00:04.926
+Should the program decide that on its own?
+
+00:00:05.661 --> 00:00:07.126
+Some steps need a person.
+
+00:00:08.551 --> 00:00:11.578
+In footprintjs, a step can ask a person.
+
+00:00:12.151 --> 00:00:14.317
+The flow stops there, and waits for the answer.
+
+00:00:15.421 --> 00:00:18.468
+Its state becomes one small text, and you can keep it.
+
+00:00:19.081 --> 00:00:20.606
+For a minute, or for a month.
+
+00:00:22.152 --> 00:00:23.374
+Then the person says yes.
+
+00:00:24.171 --> 00:00:26.958
+The flow goes on from the same place, and the money goes back.
+
+00:00:28.782 --> 00:00:29.646
+Here is the code.
+
+00:00:30.241 --> 00:00:33.047
+One part asks the question, and one part gets the answer.
+
+00:00:34.210 --> 00:00:38.238
+The recorder keeps where it stopped, where it went on, and what the answer was.
+
+00:00:40.601 --> 00:00:42.286
+That is ask a person.
+
+00:00:42.981 --> 00:00:45.187
+The program waits, and a person decides.

@@ -1,0 +1,49 @@
+WEBVTT
+
+00:00:00.721 --> 00:00:03.107
+A customer asks: why will it come tomorrow?
+
+00:00:03.821 --> 00:00:07.327
+The answer is in one long function, and nobody wants to read it.
+
+00:00:08.971 --> 00:00:12.298
+In footprintjs, you write the work as steps.
+
+00:00:12.992 --> 00:00:14.135
+First, add up.
+
+00:00:14.892 --> 00:00:16.074
+Then, set the tier.
+
+00:00:16.872 --> 00:00:18.075
+Then, promise a day.
+
+00:00:19.262 --> 00:00:20.222
+The prices go in.
+
+00:00:21.161 --> 00:00:22.887
+The total is one hundred and forty-nine.
+
+00:00:23.562 --> 00:00:24.644
+That makes it premium.
+
+00:00:25.341 --> 00:00:26.307
+So it arrives tomorrow.
+
+00:00:28.073 --> 00:00:28.975
+Here is the code.
+
+00:00:29.631 --> 00:00:31.897
+Each step is a small function with a name.
+
+00:00:33.122 --> 00:00:34.808
+Each step leaves what it wrote.
+
+00:00:35.321 --> 00:00:38.028
+The total, the tier, and the day, in this order.
+
+00:00:40.191 --> 00:00:41.875
+That is step by step.
+
+00:00:42.811 --> 00:00:45.597
+One step hands over to the next, and you can read the whole way.
