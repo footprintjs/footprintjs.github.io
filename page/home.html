@@ -48,7 +48,11 @@
           if (kept) document.documentElement.dataset.theme = kept;
         } catch (e) {}
         /* The story in 3D goes on with the scrolling. Without WebGL, and for readers who asked for less motion, a drawn picture tells it. */
-        if (window.WebGL2RenderingContext && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('flies');
+        if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          // the room for the story is only made if this browser can really draw it: a link into the page must not land beside its place
+          const pen = document.createElement('canvas').getContext('webgl2');
+          if (pen) { document.documentElement.classList.add('flies'); pen.getExtension('WEBGL_lose_context')?.loseContext(); }
+        }
       })();
     </script>
 {{jsonld}}
@@ -82,7 +86,7 @@
             <p class="go"><a class="button main" href="#pattern">See the idea</a><a class="button" href="#libraries">Find your library</a></p>
           </div>
           {{tells}}
-          <nav class="isles" aria-label="The libraries around the flow">{{isles}}</nav>
+          <nav class="isles" aria-label="The two patterns and their libraries">{{isles}}</nav>
           <a class="scroll-on" href="#story" data-stop-next aria-hidden="true" tabindex="-1">{{scroll}}</a>
           <nav class="parts" aria-label="The parts of the story">{{stops}}<a class="over" href="#pattern">Skip</a></nav>
           <script type="application/json" data-told>{{told}}</script>
@@ -207,7 +211,19 @@
 
       <section class="family" id="family" aria-labelledby="family-title">
         <div class="wide">
-          <h2 id="family-title" data-hand>The whole family</h2>
+          <h2 id="family-title" data-hand>What is built from what</h2>
+          <p class="under">Two parts are at the heart, and the others are made with them.</p>
+          <div class="heart">
+            {{system}}
+            <dl>
+              <div class="is-idea"><dt data-hand>The idea</dt><dd>Work leaves prints, so you can walk back.</dd></div>
+              <div class="is-inner"><dt data-hand>The two parts</dt><dd><a href="https://footprintjs.github.io/footPrint/">footprintjs</a> is the flowchart pattern in JavaScript and TypeScript: it runs your plan. <a href="https://footprintjs.github.io/foottrace/">foottrace</a> is the record, and the way back through it. Every library on the outer ring needs both.</dd></div>
+              <div class="is-plan"><dt data-hand>With a plan</dt><dd>Somebody draws the steps first, and each run follows them: an AI agent, a small shop, a film. That is <a href="/blog/the-flowchart-pattern/">the flowchart pattern</a>.</dd></div>
+              <div class="is-trail"><dt data-hand>Without a plan</dt><dd>Apps and charts that people use as they like. An agent can use the same screen, and act on it. Each action leaves a print. That is <a href="/blog/the-trail-pattern/">the trail pattern</a>.</dd></div>
+            </dl>
+          </div>
+          <p class="asked">Drawn from what the published packages need, asked on {{asked}}. Two small helpers are not in the picture: ContextFootprint, which AgentFootprint needs, and footprint-story, which StoryReel and StoryDeck need.</p>
+          <h3 class="each" data-hand>Each of them</h3>
           <p class="under">Separate libraries, each with its own dependencies and limits.</p>
           <div class="groups">
 {{family}}

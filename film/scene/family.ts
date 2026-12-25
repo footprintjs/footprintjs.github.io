@@ -1,13 +1,14 @@
-/** The family: roads go from the flow to every library. What stands on each island shows what the library does, in its own colour. */
+/** The family: roads go from the flow, and from the trail beside it, to the libraries. What stands on each island shows what the library does, in its own colour. */
 import { CatmullRomCurve3, CylinderGeometry, Group, Shape, Vector3, type Object3D } from 'three';
 import { GOLD, INK, WHITE, ball, box, brick, cut, drawn, draws, paint, pop, put, size, solid, weld, words, type Drawing, type V } from '../ink.ts';
-import { ISLES } from '../isles.ts';
+import { ISLES, MIDDLES } from '../isles.ts';
 import { ease, lerp, win } from '../math.ts';
 import { T } from '../script.ts';
 import type { Line, Spot } from '../strokes.ts';
 import { FLOOR } from './floor.ts';
 import { prints, stepsAlong } from './feet.ts';
 import { robotOf } from './robot.ts';
+import { edge, trail } from './trail.ts';
 
 type Moves = (clock: number) => void;
 const still: Moves = () => {};
@@ -105,33 +106,50 @@ export interface Family {
   /** The places of the names, just in front of each island. */
   readonly names: () => readonly { readonly id: string; readonly at: V; readonly there: number }[];
 }
+/** When the family comes: first what is built on the flow, then the trail with its own, and at last the road to what foottrace reads. */
+const COMES = { flow: 0.05, trail: 0.17, reads: 0.3 } as const;
+const MIDDLE_AT = 0.13;
+
+/** A road from one place to another, with footprints that go out on it. `begins`: how far from the middle. From the flow it begins below the edge of the board. */
+function road(to: Object3D, from: Spot, until: Spot, starts: number, bends: number, begins: (ux: number, uz: number) => number) {
+  const [dx, dz] = [until[0] - from[0], until[1] - from[1]];
+  const far = Math.hypot(dx, dz);
+  const [ux, uz] = [dx / far, dz / far];
+  const first = begins(ux, uz);
+  // it bends a little
+  const curve = new CatmullRomCurve3([[first, 0], [lerp(first, far - 1.6, 0.55), bends], [far - 1.6, 0]].map(([along, off]) => new Vector3(from[0] + ux * along! - uz * off!, 0, from[1] + uz * along! + ux * off!)));
+  const points = curve.getSpacedPoints(26);
+  const side = (off: number): Spot[] => points.map((p, k) => { const [a, b] = [points[Math.max(0, k - 1)]!, points[Math.min(points.length - 1, k + 1)]!]; const long = Math.hypot(b.x - a.x, b.z - a.z); return [p.x - ((b.z - a.z) / long) * off, p.z + ((b.x - a.x) / long) * off]; });
+  const path = (spots: readonly Spot[]) => spots.map(([a, b], k) => `${k ? 'L' : 'M'}${a.toFixed(3)} ${b.toFixed(3)}`).join('');
+  const lay = (d: string, wide: number, up: number, ink: Drawing['material']) => { const one = drawn(to, [{ d, color: INK, wide } satisfies Line], [0, up, 0], { ink }); one.rotation.x = -Math.PI / 2; return one; };
+  const lines = [lay(path(side(0)), 1.5, 0.015, FLOOR.road), lay(path(side(0.78)), 0.09, 0.022, FLOOR.ink), lay(path(side(-0.78)), 0.09, 0.022, FLOOR.ink)];
+  const { steps, long } = stepsAlong(side(0).map(([a, b]) => [a, -b] as const), 0.72, 0.2);
+  const ground = put(to, new Group());
+  ground.rotation.x = -Math.PI / 2;
+  const goes = prints(ground, steps, 0.62, '#f0a400', 0.035);
+  return (t: number) => {
+    const laid = ease.inOut(win(starts, starts + 0.22, t));
+    for (const line of lines) { line.visible = laid > 0; draws(line, laid); }
+    goes(({ far: at }) => (at < long * win(starts + 0.05, starts + 0.3, t) ? 1 : 0));
+  };
+}
+
 export function family(to: Object3D, narrow: boolean): Family {
   const all = put(to, new Group());
+  const at = ({ wide, narrow: high }: { readonly wide: Spot; readonly narrow: Spot }) => (narrow ? high : wide);
+  const walks = trail(all, at(MIDDLES.trail));
   const isles = ISLES.map((isle, i) => {
-    const [x, z] = narrow ? isle.narrow : isle.wide;
-    const [far, starts] = [Math.hypot(x, z), T.away + 0.06 + i * 0.022];
-    const [ux, uz] = [x / far, z / far];
-    // the road begins below the edge of the board, and it bends a little
-    const bend = (i % 2 ? 1 : -1) * 0.9;
-    const middle = lerp(2, far - 1.6, 0.55);
-    const curve = new CatmullRomCurve3([[1.6, 0], [middle, bend], [far - 1.6, 0]].map(([along, off]) => new Vector3(ux * along! - uz * off!, 0, uz * along! + ux * off!)));
-    const points = curve.getSpacedPoints(26);
-    const side = (off: number): Spot[] => points.map((p, k) => { const [a, b] = [points[Math.max(0, k - 1)]!, points[Math.min(points.length - 1, k + 1)]!]; const long = Math.hypot(b.x - a.x, b.z - a.z); return [p.x - ((b.z - a.z) / long) * off, p.z + ((b.x - a.x) / long) * off]; });
-    const path = (spots: readonly Spot[]) => spots.map(([a, b], k) => `${k ? 'L' : 'M'}${a.toFixed(3)} ${b.toFixed(3)}`).join('');
-    const lay = (d: string, wide: number, up: number, ink: Drawing['material']) => { const one = drawn(all, [{ d, color: INK, wide } satisfies Line], [0, up, 0], { ink }); one.rotation.x = -Math.PI / 2; return one; };
-    const roads = [lay(path(side(0)), 1.5, 0.015, FLOOR.road), lay(path(side(0.78)), 0.09, 0.022, FLOOR.ink), lay(path(side(-0.78)), 0.09, 0.022, FLOOR.ink)];
-    // footprints go out on it
-    const { steps, long } = stepsAlong(side(0).map(([a, b]) => [a, -b] as const), 0.72, 0.2);
-    const ground = put(all, new Group());
-    ground.rotation.x = -Math.PI / 2;
-    const goes = prints(ground, steps, 0.62, '#f0a400', 0.035);
-
+    const [x, z] = at(isle);
+    const starts = T.away + COMES[isle.of] + (i % 4) * 0.022;
+    const roads = [road(all, at(MIDDLES[isle.of]), [x, z], starts, i % 2 ? 0.9 : -0.9, isle.of === 'flow' ? () => 1.6 : edge)];
+    const other = ISLES.find(({ id }) => id === isle.reads);
+    if (other) roads.push(road(all, at(other), [x, z], T.away + COMES.reads, narrow ? 0.7 : -0.7, () => 1.6));
     const island = put(all, new Group(), [x, 0, z]);
     const disc = put(island, new Group());
     solid(disc, new CylinderGeometry(2.15, 2.3, 0.4, 44), isle.color, [0, 0.2, 0], { line: 0.06 });
     weld(disc);
     const stands = put(island, new Group(), [0, 0.4, 0]);
-    return { isle, island, stands, moves: STANDS[isle.id]!(stands), roads, goes, long, starts, x, z, i };
+    return { isle, island, stands, moves: STANDS[isle.id]!(stands), roads, starts, x, z, i };
   });
   let shown: { id: string; at: V; there: number }[] = [];
   return {
@@ -139,13 +157,11 @@ export function family(to: Object3D, narrow: boolean): Family {
       all.visible = t > T.away;
       shown = [];
       if (!all.visible) return;
-      shown.push({ id: 'flow', at: [0, 0.1, 3], there: win(T.there - 0.02, T.there + 0.06, t) });
-      for (const { isle, island, stands, moves, roads, goes, long, starts, x, z, i } of isles) {
-        const laid = ease.inOut(win(starts, starts + 0.22, t));
-        for (const road of roads) { road.visible = laid > 0; draws(road, laid); }
-        goes(({ far }) => (far < long * win(starts + 0.05, starts + 0.3, t) ? 1 : 0));
-        const there = pop(t, starts + 0.14, Infinity, 0.13);
-        size(island, there * 1.14);
+      walks(t - T.away - MIDDLE_AT);
+      for (const { id, wide, narrow: high } of Object.values(MIDDLES)) { const [x, z] = at({ wide, narrow: high }); shown.push({ id, at: [x, 0.1, z + 3], there: win(T.there - 0.02, T.there + 0.06, t) }); }
+      for (const { isle, island, stands, moves, roads, starts, x, z, i } of isles) {
+        for (const lay of roads) lay(t);
+        size(island, pop(t, starts + 0.14, Infinity, 0.13) * 1.14);
         if (island.visible) { size(stands, pop(t, starts + 0.19, Infinity, 0.13)); moves(clock + i * 1.7); }
         shown.push({ id: isle.id, at: [x, 0.1, z + 2.7], there: win(starts + 0.24, starts + 0.32, t) });
       }

@@ -13,11 +13,12 @@ import { stripTypeScriptTypes } from 'node:module';
 import { colours, Sheet } from '../pictures/kit/frames.ts';
 import { SHARED } from '../pictures/kit/iso.ts';
 import { byKind, byStep, fromFiles, fromFlow, road, STEPS } from '../pictures/doodles.ts';
-import { ISLES } from '../film/isles.ts';
+import { ISLES, MIDDLES } from '../film/isles.ts';
 import { FROM, WORDS } from '../film/script.ts';
 import { FLOW, PLACES } from '../pictures/run.ts';
 import { FILES, nameOf } from '../pictures/today.ts';
 import { CALLS, universe } from '../pictures/universe.ts';
+import { ASKED, system } from '../pictures/system.ts';
 import { TILES } from '../pictures/tiles.ts';
 import { drawnAs, figure, frames } from './figure.mjs';
 import { byHand, writeByHand } from './hand.mjs';
@@ -38,16 +39,16 @@ const drawn = (sheet, picture, seen) => drawnAs(picture.at(sheet.still), picture
 const told = universe();
 const TURNS = [
   ['It begins on a whiteboard.', 'Boxes, arrows, a decision. Your business logic is a flowchart.'],
-  ['Then it is cut into code.', 'Controllers, models, services, views. Each step goes into another file, and the arrows get lost.'],
+  ['Then it is cut into code.', 'Controllers, models, services, views. The steps go into different files, and the arrows get lost.'],
   ['Then come logs and traces.', 'They say what ran, and in which order. Why is only there if somebody wrote it down.'],
   ['Then an AI has to work it out.', 'It reads all the lines and draws the board again. Where the lines say nothing, it has to guess.'],
   ['You had that drawing on day one.', 'So keep it. Each box becomes a step in the code, with the same name. You write it, or your AI does.'],
   ['It runs, and keeps its own record.', 'Ask why, and only the steps behind the answer light up. The points played no part.'],
-  ['One pattern. A family around it.', 'These libraries build on the flow, or read what it leaves.'],
+  ['Two patterns. One family.', 'With a plan, each step of it leaves a print. Without one, each action does.'],
 ];
 const run = figure({
   sheet: told.sheet, picture: told.picture, drawn: told.drawn, turns: told.turns, words: TURNS,
-  seen: 'Somebody draws six steps on a whiteboard, with arrows between them: refund asked, find order, count points, in time, pay back, say no. Then the boxes are cut out and go into four files: controller, order model, payment service and view. The arrows fall down. Each file writes lines of a log, and a trace ties the lines of one request together. A robot reads all of them and draws the board again, with question marks and an empty box, and asks: because of the points? Then the first drawing is back. It is laid down, and each box becomes a step of the code. It runs. A refund is asked for. The order is 45 days old, the limit is 30, and the answer is: no refund. A person asks why. The steps behind the answer light up in green: say no, in time, find order, refund asked. Count points stays dark. Then the flow becomes small and is the middle, and the libraries go around it.',
+  seen: 'Somebody draws six steps on a whiteboard, with arrows between them: refund asked, find order, count points, in time, pay back, say no. Then the boxes are cut out and go into four files: controller, order model, payment service and view. The arrows fall down. Each file writes lines of a log, and a trace ties the lines of one request together. A robot reads all of them and draws the board again, with question marks and an empty box, and asks: because of the points? Then the first drawing is back. It is laid down, and each box becomes a step of the code. It runs. A refund is asked for. The order is 45 days old, the limit is 30, and the answer is: no refund. A person asks why. The steps behind the answer light up in green: say no, in time, find order, refund asked. Count points stays dark. Then the flow becomes small, with footprintjs, AgentFootprint, Blueprint and StoryReel around it. Next to it is a trail that nobody planned, with HACI Footprint and VizFootprint. foottrace stands between the two.',
   more: '',
 });
 
@@ -63,7 +64,8 @@ const film = {
 };
 if (stepsOf.length !== CALLS.length) throw new Error('A step of the flow has no line of code.');
 const tells = WORDS.map(({ title, text, from }) => `<div class="tells" data-say><p class="film-title">${byHand(title)}</p><p>${esc(text)}</p>${from ? `<p class="source">${esc(FROM[from])}</p>` : ''}</div>`).join('\n          ');
-const isles = ISLES.map(({ id, name, also, href }) => `<a href="${href}" data-isle="${id}">${esc(name)}${also ? `<small>${esc(also)}</small>` : ''}</a>`).join('') + '<a class="middle" href="#pattern" data-isle="flow">The flowchart pattern</a>';
+const isles = ISLES.map(({ id, name, also, href }) => `<a href="${href}" data-isle="${id}">${esc(name)}${also ? `<small>${esc(also)}</small>` : ''}</a>`).join('')
+  + Object.values(MIDDLES).map(({ id, name, also, href }) => `<a class="middle" href="${href}" data-isle="${id}">${esc(name)}<small>${esc(also)}</small></a>`).join('');
 const stops = ['Build software you can ask why', ...WORDS.map(({ title }) => title)].map((title) => `<a href="#story" data-stop aria-label="${esc(title)}"><i></i></a>`).join('');
 
 /* ── the tiles ── */
@@ -78,6 +80,14 @@ const tiles = JSON.parse(read('page/tiles.json')).map((tile) => {
             </article>`;
 }).join('\n');
 
+/* ── what is built from what ── */
+const whole = (() => {
+  const { picture, still } = system();
+  const sheet = new Sheet(picture, still);
+  const seen = 'A drawn solar system. In the middle is a whiteboard with a small flowchart, and its name is: the idea. On the inner ring are footprintjs and foottrace. On the outer ring are AgentFootprint, HACI Footprint, VizFootprint, StoryReel with StoryDeck, and Blueprint with Smallbusiness on it. Between HACI Footprint and VizFootprint the ring is made of footprints.';
+  return `<div class="system" data-picture style="${colours(picture)}"><div class="picture">${drawn(sheet, picture, seen)}</div>${frames(sheet)}</div>`;
+})();
+
 /* ── the family ── */
 const family = data.family.map(({ title, ids }) => `            <section><h3>${esc(title)}</h3><ul>
 ${ids.map((id) => data.nodes.find((node) => node.id === id)).map((node) => `              <li id="card-${node.id}"><b>${esc(node.name)}</b>${node.status ? `<span class="status">${esc(node.status)}</span>` : ''}<p>${esc(node.short_line)}</p><p class="links">${linksOf(node).map(({ href, label }) => `<a href="${href}" aria-label="${esc(node.name)}: ${esc(label)}">${esc(label)}</a>`).join('')}</p></li>`).join('\n')}
@@ -90,7 +100,8 @@ const slots = {
   jsonld: structured(data, page),
   shared: `<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>${SHARED}</defs></svg>`,
   logo: read('page/logo.svg.html').trim(),
-  run, proof, tiles, family,
+  run, proof, tiles, family, system: whole,
+  asked: new Date(ASKED).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }),
   tells, isles, stops, scroll: byHand('Scroll').replace(/<span class="read">.*?<\/span>/, '') + '<svg class="down" viewBox="0 0 24 34"><path d="M12 3C11 11 13 18 12 29M4 21L12 30L20 20"/></svg>',
   told: JSON.stringify(film).replaceAll('<', '\\u003c'),
   // the drawings of the story, and the code that ran, a line for each step

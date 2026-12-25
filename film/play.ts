@@ -6,6 +6,8 @@ import { SAYS, STOPS, T, type Told } from './script.ts';
 
 /** How long the pen draws at the beginning, and after how long without a visitor's hand everything comes to rest, in seconds. */
 const [DRAWS, RESTS] = [6.2, 40] as const;
+/** How high a name is, in pixels. */
+const NAMES = 44;
 
 export function play(root: HTMLElement): void {
   const one = <E extends Element>(name: string) => root.querySelector<E>(name)!;
@@ -32,6 +34,8 @@ export function play(root: HTMLElement): void {
     return clamp((parseFloat(getComputedStyle(stage).top) - top) / (height - stage.offsetHeight)) * T.end;
   };
   let part = -1;
+  /** Paper behind the words, so that they can be read over everything: as much as these words need. */
+  const paper = () => { const card = cards[part]; if (card) stage.style.setProperty('--words', `${card.offsetTop + card.offsetHeight}px`); };
   const show = () => {
     const spots = film.draw(t, clock, Math.max(ink, win(0.02, 0.4, t)), lean);
     for (const { id, x, y, there } of spots) {
@@ -46,6 +50,7 @@ export function play(root: HTMLElement): void {
     cards.forEach((card, i) => { card.classList.toggle('on', i === now); card.inert = i !== now; });
     if (now >= 0) stops.forEach((stop, i) => { stop.classList.toggle('past', i <= now); if (i === now) stop.setAttribute('aria-current', 'step'); else stop.removeAttribute('aria-current'); });
     root.dataset['part'] = String(now);
+    paper();
   };
   const tick = (now: number) => {
     const passed = Math.min(0.05, (now - before) / 1000 || 0);
@@ -77,9 +82,12 @@ export function play(root: HTMLElement): void {
   const sizes = new ResizeObserver(() => {
     const [width, height] = [stage.clientWidth, stage.clientHeight];
     if (!width || !height) return;
-    const later = cards.slice(1).map(free);
+    const later = cards.slice(1, -1).map(free);
     const least = later.reduce((a, b) => (b.wide * b.tall < a.wide * a.tall ? b : a));
-    film.resize(width, height, Math.min(devicePixelRatio, narrow ? 2 : 1.75), free(cards[0]!), least);
+    // at the end the names of the libraries stand under their islands, and they need room too
+    const last = free(cards.at(-1)!);
+    film.resize(width, height, Math.min(devicePixelRatio, narrow ? 2 : 1.75), [free(cards[0]!), least, { ...last, tall: last.tall - NAMES }]);
+    paper();
     if (t >= 0) show();
     wake();
   });
@@ -92,7 +100,6 @@ export function play(root: HTMLElement): void {
     const { top, height } = root.getBoundingClientRect();
     scrollTo({ top: scrollY + top - parseFloat(getComputedStyle(stage).top) + ((height - stage.offsetHeight) * STOPS[i]!) / T.end });
   }));
-  // a link that has the focus is brought to where it can be seen
   dark.addEventListener('change', night);
   new MutationObserver(night).observe(page, { attributes: true, attributeFilter: ['data-theme'] });
   root.addEventListener('film:to', (event) => { const { detail } = event as CustomEvent<number | undefined>; fixed = detail; if (detail !== undefined) { t = detail; ink = 1; clock = 3 + detail; } frame = 0; show(); wake(); });

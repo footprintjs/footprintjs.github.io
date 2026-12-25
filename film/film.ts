@@ -1,6 +1,6 @@
 /** Puts the world together, and draws it at one moment. */
 import { PCFShadowMap, Scene, Vector3, WebGLRenderer, type Object3D } from 'three';
-import { eye, type Room } from './eye.ts';
+import { eye, type Rooms } from './eye.ts';
 import { redraw } from './ink.ts';
 import { board } from './scene/board.ts';
 import { family, type Family } from './scene/family.ts';
@@ -28,7 +28,7 @@ export function parts(to: Object3D, told: Told, { narrow, many }: { readonly nar
 
 export interface Name { readonly id: string; readonly x: number; readonly y: number; readonly there: number }
 export interface Film {
-  resize(width: number, height: number, density: number, first: Room, later: Room): void;
+  resize(width: number, height: number, density: number, rooms: Rooms): void;
   /** Draws a moment, and returns where the names of the libraries are in the window. `ink`: how much of the first drawing the pen has done. */
   draw(t: number, clock: number, ink: number, lean: readonly [number, number]): readonly Name[];
   night(is: boolean): void;
@@ -44,11 +44,11 @@ export function open(canvas: HTMLCanvasElement, told: Told, narrow: boolean): Fi
   const spot = new Vector3();
   let [wide, tall] = [1, 1];
   return {
-    resize(width, height, density, first, later) {
+    resize(width, height, density, rooms) {
       [wide, tall] = [width, height];
       renderer.setPixelRatio(density);
       renderer.setSize(width, height, false);
-      resize(width, height, first, later);
+      resize(width, height, rooms);
     },
     draw(t, clock, ink, lean) {
       redraw(clock);

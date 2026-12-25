@@ -6,7 +6,7 @@
 .flies .stage > canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; opacity: 0; transition: opacity 0.7s; }
 .flies [data-ready] .stage > canvas { opacity: 1; }
 /* paper behind the words, so that they can be read over everything */
-.flies .stage::before { content: ''; position: absolute; z-index: 1; inset: 0 0 auto; height: 45%; background: linear-gradient(var(--paper) 62%, transparent); pointer-events: none; }
+.flies .stage::before { content: ''; position: absolute; z-index: 1; inset: 0 0 auto; height: calc(var(--words, 28%) + 3.5rem); background: linear-gradient(var(--paper) calc(100% - 3.2rem), transparent); pointer-events: none; transition: height 0.4s; }
 .flies [data-say] { position: absolute; z-index: 2; inset: clamp(0.8rem, 2.2svh, 1.4rem) clamp(1.1rem, 4vw, 2.5rem) auto; opacity: 0; translate: 0 0.7rem; visibility: hidden; transition: opacity 0.3s, translate 0.3s, visibility 0s 0.3s; }
 .flies [data-say].on, .flies .story:not([data-ready]) .hero-words { opacity: 1; translate: none; visibility: visible; transition: opacity 0.45s 0.12s, translate 0.45s 0.12s, visibility 0s; }
 .flies .story h1 { font-size: clamp(2.3rem, 1.2rem + 5vw, 3.4rem); }
@@ -42,6 +42,8 @@
 @keyframes nods { 50% { translate: 0 0.45rem; } }
 
 @media (orientation: portrait) { .flies .scroll-on { bottom: calc(100lvh - 100svh + 3.3rem); right: 1.1rem; } .isles small { display: none; } }
+@media (orientation: portrait) and (max-width: 23.75rem), (orientation: portrait) and (max-height: 43.75rem) { .isles a { padding: 0.05rem 0.35rem 0.1rem; border-width: 1.5px; font-size: 0.7rem; } }
+@media (orientation: landscape) and (max-height: 24rem) { .flies .isles a { padding: 0 0.3rem 0.05rem; border-width: 1.5px; font-size: 0.6rem; } .flies [data-part='7'] .parts { scale: 0.62; } }
 @media (min-width: 40rem) and (orientation: landscape) {
   .flies .story { --beside: 1; }
   .flies .stage::before { inset: 0 auto 0 0; width: min(47vw, 47rem); height: auto; background: linear-gradient(90deg, var(--paper) 62%, transparent); }

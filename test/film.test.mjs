@@ -5,8 +5,9 @@ import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { FROM, SAYS, STOPS, T, WORDS } from '../film/script.ts';
 import { along, ribbons } from '../film/strokes.ts';
-import { ISLES } from '../film/isles.ts';
+import { ISLES, MIDDLES } from '../film/isles.ts';
 import { written } from '../pictures/kit/hand.ts';
+import { BODIES, holds, SMALL } from '../pictures/system.ts';
 import { sourcesOf } from '../scripts/film-sources.mjs';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
@@ -73,6 +74,29 @@ test('a path becomes points, and a ribbon is drawn from its beginning to its end
   assert.ok(Math.hypot(x - last[0], y - last[1]) < 1e-6);
 });
 
+test('each library is on its own side, and only foottrace has a road to the other one', () => {
+  const side = (way) => ISLES.filter(({ of }) => of === way).map(({ id }) => id).sort();
+  assert.deepEqual(side('trail'), ['hcifootprint', 'vizfootprint']);
+  assert.deepEqual(side('flow'), ['agentfootprint', 'blueprint', 'footprintjs', 'foottrace', 'storyreel']);
+  // Viz writes a record of its own kind, and foottrace does not read it: https://github.com/footprintjs/vizfootprint (README, limits)
+  assert.deepEqual(ISLES.filter(({ reads }) => reads).map(({ id, reads }) => [id, reads]), [['foottrace', 'hcifootprint']]);
+});
+
+test('the rings are what the packages need', () => {
+  const needs = JSON.parse(readFileSync(root + 'record/needs.json', 'utf8'));
+  holds(needs);
+  const other = (name, needed) => ({ ...needs, packages: { ...needs.packages, [name]: { ...needs.packages[name], needs: needed } } });
+  assert.throws(() => holds(other('vizfootprint', ['footprintjs'])), /vizfootprint does not need foottrace/);
+  assert.throws(() => holds(other('agentfootprint', ['footprintjs', 'foottrace', 'another'])), /needs another too/);
+  assert.throws(() => holds(other('foottrace', ['footprintjs'])), /in the middle/);
+  assert.throws(() => holds(other('smallbusiness-footprint', ['footprintjs', 'foottrace'])), /Blueprint/);
+  // the helpers that are not drawn are named below the picture
+  for (const [name, { needs: all }] of Object.entries(needs.packages)) for (const small of all.filter((each) => SMALL.includes(each))) assert.ok(html.toLowerCase().includes(small), `${name} needs ${small}`);
+  // every library of the picture has its link below it
+  const list = html.slice(html.indexOf('id="family-title"'));
+  for (const { name, also } of BODIES) for (const each of [name, also?.split(' ').at(-1)]) if (each) assert.ok(list.includes(`${each}</`), each);
+});
+
 test('every moment can be drawn, in both directions, on a wide and on a high window', { skip: !existsSync(root + 'node_modules/three') && 'npm install' }, async () => {
   // a page without a screen
   const pen = new Proxy({}, { get: (_, name) => (name === 'measureText' ? (text) => ({ width: text.length * 38 }) : () => {}), set: () => true });
@@ -98,7 +122,7 @@ test('every moment can be drawn, in both directions, on a wide and on a high win
     forward.forEach((seen, i) => assert.deepEqual(back[i], seen, `the picture at ${moments[i]} is another one on the way back`));
     for (const seen of forward) assert.ok(seen.length > 5);
     look(T.end);
-    assert.deepEqual(names().map(({ id }) => id).sort(), ['flow', ...ISLES.map(({ id }) => id)].sort());
+    assert.deepEqual(names().map(({ id }) => id).sort(), [...Object.keys(MIDDLES), ...ISLES.map(({ id }) => id)].sort());
     assert.ok(names().every(({ there }) => there === 1));
     look(T.away - 0.1);
     assert.equal(names().length, 0);

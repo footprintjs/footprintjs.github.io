@@ -21,7 +21,9 @@ The home page is built round one idea. A record is notes with edges between them
 
 Either way you get a stitched record you can walk back and replay. A side effect is an audit trail for security monitoring. Default stitching can still have gaps, and record formats and capture limits differ by library.
 
-The story at the top of the home page ends with the family: roads lead from the flowchart pattern to seven of the libraries, and Smallbusiness stands next to Blueprint, because it is built on it. In the drawn picture they go around the pattern like planets, and `pictures/planets.ts` draws what stands on each. The last shot of the film draws all of them, and there the rings carry the two categories.
+The story at the top of the home page ends with two patterns and one family. Where somebody drew a plan, roads lead from the whiteboard to footprintjs, foottrace, AgentFootprint, Blueprint and StoryReel, and Smallbusiness stands next to Blueprint, because it is built on it. Where nobody drew one, prints lead to HACI Footprint and VizFootprint. foottrace also has a road to HACI Footprint, because it reads its record; VizFootprint keeps a record of its own kind.
+
+Below it, `pictures/system.ts` draws what is built from what as a sun with its planets, and `pictures/planets.ts` draws what stands on each. The rings are the needs of the published packages, kept in `record/needs.json`: if a package needs something else, the build stops. `node record/needs.mjs > record/needs.json` asks them again.
 
 ## Libraries
 
@@ -52,7 +54,7 @@ These are different libraries, with different dependencies and maturity. They do
 | `scripts/` | The build. |
 | `story/` | The film. `film.js` draws on one canvas; `draw(t, clock)` only depends on the moment, so scrolling is scrubbing. `views.js` renders the list and owns the view switch. `FootprintFilm.seek(t)` in the console jumps to any frame. |
 
-Made by the build, so do not edit them by hand: `index.html`, `home.css`, `home.js`, `library.css`, `llms.txt`, `footprint-blueprint/`, `smallbusiness-footprint/`, `assets/pictures/`, `assets/film/`, and the library list in `story/index.html`.
+Made by the build, so do not edit them by hand: `index.html`, `home.css`, `board.css`, `home.js`, `library.css`, `llms.txt`, `footprint-blueprint/`, `smallbusiness-footprint/`, `assets/pictures/`, `assets/film/`, and the library list in `story/index.html`.
 
 The page is complete without scripts: the pictures then show one still moment, as they do for readers who ask for less motion. `assets/og.png`, `og-blueprint.png` and `og-smallbusiness.png` are the tops of the three pages at 1200 × 630. `assets/logo.svg` is the source of the mark; the favicons and the copies in `blog/`, `primer/` and `storydeck/` are rendered from it.
 

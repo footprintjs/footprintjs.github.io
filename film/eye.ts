@@ -1,6 +1,7 @@
 /** Where the eye is at each moment, and how it keeps the picture clear of the words. */
 import { MathUtils, PerspectiveCamera, Vector3 } from 'three';
-import { clamp, lerp, win } from './math.ts';
+import { clamp, ease, lerp, win } from './math.ts';
+import { T } from './script.ts';
 
 /** When, the place it looks at, how much around it has to be seen (across and up), how high above the ground and how far around to the right it is, in degrees. */
 export type Shot = readonly [when: number, x: number, y: number, z: number, wide: number, tall: number, high: number, around: number];
@@ -12,7 +13,7 @@ export const WIDE: readonly Shot[] = [
   [3.8, 24, 3.6, 1, 24, 13, 14, -2], [4.0, 1, 4.6, 0, 13, 9.6, 6, -4], [4.16, 0, 4.7, 0, 11.4, 9.2, 5, -4],
   [4.46, 0.3, 1.9, -1.4, 15.2, 11.4, 35, -20], [4.86, 0.4, 1.9, -1.4, 15.2, 11.4, 35, -21], [5.6, 0.4, 1.9, -1.2, 14.6, 11, 32, -11],
   [5.86, 4.4, 1.7, 2.6, 8.2, 6.2, 22, 10], [6.12, 3.2, 1.4, 0.6, 7.6, 5.8, 27, 2], [6.34, 0.2, 1.2, -1.6, 7.6, 5.8, 29, -14], [6.52, 0.6, 1.8, -1.2, 15.4, 11.4, 36, -18],
-  [7.08, 0, 0.6, 0.4, 28.6, 24, 47, -9], [7.42, 0, 0.6, 0.4, 28, 23.4, 46, 0],
+  [7.08, 3.6, 0.6, 0.4, 34.4, 26, 47, -9], [7.42, 3.6, 0.6, 0.4, 33.8, 25.4, 46, 0],
 ];
 /** A window that is higher than wide goes along with things, where a wide one can look at all of them. */
 export const NARROW: readonly Shot[] = [
@@ -23,7 +24,7 @@ export const NARROW: readonly Shot[] = [
   [3.8, 24, 4, 1, 16, 14, 14, -2], [4.0, 1, 4.5, 0, 12, 10, 6, -4], [4.16, 0, 4.5, 0, 11.4, 9.6, 5, -4],
   [4.46, 0, 1.9, -1.4, 12, 13, 38, -10], [4.86, 0, 1.9, -1.4, 11.8, 12.6, 38, -12], [5.6, 0, 1.9, -1.2, 11.8, 12.6, 36, -6],
   [5.86, 4.35, 1.9, 2.6, 8.2, 8.4, 24, 6], [6.12, 2.9, 1.4, 0.6, 7, 7, 29, 2], [6.34, 0, 1.2, -1.6, 7, 7, 31, -12], [6.52, 0, 1.6, -0.9, 11.8, 12.4, 40, -14],
-  [7.08, 0, 0.3, 0.2, 21, 29, 50, -5], [7.42, 0, 0.3, 0.2, 20.4, 28, 49, 0],
+  [7.08, 0, 0.3, 6.3, 20.6, 32.8, 54, -5], [7.42, 0, 0.3, 6.3, 20, 32.2, 53, 0],
 ];
 
 /** One value of a list of shots. It goes through all of them without a stop, never further than the next one, and rests where two are the same. */
@@ -42,9 +43,11 @@ export function glide(keys: readonly (readonly number[])[], at: number, which: n
 
 /** The part of the window that the words leave free, in pixels. */
 export interface Room { readonly x: number; readonly y: number; readonly wide: number; readonly tall: number }
+/** At the beginning, while the story goes on, and at the end. */
+export type Rooms = readonly [first: Room, later: Room, last: Room];
 export interface Eye {
   readonly camera: PerspectiveCamera;
-  resize(width: number, height: number, first: Room, later: Room): void;
+  resize(width: number, height: number, rooms: Rooms): void;
   /** Goes to its place, and returns what it looks at and how much is seen there. `lean` is where the mouse is, from -1 to 1. */
   look(t: number, clock: number, lean: readonly [number, number]): { readonly at: Vector3; readonly wide: number };
 }
@@ -53,18 +56,19 @@ export function eye(): Eye {
   const camera = new PerspectiveCamera(OPEN, 1, 0.5, 260);
   const at = new Vector3();
   let [width, height] = [1, 1];
-  let rooms: readonly [Room, Room] = [{ x: 0, y: 0, wide: 1, tall: 1 }, { x: 0, y: 0, wide: 1, tall: 1 }];
+  const any: Room = { x: 0, y: 0, wide: 1, tall: 1 };
+  let rooms: Rooms = [any, any, any];
   return {
     camera,
-    resize(w, h, first, later) {
-      [width, height, rooms] = [w, h, [first, later]];
+    resize(w, h, all) {
+      [width, height, rooms] = [w, h, all];
       camera.aspect = w / h;
     },
     look(t, clock, [right, up]) {
       const keys = width > height ? WIDE : NARROW;
       const value = (which: number) => glide(keys, t, which);
-      const goes = win(0.4, 0.75, t);
-      const room = (name: keyof Room) => lerp(rooms[0][name], rooms[1][name], goes * goes * (3 - 2 * goes));
+      const [goes, ends] = [ease.inOut(win(0.4, 0.75, t)), ease.inOut(win(T.away, T.there, t))];
+      const room = (name: keyof Room) => lerp(lerp(rooms[0][name], rooms[1][name], goes), rooms[2][name], ends);
       const half = Math.tan(MathUtils.degToRad(OPEN / 2));
       const [wide, tall] = [value(4), value(5)];
       const far = Math.max((tall / 2 / half) * (height / room('tall')), (wide / 2 / half) * (height / room('wide')));

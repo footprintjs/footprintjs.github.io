@@ -5,15 +5,15 @@
 
 /** What is said at each part, from the first one on. Its last word says where the picture comes from. */
 export const WORDS = [
-  { title: 'Then it is cut into code.', text: 'Controllers, models, services, views. Each step goes into another file, and the arrows get lost.', from: 'drawn' },
+  { title: 'Then it is cut into code.', text: 'Controllers, models, services, views. The steps go into different files, and the arrows get lost.', from: 'drawn' },
   { title: 'Then come logs and traces.', text: 'They say what ran, and in which order. Why is only there if somebody wrote it down.', from: 'drawn' },
   { title: 'Then an AI has to work it out.', text: 'It reads all the lines and draws the board again. Where the lines say nothing, it has to guess.', from: 'drawn' },
   { title: 'You had that drawing on day one.', text: 'So keep it. Each box becomes a step in the code, with the same name. You write it, or your AI does.', from: 'code' },
   { title: 'It runs, and keeps its own record.', text: 'Each step leaves what it wrote and what it decided. For this you write no log lines.', from: 'run' },
   { title: 'Ask why, and walk back.', text: 'Only the steps behind the answer light up. The points were counted too, but they played no part.', from: 'run' },
-  { title: 'One pattern. A family around it.', text: 'These libraries build on the flow, or read what it leaves. Pick one and look inside.', from: '' },
+  { title: 'Two patterns. One family.', text: 'With a plan, each step of it leaves a print. Without one, each action does. Pick a library and look inside.', from: '' },
 ] as const;
-export const FROM = { drawn: 'A drawn example of how it often goes', code: 'The code of a real run', run: 'From a real run' } as const;
+export const FROM = { drawn: 'A drawn example of how it often goes', code: 'The code of a real run', run: 'From a real run, and its code' } as const;
 
 /** When things happen. */
 export const T = {

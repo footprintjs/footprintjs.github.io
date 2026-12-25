@@ -55,3 +55,11 @@
 .picture .middle text { fill: #1a1400; font: 700 12.5px Inter, system-ui, sans-serif; text-anchor: middle; }
 .picture .island > text { fill: #1d2a5c; font: 700 12.5px Inter, system-ui, sans-serif; text-anchor: middle; paint-order: stroke; stroke: #fff; stroke-width: 4px; stroke-linejoin: round; }
 .picture .island > .also { font-size: 10.5px; font-weight: 600; }
+/* what is built from what: a sun with its planets */
+.picture .orbit.whole { stroke-dasharray: none; }
+.picture .sun { fill: #ffd95e; stroke: #e6a700; stroke-width: 2; }
+.picture .face { fill: #fff; stroke: #1d2a5c; stroke-width: 2; stroke-linejoin: round; }
+.picture .face ~ .step { fill: #fff; stroke: #1d2a5c; stroke-width: 1.3; }
+.picture .face ~ .step.lit { fill: #1fb573; }
+.picture .ink.thin { stroke-width: 1.2; }
+.picture .walks { fill: #17898a; }

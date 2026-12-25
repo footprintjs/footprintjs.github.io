@@ -116,3 +116,21 @@ h1 { isolation: isolate; }
   .plus.arrow { rotate: none; }
   .same { grid-template-columns: 0.9fr 1fr; }
 }
+
+/* what is built from what */
+.heart { display: grid; gap: 1.5rem clamp(1.5rem, 5vw, 4rem); margin-top: 1.6rem; align-items: center; }
+.system { min-width: 0; }
+.board .system .picture { overflow: visible; border: 2.5px solid var(--ink); border-radius: var(--drawn); background: #fff radial-gradient(circle at 1px 1px, rgb(45 102 216 / 0.12) 1px, transparent 1.4px) 0 0 / 1.35rem 1.35rem; }
+.heart dl { display: grid; gap: 1.25rem; }
+.heart dt { position: relative; font-size: 1.55rem; line-height: 1.2; }
+.heart dl > div { position: relative; padding-left: 2.6rem; }
+.heart dl > div::before { content: ''; position: absolute; left: 0; top: 0.3rem; width: 1.6rem; height: 1.6rem; border-radius: 50%; }
+.heart .is-idea::before { border: 2px solid #e6a700; background: #ffd95e; }
+.heart .is-inner::before { scale: 0.72; background: linear-gradient(90deg, #cf6430 50%, #7f9fe0 0); }
+.heart .is-plan::before { border: 3px solid var(--blue); }
+.heart .is-trail::before { border: 4px dotted #17898a; }
+.heart dd { margin: 0; color: var(--soft); }
+.heart dd a { color: var(--link); }
+.asked { margin-top: 1rem; color: var(--soft); font-size: 0.95rem; }
+.board .each { margin-top: 3.2rem; font-size: 2rem; }
+@media (min-width: 60rem) { .heart { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); } }

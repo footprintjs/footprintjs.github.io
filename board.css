@@ -116,6 +116,24 @@ h1 { isolation: isolate; }
   .plus.arrow { rotate: none; }
   .same { grid-template-columns: 0.9fr 1fr; }
 }
+
+/* what is built from what */
+.heart { display: grid; gap: 1.5rem clamp(1.5rem, 5vw, 4rem); margin-top: 1.6rem; align-items: center; }
+.system { min-width: 0; }
+.board .system .picture { overflow: visible; border: 2.5px solid var(--ink); border-radius: var(--drawn); background: #fff radial-gradient(circle at 1px 1px, rgb(45 102 216 / 0.12) 1px, transparent 1.4px) 0 0 / 1.35rem 1.35rem; }
+.heart dl { display: grid; gap: 1.25rem; }
+.heart dt { position: relative; font-size: 1.55rem; line-height: 1.2; }
+.heart dl > div { position: relative; padding-left: 2.6rem; }
+.heart dl > div::before { content: ''; position: absolute; left: 0; top: 0.3rem; width: 1.6rem; height: 1.6rem; border-radius: 50%; }
+.heart .is-idea::before { border: 2px solid #e6a700; background: #ffd95e; }
+.heart .is-inner::before { scale: 0.72; background: linear-gradient(90deg, #cf6430 50%, #7f9fe0 0); }
+.heart .is-plan::before { border: 3px solid var(--blue); }
+.heart .is-trail::before { border: 4px dotted #17898a; }
+.heart dd { margin: 0; color: var(--soft); }
+.heart dd a { color: var(--link); }
+.asked { margin-top: 1rem; color: var(--soft); font-size: 0.95rem; }
+.board .each { margin-top: 3.2rem; font-size: 2rem; }
+@media (min-width: 60rem) { .heart { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); } }
 /* The story in 3D at the top of the page. It stands still in the window while a reader scrolls through its section, and its words come and go. */
 .stage > :is(canvas, .tells, .isles, .scroll-on, .parts) { display: none; }
 .flies .stage > .run { display: none; }
@@ -124,7 +142,7 @@ h1 { isolation: isolate; }
 .flies .stage > canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; opacity: 0; transition: opacity 0.7s; }
 .flies [data-ready] .stage > canvas { opacity: 1; }
 /* paper behind the words, so that they can be read over everything */
-.flies .stage::before { content: ''; position: absolute; z-index: 1; inset: 0 0 auto; height: 45%; background: linear-gradient(var(--paper) 62%, transparent); pointer-events: none; }
+.flies .stage::before { content: ''; position: absolute; z-index: 1; inset: 0 0 auto; height: calc(var(--words, 28%) + 3.5rem); background: linear-gradient(var(--paper) calc(100% - 3.2rem), transparent); pointer-events: none; transition: height 0.4s; }
 .flies [data-say] { position: absolute; z-index: 2; inset: clamp(0.8rem, 2.2svh, 1.4rem) clamp(1.1rem, 4vw, 2.5rem) auto; opacity: 0; translate: 0 0.7rem; visibility: hidden; transition: opacity 0.3s, translate 0.3s, visibility 0s 0.3s; }
 .flies [data-say].on, .flies .story:not([data-ready]) .hero-words { opacity: 1; translate: none; visibility: visible; transition: opacity 0.45s 0.12s, translate 0.45s 0.12s, visibility 0s; }
 .flies .story h1 { font-size: clamp(2.3rem, 1.2rem + 5vw, 3.4rem); }
@@ -160,6 +178,8 @@ h1 { isolation: isolate; }
 @keyframes nods { 50% { translate: 0 0.45rem; } }
 
 @media (orientation: portrait) { .flies .scroll-on { bottom: calc(100lvh - 100svh + 3.3rem); right: 1.1rem; } .isles small { display: none; } }
+@media (orientation: portrait) and (max-width: 23.75rem), (orientation: portrait) and (max-height: 43.75rem) { .isles a { padding: 0.05rem 0.35rem 0.1rem; border-width: 1.5px; font-size: 0.7rem; } }
+@media (orientation: landscape) and (max-height: 24rem) { .flies .isles a { padding: 0 0.3rem 0.05rem; border-width: 1.5px; font-size: 0.6rem; } .flies [data-part='7'] .parts { scale: 0.62; } }
 @media (min-width: 40rem) and (orientation: landscape) {
   .flies .story { --beside: 1; }
   .flies .stage::before { inset: 0 auto 0 0; width: min(47vw, 47rem); height: auto; background: linear-gradient(90deg, var(--paper) 62%, transparent); }
@@ -239,3 +259,11 @@ h1 { isolation: isolate; }
 .picture .middle text { fill: #1a1400; font: 700 12.5px Inter, system-ui, sans-serif; text-anchor: middle; }
 .picture .island > text { fill: #1d2a5c; font: 700 12.5px Inter, system-ui, sans-serif; text-anchor: middle; paint-order: stroke; stroke: #fff; stroke-width: 4px; stroke-linejoin: round; }
 .picture .island > .also { font-size: 10.5px; font-weight: 600; }
+/* what is built from what: a sun with its planets */
+.picture .orbit.whole { stroke-dasharray: none; }
+.picture .sun { fill: #ffd95e; stroke: #e6a700; stroke-width: 2; }
+.picture .face { fill: #fff; stroke: #1d2a5c; stroke-width: 2; stroke-linejoin: round; }
+.picture .face ~ .step { fill: #fff; stroke: #1d2a5c; stroke-width: 1.3; }
+.picture .face ~ .step.lit { fill: #1fb573; }
+.picture .ink.thin { stroke-width: 1.2; }
+.picture .walks { fill: #17898a; }
