@@ -1,0 +1,57 @@
+/* The story at the top of the front page: a picture that is a whiteboard, and what is drawn and laid on it. */
+.run .picture .lines { fill: url(#ink-lines); }
+.run .picture .way { stroke: rgb(29 42 92 / 0.09); }
+.run .picture .shade { fill: rgb(29 42 92 / 0.16); }
+.run .picture .top { stroke-width: 1.4; }
+.run .picture .foot { fill: #ffb400; }
+.run .picture .found { fill: #35c98a; stroke: #0b5c3b; }
+.run .picture .thread { stroke: #14935c; }
+.run .picture .sign path { stroke: #1d2a5c; }
+.run .picture .sign rect { stroke: #1d2a5c; stroke-width: 1.3; }
+/* the pen, its lines and the note */
+.picture .ink { fill: none; stroke: #1d2a5c; stroke-width: 2.7; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; }
+.picture .way-ink { stroke: #2d66d8; }
+.picture :is(.asks-ink, .no-ink) { stroke: #d8452e; }
+.picture .yes-ink { stroke: #14844f; }
+.picture .note { fill: #ffe07a; }
+.picture .pen { fill: #1d2a5c; }
+.picture .pen-label { fill: #fcfdfd; }
+.picture .nib { fill: #0e1533; }
+.picture .chalk { fill: none; stroke: #2d66d8; stroke-opacity: 0.5; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.picture .call rect { fill: #fff; stroke: #1d2a5c; stroke-width: 1.4; }
+.picture .call text { fill: #56618f; font: 500 11px 'JetBrains Mono', ui-monospace, monospace; text-anchor: middle; }
+.picture .call tspan { fill: #1f4fc4; font-weight: 700; }
+/* how it often goes: the steps in different files, their logs with a trace, and the drawing that an AI makes from them */
+.picture .sheet-shade { fill: rgb(29 42 92 / 0.14); }
+.picture .cut rect:not(.sheet-shade), .picture .ink.filled { fill: #fff; }
+.picture .ink.lost { stroke-dasharray: none; stroke: #2d66d8; }
+.picture .cut .ink { stroke-dasharray: none; }
+.picture .file { --kind: #a86b00; --kind-soft: #ffe9ad; }
+.picture .file.model { --kind: #14844f; --kind-soft: #c4f0d7; }
+.picture .file.service { --kind: #c23a24; --kind-soft: #ffd3c6; }
+.picture .file.view { --kind: #6a41c2; --kind-soft: #e2d6ff; }
+.picture .window { fill: #fff; }
+.picture .title { fill: var(--kind-soft); stroke: #1d2a5c; stroke-width: 2; stroke-linejoin: round; }
+.picture .edge { fill: none; stroke: #1d2a5c; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.picture .other { fill: none; stroke: #dbe1ee; stroke-width: 4.5; stroke-linecap: round; }
+.picture .function { fill: var(--kind); font: 700 13px 'JetBrains Mono', ui-monospace, monospace; paint-order: stroke; stroke: #fff; stroke-width: 7px; stroke-linejoin: round; }
+.run .picture .slip rect { fill: #f1f4fa; stroke: #b9c3d9; stroke-width: 1.2; }
+.run .picture .slip path { stroke: #b3bdd6; stroke-width: 3; stroke-linecap: round; }
+.run .picture .slip text { fill: #1b2350; font: 600 11.5px 'JetBrains Mono', ui-monospace, monospace; text-anchor: middle; }
+.run .picture .slip.own rect { fill: #fff; stroke: #0c8496; stroke-width: 2; }
+.picture .tie { fill: none; stroke: #0c8496; stroke-width: 3.5; stroke-linecap: round; stroke-dasharray: 1; }
+.picture .tie-name { fill: #0c8496; }
+.picture .tie-text { fill: #fff; font: 700 12px Inter, system-ui, sans-serif; text-anchor: middle; }
+.picture .again { fill: #fbfcff; stroke: #c9d2e6; stroke-width: 1.2; }
+.picture .tape-strip { fill: #ffe07a; fill-opacity: 0.85; }
+.picture .ink.maybe { stroke: #7a86b8; stroke-width: 2.3; }
+.picture .ink.empty { stroke: #b3bdd6; stroke-width: 2.3; }
+.picture .ink.doubt { stroke: #d8452e; stroke-width: 3; stroke-dasharray: none; }
+.picture .thinks { fill: #fff; stroke: #1d2a5c; stroke-width: 1.8; stroke-linejoin: round; }
+.picture .thought { fill: #1b2350; font: 650 15px Inter, system-ui, sans-serif; text-anchor: middle; }
+/* the flow in the middle, and the libraries around it */
+.picture .orbit { fill: none; stroke: #2d66d8; stroke-opacity: 0.42; stroke-width: 1.5; stroke-dasharray: 1; }
+.picture .middle rect { fill: #ffc83a; }
+.picture .middle text { fill: #1a1400; font: 700 12.5px Inter, system-ui, sans-serif; text-anchor: middle; }
+.picture .island > text { fill: #1d2a5c; font: 700 12.5px Inter, system-ui, sans-serif; text-anchor: middle; paint-order: stroke; stroke: #fff; stroke-width: 4px; stroke-linejoin: round; }
+.picture .island > .also { font-size: 10.5px; font-weight: 600; }

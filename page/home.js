@@ -8,6 +8,12 @@ const page = document.documentElement;
 if (!matchMedia('(prefers-reduced-motion: reduce)').matches) page.classList.add('moves');
 // and so does one who stops the pictures
 for (const button of document.querySelectorAll('[data-play-pictures]')) button.addEventListener('click', () => page.classList.toggle('moves', button.dataset.state === 'playing'));
+// the pen draws a heading or a drawing when a reader comes to it
+const drawn = document.querySelectorAll('[data-draws]');
+if ('IntersectionObserver' in window) {
+  const eye = new IntersectionObserver((seen) => { for (const { isIntersecting, target } of seen) if (isIntersecting) { target.classList.add('drawn'); eye.unobserve(target); } }, { rootMargin: '0px 0px -12% 0px' });
+  for (const one of drawn) eye.observe(one);
+} else for (const one of drawn) one.classList.add('drawn');
 document.getElementById('theme').addEventListener('click', () => {
   const dark = page.dataset.theme ? page.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
   page.dataset.theme = dark ? 'light' : 'dark';

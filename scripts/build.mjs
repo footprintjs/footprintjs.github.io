@@ -2,6 +2,7 @@
 /* Puts the front page together, so that what a visitor and a crawler get is one finished file:
 
      index.html, home.css, home.js   the front page, from page/ and the pictures in pictures/
+     board.css                       its look: a whiteboard. The pages of the libraries do not have it
      story/index.html                its library list, from ecosystem-views.json
      footprint-blueprint/, smallbusiness-footprint/   the pages of these two libraries, from page/library/
      llms.txt                        the same facts for AI readers
@@ -11,9 +12,11 @@ import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { stripTypeScriptTypes } from 'node:module';
 import { colours, Sheet } from '../pictures/kit/frames.ts';
 import { SHARED } from '../pictures/kit/iso.ts';
-import { universe } from '../pictures/universe.ts';
+import { byKind, byStep, fromFiles, fromFlow, road, STEPS } from '../pictures/doodles.ts';
+import { CALLS, universe } from '../pictures/universe.ts';
 import { TILES } from '../pictures/tiles.ts';
 import { drawnAs, figure, frames } from './figure.mjs';
+import { writeByHand } from './hand.mjs';
 import { writeLibraries } from './libraries.mjs';
 import { faqOf, structured, esc, linksOf } from './facts.mjs';
 import { writeStory } from './story.mjs';
@@ -30,16 +33,18 @@ const drawn = (sheet, picture, seen) => drawnAs(picture.at(sheet.still), picture
 /* ── the run at the top ── */
 const told = universe();
 const TURNS = [
-  ['It begins on a whiteboard.', 'Boxes, arrows, a decision. That drawing is the spec.'],
-  ['Then the board is wiped.', 'The code goes its own way. Later, a pile of logs is what is left.'],
-  ['Here the drawing stays.', 'Each box becomes a step in the code, with the same name. You write it, or your AI does.'],
-  ['It runs, and you can ask why.', 'Only the steps behind the answer light up. The points played no part.'],
+  ['It begins on a whiteboard.', 'Boxes, arrows, a decision. Your business logic is a flowchart.'],
+  ['Then it is cut into code.', 'Controllers, models, services, views. Each step goes into another file, and the arrows get lost.'],
+  ['Then come logs and traces.', 'They say what ran, and in which order. Why is only there if somebody wrote it down.'],
+  ['Then an AI has to work it out.', 'It reads all the lines and draws the board again. Where the lines say nothing, it has to guess.'],
+  ['You had that drawing on day one.', 'So keep it. Each box becomes a step in the code, with the same name. You write it, or your AI does.'],
+  ['It runs, and keeps its own record.', 'Ask why, and only the steps behind the answer light up. The points played no part.'],
   ['One pattern. A family around it.', 'These libraries build on the flow, or read what it leaves.'],
 ];
 const run = figure({
   sheet: told.sheet, picture: told.picture, drawn: told.drawn, turns: told.turns, words: TURNS,
-  seen: 'Somebody draws six steps on a whiteboard, with arrows between them: refund asked, find order, count points, in time, pay back, say no. The board is wiped, and only loose lines of a log are left. Then the drawing is back. It is laid down, and each box becomes a step of the code. It runs. A refund is asked for. The order is 45 days old, the limit is 30, and the answer is: no refund. A person asks why. The steps behind the answer light up in green: say no, in time, find order, refund asked. Count points stays dark. Then the flow becomes small and is the middle, and the libraries go around it.',
-  more: `<details class="says"><summary>This is a real run. See what the library prints.</summary><pre tabindex="0">${esc(told.says)}</pre><p>The lines with ⚠ say that a step also used something from outside the record, so the way back may be incomplete there. The table with the orders is outside too, and the library does not notice that. <a href="https://github.com/footprintjs/footprintjs.github.io/blob/main/record/refund.mjs">The code of this run</a></p></details>`,
+  seen: 'Somebody draws six steps on a whiteboard, with arrows between them: refund asked, find order, count points, in time, pay back, say no. Then the boxes are cut out and go into four files: controller, order model, payment service and view. The arrows fall down. Each file writes lines of a log, and a trace ties the lines of one request together. A robot reads all of them and draws the board again, with question marks and an empty box, and asks: because of the points? Then the first drawing is back. It is laid down, and each box becomes a step of the code. It runs. A refund is asked for. The order is 45 days old, the limit is 30, and the answer is: no refund. A person asks why. The steps behind the answer light up in green: say no, in time, find order, refund asked. Count points stays dark. Then the flow becomes small and is the middle, and the libraries go around it.',
+  more: `<details class="says"><summary>The run is real. See what the library prints.</summary><pre tabindex="0">${esc(told.says)}</pre><p>What comes before the run, from the files to the robot, is a drawn example of how it often goes. The lines with ⚠ say that a step also used something from outside the record, so the way back may be incomplete there. The table with the orders is outside too, and the library does not notice that. <a href="https://github.com/footprintjs/footprintjs.github.io/blob/main/record/refund.mjs">The code of this run</a></p></details>`,
 });
 
 /* ── the tiles ── */
@@ -67,11 +72,15 @@ const slots = {
   shared: `<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>${SHARED}</defs></svg>`,
   logo: read('page/logo.svg.html').trim(),
   run, tiles, family,
+  // the drawings of the story, and the code that ran, a line for each step
+  byKind: byKind(), byStep: byStep(), fromFiles: fromFiles(), fromFlow: fromFlow(), road: road(),
+  draw: STEPS.draw(), build: STEPS.build(), runs: STEPS.run(), ask: STEPS.ask(),
+  code: CALLS.map(({ before, name }) => `${before.startsWith('.') ? '  ' : ''}${esc(before)}<b>${esc(name)}</b>', …)`).join('\n'),
   dots: dots([12, 30, 48, 66, 84, 102, 120, 138, 156, 174, 192, 210, 228]),
   groups: dots([24, 41, 58, 104, 121, 138, 155, 201, 217]),
   faq: faqOf(data),
 };
-const html = page.replace(/\{\{(\w+)\}\}/g, (_, name) => {
+const html = writeByHand(page).replace(/\{\{(\w+)\}\}/g, (_, name) => {
   if (!(name in slots)) throw new Error(`No such place: ${name}`);
   return slots[name];
 });
@@ -82,6 +91,7 @@ writeFileSync(at('home.css'), read('page/home.css') + read('pictures/kit/picture
 mkdirSync(at('assets/pictures'), { recursive: true });
 for (const name of ['track', 'play']) writeFileSync(at(`assets/pictures/${name}.js`), stripTypeScriptTypes(read(`pictures/kit/${name}.ts`)).replaceAll(".ts'", ".js'").replace(/[ \t]+$/gm, '').replace(/\n{3,}/g, '\n\n'));
 writeFileSync(at('home.js'), read('page/home.js'));
+writeFileSync(at('board.css'), read('page/board.css') + read('pictures/board.css'));
 
 writeLibraries({ data, shared: slots.shared, logo: slots.logo });
 writeStory(data);

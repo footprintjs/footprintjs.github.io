@@ -4,10 +4,11 @@ import { execFileSync } from 'node:child_process';
 import { existsSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
+import { FILES, nameOf } from '../pictures/today.ts';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 const read = (path) => readFileSync(root + path, 'utf8');
-const MADE = ['index.html', 'home.css', 'home.js', 'llms.txt', 'story/index.html', 'assets/pictures/play.js', 'assets/pictures/track.js', 'library.css', 'footprint-blueprint/index.html', 'smallbusiness-footprint/index.html'];
+const MADE = ['index.html', 'home.css', 'board.css', 'home.js', 'llms.txt', 'story/index.html', 'assets/pictures/play.js', 'assets/pictures/track.js', 'library.css', 'footprint-blueprint/index.html', 'smallbusiness-footprint/index.html'];
 const LIBRARIES = ['footprint-blueprint/index.html', 'smallbusiness-footprint/index.html'];
 const data = JSON.parse(read('ecosystem-views.json'));
 const html = read('index.html');
@@ -46,6 +47,34 @@ test('the whiteboard, the code and the chart of the library have the same steps'
   for (const [i, step] of ran.entries()) if (i) assert.ok(ways.some(([from, to]) => from === ran[i - 1] && to === step), `${ran[i - 1]} → ${step}`);
   // the page does not say that a drawing becomes code by itself
   assert.ok(words(html).includes('A whiteboard does not become code by itself.'));
+});
+
+test('the steps go into files and logs, and what is drawn there claims no more than the run', () => {
+  const { boxes, ran, state } = JSON.parse(read('record/refund.json'));
+  const run = html.match(/<figure class="run"[\s\S]*?<\/figure>/)[0];
+  // every step of the board is in one file, and in no other
+  const inFiles = FILES.flatMap(({ steps }) => steps);
+  assert.deepEqual([...inFiles].sort(), Object.keys(boxes).sort());
+  for (const name of Object.values(boxes)) assert.equal(run.split(`>${nameOf(name)}<`).length, 2, name);
+  // its log has what ran, but not the reason, and nothing of the step that did not run
+  const log = [...run.matchAll(/<g class="slip says[^"]*"[\s\S]*?<text y="4">([^<]+)<\/text>/g)].map(([, text]) => text);
+  assert.ok(log.includes(`order ${state.order}`) && log.includes(`${state.points} points`) && log.includes(state.answer));
+  assert.ok(!ran.includes('pay') && !log.some((text) => /paid|30|days/.test(text)), log.join());
+  // the page says that this part is drawn
+  assert.ok(words(html).includes('is a drawn example of how it often goes'));
+});
+
+test('a heading from the marker can still be read by a program, and says the same', () => {
+  const headings = [...html.matchAll(/<(h[123]|b)[^>]* data-draws><span class="read">([^<]+)<\/span><span class="hand" aria-hidden="true">([\s\S]*?)<\/span>\s*<\/\1>/g)];
+  assert.ok(headings.length >= 18, String(headings.length));
+  for (const [, , text, drawn] of headings) assert.equal(drawn.split('<svg').length - 1, text.trim().split(/\s+/).length, text);
+  assert.doesNotMatch(html, /data-hand/);
+});
+
+test('the page does not ask anybody to give up their pattern', () => {
+  const said = words(html);
+  assert.ok(said.includes('You can use both.'));
+  assert.ok(said.includes('Keep your controllers and your views.'));
 });
 
 test('every link inside the site leads somewhere', () => {

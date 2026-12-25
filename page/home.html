@@ -17,7 +17,7 @@
     <meta name="author" content="Sanjay Krishna Anbalagan" />
     <meta name="robots" content="index, follow, max-image-preview:large" />
     <meta name="color-scheme" content="light dark" />
-    <meta name="theme-color" content="#0a1638" />
+    <meta name="theme-color" content="#f7f9fd" />
     <meta name="keywords" content="footprintjs, execution provenance, AI agent framework, agent observability, agent debugging, explainable AI agents, causal trace, decision evidence, audit trail, time travel debugging, flowchart pattern, MCP, TypeScript, foottrace, agentfootprint, hcifootprint, vizfootprint" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="footprintjs" />
@@ -37,6 +37,7 @@
     <meta name="twitter:creator" content="@1909sanjay" />
     <meta name="twitter:image" content="https://footprintjs.github.io/assets/og.png" />
     <link rel="stylesheet" href="/home.css" />
+    <link rel="stylesheet" href="/board.css" />
     <script>
       /* The colours are set before the first paint. An old link to a view of the former page goes to where that page is now. */
       (function () {
@@ -50,7 +51,7 @@
     </script>
 {{jsonld}}
   </head>
-  <body>
+  <body class="board">
     <a class="skip" href="#libraries">Skip to the libraries</a>
     {{shared}}
 
@@ -59,8 +60,8 @@
         <a class="brand" href="/" aria-label="footprintjs, home">{{logo}}<span class="word">footprint<em>js</em></span></a>
         <a class="by" href="https://www.linkedin.com/in/sanjay-krishna-anbalagan/">by Sanjay Krishna Anbalagan</a>
         <nav class="menu" aria-label="Main">
+          <a href="#pattern">The idea</a>
           <a href="#libraries">Libraries</a>
-          <a href="#look">Look inside</a>
           <a href="/blog/">Blog</a>
           <a href="https://github.com/footprintjs">GitHub</a>
         </nav>
@@ -72,29 +73,79 @@
       <section class="hero">
         <div class="hero-in">
           <div class="hero-words">
-            <h1>Build software you can ask <span class="why">why.</span></h1>
-            <p class="three"><b>Draw it.</b> <b>Build it.</b> <b>Ask it why.</b></p>
-            <p class="lead">The steps on your whiteboard become the steps in your code. These open-source libraries keep a record while your app or AI agent runs, so when a result surprises you, you can walk back to the steps behind it.</p>
-            <p class="go"><a class="button main" href="#libraries">Find your library</a><a class="button" href="https://footprintjs.github.io/footPrint/getting-started/quick-start/">Quick start</a></p>
+            <h1 data-hand>Build software you can ask *why.*</h1>
+            <p class="lead">Your business logic starts as a flowchart on a whiteboard. With these open-source libraries it stays one in your code. Your AI can read it and build from it, and every run keeps its own record.</p>
+            <p class="go"><a class="button main" href="#pattern">See the idea</a><a class="button" href="#libraries">Find your library</a></p>
           </div>
           {{run}}
         </div>
       </section>
 
-      <section class="libraries" id="libraries" aria-labelledby="libraries-title">
+      <section class="pattern" id="pattern" aria-labelledby="pattern-title">
         <div class="wide">
-          <h2 id="libraries-title">Where are you now?</h2>
-          <p class="under">Pick what sounds like you. You can start with any one of them.</p>
-          <div class="tiles">
-{{tiles}}
+          <h2 id="pattern-title" data-hand>One more way to write code.</h2>
+          <p class="under">MVC, layers and services sort code by its kind. The flowchart pattern sorts your business logic by its steps. You can use both.</p>
+          <div class="pair">
+            <div class="sheet-card">
+              <h3 data-hand>Sorted by kind</h3>
+              {{byKind}}
+              <p>Good for finding the screen, the table or the endpoint. Which step comes next, you read from one file to another.</p>
+            </div>
+            <p class="plus" aria-hidden="true">+</p>
+            <div class="sheet-card">
+              <h3 data-hand>Sorted by step</h3>
+              {{byStep}}
+              <p>Good for the question: what happens first, what is decided, and why?</p>
+            </div>
           </div>
-          <p class="stop"><button type="button" class="play" data-play-pictures hidden><i aria-hidden="true"></i><span>Pause the pictures</span></button></p>
+          <div class="same">
+            <div>
+              <h3 data-hand>The drawing is the code</h3>
+              <p>Each box is one step, with the same name. The arrows and the decision are in the code too, so the library can draw the chart back from it.</p>
+              <p>Keep your controllers and your views. Put the flow where the decisions are.</p>
+            </div>
+            <pre class="lines" tabindex="0" aria-label="The six steps in code"><code>{{code}}</code></pre>
+          </div>
+        </div>
+      </section>
+
+      <section class="now" id="now" aria-labelledby="now-title">
+        <div class="wide">
+          <h2 id="now-title" data-hand>Why now? Because AI reads your code.</h2>
+          <p class="under">To change your code, an AI first has to find out which step leads where. That is your whiteboard again. So why not give it the whiteboard?</p>
+          <div class="pair">
+            <div class="sheet-card">
+              <h3 data-hand>From files</h3>
+              {{fromFiles}}
+              <p>It goes through the files and puts the flow together in its head. When it starts fresh, it does that again.</p>
+            </div>
+            <p class="plus arrow" aria-hidden="true">→</p>
+            <div class="sheet-card">
+              <h3 data-hand>From the flow</h3>
+              {{fromFlow}}
+              <p>The steps, the order and the decision are already there. It fills in a step, and the flow stays yours.</p>
+            </div>
+          </div>
+          <p class="born"><b data-hand>That is why the flowchart pattern was born.</b></p>
+        </div>
+      </section>
+
+      <section class="how" id="how" aria-labelledby="how-title">
+        <div class="wide">
+          <h2 id="how-title" data-hand>Draw_it. Build_it. Ask_it_why.</h2>
+          <ol class="four">
+            <li>{{draw}}<h3 data-hand>Draw</h3><p>Put the steps and the decisions on a board. Give each one a name.</p></li>
+            <li>{{build}}<h3 data-hand>Build</h3><p>You or your AI write each step under its name. The library draws the chart from the code, so you can hold it next to your board.</p></li>
+            <li>{{runs}}<h3 data-hand>Run</h3><p>The app keeps its own record while it works. You choose what goes in.</p></li>
+            <li>{{ask}}<h3 data-hand>Ask</h3><p>You or your coding agent start at a wrong result, and walk back to the steps behind it. Then repair the step, and compare a new run.</p></li>
+          </ol>
+          <p class="go"><a class="button main" href="https://footprintjs.github.io/footPrint/getting-started/quick-start/">Quick start</a><a class="button" id="share-agent" href="/llms.txt">Copy a note for your agent</a><a class="button" href="https://github.com/footprintjs/footPrint/tree/main/ai-instructions">Instructions for coding agents</a></p>
         </div>
       </section>
 
       <section class="look" id="look" aria-labelledby="look-title">
         <div class="wide">
-          <h2 id="look-title">One run. Three ways to look at it.</h2>
+          <h2 id="look-title" data-hand>One run. Three ways to look at it.</h2>
           <p class="under">The same kind of record, read as every step, as reasons, or as a story.</p>
           <div class="lenses">
             <a class="lens" href="https://footprintjs.github.io/explainable-ui/">
@@ -119,30 +170,26 @@
         </div>
       </section>
 
-      <section class="coding" aria-labelledby="coding-title">
-        <div class="wide two">
-          <div>
-            <h2 id="coding-title">Your coding agent can read the record too.</h2>
-            <p class="under">Instead of guessing from the code, it can start at the wrong result and follow the steps behind it. Your app needs no AI model for this.</p>
-            <p class="go"><a class="button main" id="share-agent" href="/llms.txt">Copy a note for your agent</a><a class="button" href="https://github.com/footprintjs/footPrint/tree/main/ai-instructions">Instructions for coding agents</a></p>
+      {{road}}
+      <section class="libraries" id="libraries" aria-labelledby="libraries-title">
+        <div class="wide">
+          <h2 id="libraries-title" data-hand>Where do you come from?</h2>
+          <p class="under">One idea, and a library for each road to it. Pick what sounds like you. You can start with any one of them.</p>
+          <div class="tiles">
+{{tiles}}
           </div>
-          <ol class="turns">
-            <li><b>Build</b> Give the steps names, and make each decision a step.</li>
-            <li><b>Run</b> The app keeps its record. You choose what goes in.</li>
-            <li><b>Ask</b> Start at the wrong result, and walk back.</li>
-            <li><b>Fix</b> Repair the step, add a test, and compare a new run.</li>
-          </ol>
+          <p class="stop"><button type="button" class="play" data-play-pictures hidden><i aria-hidden="true"></i><span>Pause the pictures</span></button></p>
         </div>
       </section>
 
       <section class="honest" aria-labelledby="honest-title">
         <div class="wide">
-          <h2 id="honest-title">What we do not promise.</h2>
+          <h2 id="honest-title" data-hand>What we do not promise.</h2>
           <ul class="limits">
             <li><b>A whiteboard does not become code by itself.</b> You write the steps, or your AI does. The library then draws the chart from that code, so you can hold it next to your whiteboard.</li>
             <li><b>A record is not a proof.</b> It shows what was observed. It does not say that the result is right.</li>
             <li><b>What was not recorded stays unknown.</b> The record names the gaps it can see, and fills none with a guess. What a step uses without the record noticing, it cannot name.</li>
-            <li><b>No saving is claimed for the record.</b> We have not shown that keeping one saves tokens, time or money, so we do not say it.</li>
+            <li><b>No saving is claimed.</b> We have not shown that a flow or its record saves an AI tokens, time or money, so we do not say it.</li>
           </ul>
           <p class="more"><a href="https://github.com/footprintjs/footPrint/blob/main/docs/provenance-governance-and-limits.md">Evidence and limits, in full</a></p>
         </div>
@@ -150,7 +197,7 @@
 
       <section class="family" id="family" aria-labelledby="family-title">
         <div class="wide">
-          <h2 id="family-title">The whole family</h2>
+          <h2 id="family-title" data-hand>The whole family</h2>
           <p class="under">Separate libraries, each with its own dependencies and limits.</p>
           <div class="groups">
 {{family}}
@@ -160,7 +207,7 @@
 
       <section class="next" id="research" aria-labelledby="next-title">
         <div class="wide">
-          <h2 id="next-title">What we are finding out</h2>
+          <h2 id="next-title" data-hand>What we are finding out</h2>
           <p class="under">Research behind the libraries. Each line says how far it is.</p>
           <ul class="cards">
             <li><a href="https://arxiv.org/abs/2610.35483"><i>Published</i><b>Visible Reasoning</b><span>How a generative AI system can show people why it decided. A paper at HCII 2026. The author’s version is free to read.</span></a></li>
@@ -172,7 +219,7 @@
 
       <section class="reading" aria-labelledby="reading-title">
         <div class="wide">
-          <h2 id="reading-title">Read and watch</h2>
+          <h2 id="reading-title" data-hand>Read and watch</h2>
           <ul class="cards">
             <li><a href="/story/"><b>The idea in twelve scenes</b><span>A film you scroll, for product, technical and business readers.</span></a></li>
             <li><a href="https://youtu.be/vx5amF94ipI"><b>An agent uses a live app</b><span>37 seconds of video, with HACI Footprint.</span></a></li>
@@ -187,7 +234,7 @@
 
       <section class="questions" id="questions" aria-labelledby="questions-title">
         <div class="wide">
-          <h2 id="questions-title">Questions</h2>
+          <h2 id="questions-title" data-hand>Questions</h2>
           <div class="faq">
 {{faq}}
           </div>

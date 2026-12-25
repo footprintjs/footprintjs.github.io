@@ -71,15 +71,6 @@
   stroke-width: 3;
   paint-order: stroke;
 }
-/* the story at the top: the loose lines, the flow in the middle, and the libraries around it */
-.picture .slip rect { fill: #e9edf8; }
-.picture .slip path { stroke: #8d9ac0; stroke-width: 3; stroke-linecap: round; }
-.picture .slip text { fill: #1b2350; font: 600 11.5px 'JetBrains Mono', ui-monospace, monospace; text-anchor: middle; }
-.picture .orbit { fill: none; stroke: #a9c4ff; stroke-opacity: 0.45; stroke-width: 1.3; stroke-dasharray: 1; }
-.picture .middle rect { fill: #ffc83a; }
-.picture .middle text { fill: #1a1400; font: 700 12.5px Inter, system-ui, sans-serif; text-anchor: middle; }
-.picture .island > text { fill: #fff; font: 650 12.5px Inter, system-ui, sans-serif; text-anchor: middle; paint-order: stroke; stroke: #0d1c47; stroke-width: 3px; stroke-linejoin: round; }
-.picture .island > .also { font-size: 10.5px; font-weight: 600; }
 .picture .js { fill: #221a00; font: 800 13px Inter, system-ui, sans-serif; text-anchor: middle; }
 .picture .wire { fill: none; stroke: #ffe3cf; stroke-width: 2.6; stroke-linecap: round; }
 /* a plan and the houses from it, and a shop */
@@ -103,25 +94,3 @@
 .picture .told.serif { fill: #3a3330; font: 600 22px Georgia, 'Times New Roman', serif; }
 .picture .told.serif.small { font-size: 18px; }
 .picture .told.light.serif { fill: #fff; }
-/* the whiteboard at the beginning of the story */
-.picture .slab { fill: #fcfdfd; stroke: #c3cbdc; stroke-width: 7; paint-order: stroke; }
-.picture .slab-shade { fill: rgb(0 0 0 / 0.28); }
-.picture .tray-rail { fill: none; stroke: #8f9bb5; stroke-width: 9; stroke-linecap: round; }
-.picture .cap { fill: none; stroke-width: 8; stroke-linecap: round; }
-.picture .cap.red { stroke: #d8452e; }
-.picture .cap.green { stroke: #1d9a5f; }
-.picture .ink { fill: none; stroke: #1d2a5c; stroke-width: 2.7; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; }
-.picture .way-ink { stroke: #2d66d8; }
-.picture .asks-ink { stroke: #d8452e; }
-.picture .yes-ink { stroke: #1d9a5f; }
-.picture .no-ink { stroke: #d8452e; }
-.picture .note { fill: #ffe07a; }
-.picture .sponge { fill: #33436b; }
-.picture .felt { fill: #dfe4ef; }
-.picture .pen { fill: #1d2a5c; }
-.picture .pen-label { fill: #fcfdfd; }
-.picture .nib { fill: #0e1533; }
-.picture .chalk { fill: none; stroke: #cfdcff; stroke-opacity: 0.6; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-.picture .call rect { fill: #0b1230; stroke: #a9c4ff; stroke-opacity: 0.7; }
-.picture .call text { fill: #b9c8f5; font: 500 11px 'JetBrains Mono', ui-monospace, monospace; text-anchor: middle; }
-.picture .call tspan { fill: #ffd35c; font-weight: 700; }

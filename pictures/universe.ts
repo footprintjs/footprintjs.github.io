@@ -1,7 +1,8 @@
 /**
  * The story at the top of the page, from the whiteboard to the family. Somebody draws the business steps on a whiteboard. The usual
- * way: the board is wiped, and loose log lines are left. Our way: the drawing stays, it is laid down, and each box of it becomes a
- * step of the code. It runs, somebody asks why, and then the camera goes away: the flow is the middle, and the libraries go around it.
+ * way (./today.ts): the steps go into different files, logs and traces come, and an AI has to work the drawing out again. Our way:
+ * the drawing stays, it is laid down, and each box of it becomes a step of the code. It runs, somebody asks why, and then the
+ * camera goes away: the flow is the middle, and the libraries go around it.
  */
 import { readFileSync } from 'node:fs';
 import { drawing, type Picture } from './kit/iso.ts';
@@ -9,6 +10,7 @@ import { Sheet } from './kit/frames.ts';
 import { Track } from './kit/track.ts';
 import { PLANETS, type Planet } from './planets.ts';
 import { FLOW, runPicture } from './run.ts';
+import { today } from './today.ts';
 import { onFloor, whiteboard } from './whiteboard.ts';
 import { WORLDS } from './worlds.ts';
 
@@ -28,16 +30,9 @@ const ISLANDS: readonly Island[] = [
   { name: 'Blueprint', also: 'with Smallbusiness', planet: PLANETS.blueprint, ring: OUTER, from: 80, by: 14 },
 ];
 
-/** The loose lines: what the run really wrote, between lines that say nothing. */
-const LINES: readonly (readonly [text: string, x: number, y: number, turn: number])[] = [
-  ['order A-17', 66, 262, -14], ['45 days ago', 306, 96, 11], ['120 points', 226, 296, 8], ['45 > 30', 118, 74, -9], ['No refund', 196, 176, -5],
-  ['', 330, 236, 18], ['', 92, 158, 9], ['', 262, 214, -19], ['', 214, 92, 16], ['', 146, 226, 13],
-  ['', 268, 150, -8], ['', 128, 308, -12], ['', 322, 300, -6], ['', 60, 104, 14], ['', 178, 256, -17],
-];
-
 /** The line of the recorded code that makes each step, up to its name. */
 const code = readFileSync(new URL('../record/refund.mjs', import.meta.url), 'utf8');
-const CALLS = Object.values(FLOW.boxes).map((name) => {
+export const CALLS = Object.values(FLOW.boxes).map((name) => {
   const call = code.match(new RegExp(`\\.?\\w+\\((?:'\\w+', )?'${name.replace('?', '\\?')}'`))?.[0];
   if (!call) throw new Error(`The recorded code has no step "${name}".`);
   return { before: call.slice(0, -name.length - 1), name, long: `${call}, …)`.length };
@@ -47,11 +42,12 @@ export interface Story { readonly sheet: Sheet; readonly picture: Picture; reado
 
 export function universe(): Story {
   const around = 8.2;
-  const [draws, wiped, back, lies, long] = [0.25, 5.4, 8.9, 9.5, 1.5];
+  const [draws, cut, logs, reads, back, lies, long] = [0.25, 5.6, 11.4, 17.2, 23.8, 25.4, 1.5];
   const start = lies + long;
   const run = runPicture({ start, each: 0.7, quick: 1.35, stays: around, looks: 1.7 });
-  const board = whiteboard({ draws, wiped, back, lies, long }, run.picture);
-  if (board.drawn > wiped - 0.5) throw new Error(`The board is drawn at ${board.drawn.toFixed(2)} s and wiped at ${wiped} s.`);
+  const board = whiteboard({ draws, cut, back, lies, long }, run.picture);
+  const between = today({ cut, logs, reads, back }, board);
+  if (board.drawn > cut - 0.5) throw new Error(`The board is drawn at ${board.drawn.toFixed(2)} s and cut at ${cut} s.`);
   const away = run.walked + 0.1;
   const { seconds } = run.picture;
   // it goes dark while the way back is still lit
@@ -59,20 +55,10 @@ export function universe(): Story {
   const small = 0.3;
 
   const outer = drawing(WORLDS.run, [W, H], seconds, (follow) => {
-    // stars, and the light of the middle
-    let sky = '';
-    for (let i = 0; i < 46; i += 1) sky += `<circle cx="${(i * 97.3 + 13) % W}" cy="${(i * 61.7 + 29) % H}" r="${0.7 + (i % 3) * 0.45}" fill="#dfe6ff" fill-opacity="${0.35 + (i % 4) * 0.15}"/>`;
-    const night = `<g ${follow(new Track({ o: 0 }).to(away + 0.3, 1.2, { o: 1 }).to(ends, 0.35, { o: 0 }))}>${sky}</g>`;
+    // the light of the middle
     const sun = `<g transform="translate(${CX} ${CY})"><circle class="light" r="104" ${follow(new Track({ o: 0, s: 0.4 }).to(away + 0.4, 1.1, { o: 1, s: 1 }).to(ends, 0.35, { o: 0 }))}/></g>`;
-    const rings = [INNER, OUTER].map((ring, i) => `<ellipse class="orbit" pathLength="1" cx="${CX}" cy="${CY}" rx="${ring}" ry="${ring * TILT}" ${follow(new Track({ o: 0, line: 0 }).to(away + 0.6 + i * 0.35, 0.05, { o: 1 }).to(away + 0.6 + i * 0.35, 1.3, { line: 1 }).to(ends, 0.35, { o: 0 }))}/>`).join('');
-
-    // the loose lines that are left when the board is wiped. When the drawing is back, they fall out of the picture
-    const lines = LINES.map(([text, x, y, turn], i) => {
-      const wide = text ? text.length * 7 + 16 : 62;
-      const track = new Track({ o: 0, x, y: y - 26, r: turn * 1.6, s: 0.9 }).to(wiped + board.wipes * 0.75 + i * 0.05, 0.4, { o: 1, y, r: turn, s: 1 }, 'out').to(back - 0.15 + (i % 5) * 0.05, 0.5, { o: 0, y: y + 120, r: turn * 2.4 }, 'in');
-      const inner = text ? `<text y="4">${text.replace('>', '&gt;')}</text>` : `<path d="M${-wide / 2 + 9} -4H${wide / 2 - 14}M${-wide / 2 + 9} 4H${wide / 2 - 24 - (i % 3) * 5}"/>`;
-      return `<g class="slip${text ? ' says' : ''}" ${follow(track)}><rect x="${-wide / 2}" y="-12" width="${wide}" height="24" rx="4"/>${inner}</g>`;
-    }).reverse().join('');
+    // each way around is drawn twice with the marker, and the two lines are not quite the same
+    const rings = [INNER, OUTER].flatMap((ring, i) => [0, 1].map((k) => `<ellipse class="orbit" pathLength="1" cx="${CX + k}" cy="${CY - k}" rx="${ring - 1.5 * k}" ry="${ring * TILT + 1.5 * k}" ${follow(new Track({ o: 0, line: 0 }).to(away + 0.6 + i * 0.35, 0.05, { o: 1 }).to(away + 0.6 + i * 0.35, 1.3, { line: 1 }).to(ends, 0.35, { o: 0 }))}/>`)).join('');
 
     // the code of each step, while its block comes down on the drawing
     const calls = CALLS.map((call, i) => {
@@ -103,16 +89,16 @@ export function universe(): Story {
       track.to(ends, 0.35, { o: 0 });
       return { y: spot(island.from).y, svg: `<g class="island" ${follow(track)}>${island.planet(follow, there, ends)}<text y="39">${island.name}</text>${island.also ? `<text class="also" y="51.500">${island.also}</text>` : ''}</g>` };
     }).sort((a, b) => a.y - b.y).map(({ svg }) => svg).join('');
-    return `${night}${sun}${rings}<g ${follow(zoom)}>¤</g>${board.board(follow)}${lines}${calls}${name}${family}`;
+    return `${sun}${rings}<g ${follow(zoom)}>¤</g>${board.board(follow)}${between(follow)}${calls}${name}${family}`;
   });
 
   // before anything moves, the finished drawing stands there: the first thing the story shows
-  const still = wiped - 0.4;
+  const still = cut - 0.4;
   const sheet = new Sheet(outer, still);
   const first = sheet.also(run.picture);
   const ground = sheet.add(new Track({ o: 0 }).to(lies + long - 0.22, 0.22, { o: 1 }));
   // the ways of the flow go with it; only the lines of the floor stay where they are
-  const cut = run.picture.ground.indexOf('<g transform');
-  const [floor, ways] = [run.picture.ground.slice(0, cut), run.picture.ground.slice(cut)];
-  return { sheet, picture: { ...outer, ground: floor }, drawn: outer.at(still).replace('¤', () => `<g data-m="${ground['data-m']}" style="${ground.style}">${ways}${onFloor(run.picture, board.floor)}</g>` + run.picture.at(still, first)), turns: [0, wiped - 0.1, back - 0.1, run.turns[1]!, away + 0.4], says: run.says };
+  const part = run.picture.ground.indexOf('<g transform');
+  const [floor, ways] = [run.picture.ground.slice(0, part), run.picture.ground.slice(part)];
+  return { sheet, picture: { ...outer, ground: floor }, drawn: outer.at(still).replace('¤', () => `<g data-m="${ground['data-m']}" style="${ground.style}">${ways}${onFloor(run.picture, board.floor)}</g>` + run.picture.at(still, first)), turns: [0, cut - 0.1, logs - 0.1, reads - 0.1, back - 0.1, run.turns[1]!, away + 0.4], says: run.says };
 }
