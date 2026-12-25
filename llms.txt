@@ -10,8 +10,8 @@ What it does not promise: a record is evidence of what was observed. By itself i
 
 - [footprintjs](https://footprintjs.github.io/footPrint/): Build an app as a flow. Each run is recorded. Inspect tracked reads, writes and explicit decisions behind an outcome, where the required evidence was captured.
 - [AgentFootprint](https://agentfootprint.dev/): Build an AI agent, and check its words against its record. Inspect the recorded context, model calls, tools and decisions. Test suspected causes rather than treating an explanation as proof.
-- [Blueprint](https://github.com/footprintjs/footprint-blueprint): Ready-made parts for a platform, built on footprintjs. A modular platform framework with focused import paths and shared execution evidence.
-- [Smallbusiness](https://github.com/footprintjs/smallbusiness-footprint): Shop workflows you can set up for your own shop. Reusable commerce workflows built on Blueprint, configurable for different shop types.
+- [Blueprint](https://footprintjs.github.io/footprint-blueprint/): One plan for an app with many kinds of customers. One plan says which parts each kind of customer gets, what things are called there, and who may do what.
+- [Smallbusiness](https://footprintjs.github.io/smallbusiness-footprint/): Orders, returns and refunds for a small shop. A refund waits for the owner. Reusable commerce workflows built on Blueprint, configurable for different shop types.
 
 ## Connect what you already have
 

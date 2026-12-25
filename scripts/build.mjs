@@ -3,6 +3,7 @@
 
      index.html, home.css, home.js   the front page, from page/ and the pictures in pictures/
      story/index.html                its library list, from ecosystem-views.json
+     footprint-blueprint/, smallbusiness-footprint/   the pages of these two libraries, from page/library/
      llms.txt                        the same facts for AI readers
 
    Run it after a change:   node scripts/build.mjs   (Node 24, nothing to install) */
@@ -10,9 +11,10 @@ import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { stripTypeScriptTypes } from 'node:module';
 import { colours, Sheet } from '../pictures/kit/frames.ts';
 import { SHARED } from '../pictures/kit/iso.ts';
-import { Track } from '../pictures/kit/track.ts';
 import { universe } from '../pictures/universe.ts';
 import { TILES } from '../pictures/tiles.ts';
+import { drawnAs, figure, frames } from './figure.mjs';
+import { writeLibraries } from './libraries.mjs';
 import { faqOf, structured, esc, linksOf } from './facts.mjs';
 import { writeStory } from './story.mjs';
 import { writeLlms } from './llms.mjs';
@@ -22,41 +24,22 @@ const read = (path) => readFileSync(at(path), 'utf8');
 const data = JSON.parse(read('ecosystem-views.json'));
 const page = read('page/home.html');
 
-/* a picture and what the player needs to move it */
+/* a picture at the moment that stands before anything moves */
 const drawn = (sheet, picture, seen) => drawnAs(picture.at(sheet.still), picture, seen);
-const drawnAs = (inner, picture, seen) => {
-  const box = `0 0 ${picture.size.join(' ')}`;
-  return `<div class="view"><svg class="ground" viewBox="${box}" aria-hidden="true">${picture.ground}</svg><svg viewBox="${box}" role="img" aria-label="${esc(seen)}">${inner}</svg></div>`;
-};
-const frames = (sheet) => `<script type="application/json" data-frames>${sheet.data}</script>`;
 
 /* ── the run at the top ── */
 const told = universe();
-const runSheet = told.sheet;
 const TURNS = [
   ['Logs are a pile.', 'Many lines, and often nothing says which belong together.'],
   ['A flow gives each line its place.', 'You decide the steps. The run leaves footprints on them.'],
   ['Ask why, and walk back.', 'Only the steps behind the answer light up. The points played no part.'],
   ['One pattern. A family around it.', 'These libraries build on the flow, or read what it leaves.'],
 ];
-const turns = TURNS.map(([title, text], i) => {
-  const from = told.turns[i];
-  const to = told.turns[i + 1] ?? told.picture.seconds - 0.8;
-  const bar = runSheet.add(new Track({ sx: 0 }).to(from, to - from, { sx: 1 }, 'even').to(told.picture.seconds - 0.3, 0.3, { o: 0 }));
-  // on a phone only the words of this moment stand under the picture; home.css has the rule
-  const words = new Track({ o: i ? 0 : 1 });
-  if (i) words.to(from, 0.3, { o: 1 });
-  if (told.turns[i + 1]) words.to(to - 0.05, 0.25, { o: 0 });
-  const say = runSheet.add(words);
-  return `<li><i data-m="${bar['data-m']}" style="${bar.style}" aria-hidden="true"></i><div class="say" data-m="${say['data-m']}" style="${say.style}"><b>${esc(title)}</b><span>${esc(text)}</span></div></li>`;
-}).join('');
-const run = `<figure class="run" data-picture style="${colours(told.picture)}">
-            <div class="picture">${drawnAs(told.drawn, told.picture, 'Loose lines of a log become a flow of six steps. A refund is asked for. The order is 45 days old, the limit is 30, and the answer is: no refund. A person asks why. The steps behind the answer light up in green: say no, in time, find order, refund asked. Count points stays dark. Then the flow becomes small and is the middle, and the libraries go around it.')}</div>
-            <button type="button" class="play" data-play-pictures hidden><i aria-hidden="true"></i><span>Pause the pictures</span></button>
-            <ol class="turns">${turns}</ol>
-            <details class="says"><summary>This is a real run. See what the library prints.</summary><pre tabindex="0">${esc(told.says)}</pre><p>The lines with ⚠ say that a step also used something from outside the record, so the way back may be incomplete there. The table with the orders is outside too, and the library does not notice that. <a href="https://github.com/footprintjs/footprintjs.github.io/blob/main/record/refund.mjs">The code of this run</a></p></details>
-            ${frames(runSheet)}
-          </figure>`;
+const run = figure({
+  sheet: told.sheet, picture: told.picture, drawn: told.drawn, turns: told.turns, words: TURNS,
+  seen: 'Loose lines of a log become a flow of six steps. A refund is asked for. The order is 45 days old, the limit is 30, and the answer is: no refund. A person asks why. The steps behind the answer light up in green: say no, in time, find order, refund asked. Count points stays dark. Then the flow becomes small and is the middle, and the libraries go around it.',
+  more: `<details class="says"><summary>This is a real run. See what the library prints.</summary><pre tabindex="0">${esc(told.says)}</pre><p>The lines with ⚠ say that a step also used something from outside the record, so the way back may be incomplete there. The table with the orders is outside too, and the library does not notice that. <a href="https://github.com/footprintjs/footprintjs.github.io/blob/main/record/refund.mjs">The code of this run</a></p></details>`,
+});
 
 /* ── the tiles ── */
 const tiles = JSON.parse(read('page/tiles.json')).map((tile) => {
@@ -99,6 +82,7 @@ mkdirSync(at('assets/pictures'), { recursive: true });
 for (const name of ['track', 'play']) writeFileSync(at(`assets/pictures/${name}.js`), stripTypeScriptTypes(read(`pictures/kit/${name}.ts`)).replaceAll(".ts'", ".js'").replace(/[ \t]+$/gm, '').replace(/\n{3,}/g, '\n\n'));
 writeFileSync(at('home.js'), read('page/home.js'));
 
+writeLibraries({ data, shared: slots.shared, logo: slots.logo });
 writeStory(data);
 writeLlms(data, page);
 console.log(`index.html ${(html.length / 1024).toFixed(0)} KB`);

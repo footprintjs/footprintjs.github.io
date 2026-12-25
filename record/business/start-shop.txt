@@ -1,0 +1,6 @@
+Problem: Available evidence leaves the operation or external effect uncertain.
+
+Recorded cause: The adapter recorded timeout at an adapter boundary. This is an observed classification, not proof of the upstream root cause.
+
+Suggested next step: Reconcile the original operation with the authoritative adapter and original idempotency key before another write.
+

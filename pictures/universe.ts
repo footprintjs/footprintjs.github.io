@@ -14,14 +14,15 @@ const [CX, CY] = [W / 2, H / 2 - 6];
 /** The two ways around: how wide they are. Both are seen from the same height. */
 const [INNER, OUTER, TILT] = [106, 170, 0.8];
 
-interface Island { readonly name: string; readonly planet: Planet; readonly ring: number; readonly from: number; readonly by: number }
+interface Island { readonly name: string; /** What goes around it. */ readonly also?: string; readonly planet: Planet; readonly ring: number; readonly from: number; readonly by: number }
 const ISLANDS: readonly Island[] = [
   { name: 'footprintjs', planet: PLANETS.footprintjs, ring: INNER, from: 166, by: 20 },
   { name: 'foottrace', planet: PLANETS.foottrace, ring: INNER, from: 350, by: 20 },
   { name: 'AgentFootprint', planet: PLANETS.agentfootprint, ring: OUTER, from: 214, by: 20 },
   { name: 'HACI Footprint', planet: PLANETS.hcifootprint, ring: OUTER, from: 298, by: 18 },
-  { name: 'VizFootprint', planet: PLANETS.vizfootprint, ring: OUTER, from: 48, by: 16 },
-  { name: 'StoryReel', planet: PLANETS.stories, ring: OUTER, from: 119, by: 14 },
+  { name: 'VizFootprint', planet: PLANETS.vizfootprint, ring: OUTER, from: 42, by: 14 },
+  { name: 'StoryReel', planet: PLANETS.stories, ring: OUTER, from: 123, by: 14 },
+  { name: 'Blueprint', also: 'with Smallbusiness', planet: PLANETS.blueprint, ring: OUTER, from: 80, by: 14 },
 ];
 
 /** The loose lines: what the run really wrote, between lines that say nothing. */
@@ -77,7 +78,7 @@ export function universe(): Story {
       track.to(born, 0.9, { ...on(there), s: 1 }, 'out');
       for (let k = 1; k <= steps; k += 1) track.to(there + ((ends - there) * (k - 1)) / steps, (ends - there) / steps, on(there + ((ends - there) * k) / steps), 'even');
       track.to(ends, 0.35, { o: 0 });
-      return { y: spot(island.from).y, svg: `<g class="island" ${follow(track)}>${island.planet(follow, there, ends)}<text y="39">${island.name}</text></g>` };
+      return { y: spot(island.from).y, svg: `<g class="island" ${follow(track)}>${island.planet(follow, there, ends)}<text y="39">${island.name}</text>${island.also ? `<text class="also" y="51.500">${island.also}</text>` : ''}</g>` };
     }).sort((a, b) => a.y - b.y).map(({ svg }) => svg).join('');
     return `${night}${sun}${rings}<g ${follow(zoom)}>¤</g>${lines}${name}${family}`;
   });

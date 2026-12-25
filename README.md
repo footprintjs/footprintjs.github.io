@@ -21,14 +21,14 @@ The home page is built round one idea. A record is notes with edges between them
 
 Either way you get a stitched record you can walk back and replay. A side effect is an audit trail for security monitoring. Default stitching can still have gaps, and record formats and capture limits differ by library.
 
-The top of the home page ends with a solar system: the flowchart pattern is the middle, and six of the libraries go around it. `pictures/planets.ts` draws what stands on each planet. The last shot of the film draws all of them, and there the rings carry the two categories.
+The top of the home page ends with a solar system: the flowchart pattern is the middle, and seven of the libraries go around it. Smallbusiness is the moon of Blueprint, because it is built on it. `pictures/planets.ts` draws what stands on each planet. The last shot of the film draws all of them, and there the rings carry the two categories.
 
 ## Libraries
 
 | Category | Libraries | Role |
 | --- | --- | --- |
 | Foundations | [FootPrint](https://github.com/footprintjs/footPrint), [Foottrace](https://github.com/footprintjs/foottrace) | Named stages, tracked scope, explicit decisions and recorders; record primitives, deterministic readers, replay, cause and impact queries, optional W3C PROV-O export in JSON-LD. |
-| Stitched by default | [AgentFootprint](https://github.com/footprintjs/agentfootprint), [Blueprint](https://www.npmjs.com/package/footprint-blueprint), [Smallbusiness](https://www.npmjs.com/package/smallbusiness-footprint), [StoryReel](https://github.com/footprintjs/storyreel) | Agents, platform capabilities, commerce and teaching films, all on FootPrint. |
+| Stitched by default | [AgentFootprint](https://github.com/footprintjs/agentfootprint), [Blueprint](https://footprintjs.github.io/footprint-blueprint/), [Smallbusiness](https://footprintjs.github.io/smallbusiness-footprint/), [StoryReel](https://github.com/footprintjs/storyreel) | Agents, platform capabilities, commerce and teaching films, all on FootPrint. |
 | Stitched in code | [HACI Footprint](https://github.com/footprintjs/hcifootprint), [VizFootprint](https://footprintjs.github.io/vizfootprint/), [Datapipeline](https://www.npmjs.com/package/footprintjs-datapipeline), [footprintjs-ml](https://github.com/footprintjs/footprintjs-ml) (Beta, hybrid) | Framework apps, visual exploration, device collectors and orchestrated ML workflows, with their own contracts. |
 | Walk back and replay | [Flow Lens](https://github.com/footprintjs/explainable-ui), [Why Lens](https://github.com/footprintjs/agentfootprint-lens), [Story Lens](https://github.com/footprintjs/agentThinkingUI) | Views over supported workflow and agent records. |
 | Also in the family | [StoryDeck](https://github.com/footprintjs/storydeck), [ContextFootprint](https://github.com/footprintjs/contextfootprint) | Structured content views; assertion identity and conflicts. |
@@ -42,15 +42,17 @@ These are different libraries, with different dependencies and maturity. They do
 | Where | What |
 |---|---|
 | `page/` | The front page: `home.html` (words and order), `home.css`, `home.js`, `tiles.json` (the six tiles). |
+| `page/library/` | The pages of Blueprint and Smallbusiness: one shell, the words of each, and what they add to `home.css`. Their pictures are in `pictures/business/`. |
 | `ecosystem-views.json` | The libraries, their links, the family list, the questions, and all words of the film. |
 | `pictures/` | The moving pictures, drawn from code. `kit/` comes from the site of footprintjs (`docs-site/src/motion`) with two additions: a green face for a step that was found, and a walk that can end early. |
 | `record/` | The run at the top of the page. `cd record && npm install && npm run record` runs it again and writes `refund.json`. |
+| `record/business/` | The runs on the pages of Blueprint and Smallbusiness, and their first lines of code, with the packages from npm. `cd record/business && npm install && npm run record` runs them again. |
 | `scripts/` | The build. |
 | `story/` | The film. `film.js` draws on one canvas; `draw(t, clock)` only depends on the moment, so scrolling is scrubbing. `views.js` renders the list and owns the view switch. `FootprintFilm.seek(t)` in the console jumps to any frame. |
 
-Made by the build, so do not edit them by hand: `index.html`, `home.css`, `home.js`, `llms.txt`, `assets/pictures/`, and the library list in `story/index.html`.
+Made by the build, so do not edit them by hand: `index.html`, `home.css`, `home.js`, `library.css`, `llms.txt`, `footprint-blueprint/`, `smallbusiness-footprint/`, `assets/pictures/`, and the library list in `story/index.html`.
 
-The page is complete without scripts: the pictures then show one still moment, as they do for readers who ask for less motion. `assets/og.png` is the top of the page at 1200 × 630. `assets/logo.svg` is the source of the mark; the favicons and the copies in `blog/`, `primer/` and `storydeck/` are rendered from it.
+The page is complete without scripts: the pictures then show one still moment, as they do for readers who ask for less motion. `assets/og.png`, `og-blueprint.png` and `og-smallbusiness.png` are the tops of the three pages at 1200 × 630. `assets/logo.svg` is the source of the mark; the favicons and the copies in `blog/`, `primer/` and `storydeck/` are rendered from it.
 
 Show missing evidence as unknown, and claim no saving without a measurement that others can repeat. Check a change in light and dark, on a narrow phone, with the keyboard, and with reduced motion.
 

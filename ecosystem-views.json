@@ -799,6 +799,11 @@
       "icon": "blueprint",
       "links": [
         {
+          "href": "https://footprintjs.github.io/footprint-blueprint/",
+          "productLabel": "See it in action",
+          "technicalLabel": "See it in action"
+        },
+        {
           "href": "https://github.com/footprintjs/footprint-blueprint",
           "productLabel": "GitHub",
           "technicalLabel": "Source"
@@ -814,7 +819,7 @@
         "product": {
           "tag": "application foundation",
           "title": "Compose reusable platform capabilities",
-          "description": "A modular platform framework with focused import paths and shared execution evidence."
+          "description": "One plan says which parts each kind of customer gets, what things are called there, and who may do what."
         },
         "technical": {
           "tag": "platform framework",
@@ -829,7 +834,7 @@
       },
       "ring": "default",
       "short": "Blueprint",
-      "short_line": "Ready-made parts for a platform, built on footprintjs."
+      "short_line": "One plan for an app with many kinds of customers."
     },
     {
       "id": "smallbusiness",
@@ -838,6 +843,11 @@
       "group": "own",
       "icon": "shop",
       "links": [
+        {
+          "href": "https://footprintjs.github.io/smallbusiness-footprint/",
+          "productLabel": "See it in action",
+          "technicalLabel": "See it in action"
+        },
         {
           "href": "https://github.com/footprintjs/smallbusiness-footprint",
           "productLabel": "GitHub",
@@ -869,7 +879,7 @@
       },
       "ring": "default",
       "short": "Shop",
-      "short_line": "Shop workflows you can set up for your own shop."
+      "short_line": "Orders, returns and refunds for a small shop. A refund waits for the owner."
     },
     {
       "id": "storyreel",

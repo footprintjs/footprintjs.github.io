@@ -7,7 +7,8 @@ import { fileURLToPath } from 'node:url';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 const read = (path) => readFileSync(root + path, 'utf8');
-const MADE = ['index.html', 'home.css', 'home.js', 'llms.txt', 'story/index.html', 'assets/pictures/play.js', 'assets/pictures/track.js'];
+const MADE = ['index.html', 'home.css', 'home.js', 'llms.txt', 'story/index.html', 'assets/pictures/play.js', 'assets/pictures/track.js', 'library.css', 'footprint-blueprint/index.html', 'smallbusiness-footprint/index.html'];
+const LIBRARIES = ['footprint-blueprint/index.html', 'smallbusiness-footprint/index.html'];
 const data = JSON.parse(read('ecosystem-views.json'));
 const html = read('index.html');
 /** What a reader sees: no scripts, no styles, no marks. */
@@ -31,7 +32,7 @@ test('the run on the page is the recorded run', () => {
 });
 
 test('every link inside the site leads somewhere', () => {
-  for (const [page, own] of [['index.html', html], ['story/index.html', read('story/index.html')]]) {
+  for (const [page, own] of ['index.html', 'story/index.html', ...LIBRARIES].map((path) => [path, read(path)])) {
     for (const [, url] of own.matchAll(/(?:href|src)="([^"]+)"/g)) {
       if (/^(https?:|data:|mailto:)/.test(url)) continue;
       const [path, id] = url.split('#');
@@ -47,12 +48,26 @@ test('each library is on the page once, with a link', () => {
 });
 
 test('no id is used twice', () => {
-  const ids = [...html.matchAll(/\sid="([^"]+)"/g)].map(([, id]) => id);
-  assert.deepEqual(ids.filter((id, i) => ids.indexOf(id) !== i), []);
+  for (const page of ['index.html', ...LIBRARIES]) {
+    const ids = [...read(page).matchAll(/\sid="([^"]+)"/g)].map(([, id]) => id);
+    assert.deepEqual(ids.filter((id, i) => ids.indexOf(id) !== i), [], page);
+  }
+});
+
+test('the pages of Blueprint and Smallbusiness tell what was recorded', () => {
+  const [plan, shop] = ['plan', 'shop'].map((name) => JSON.parse(read(`record/business/${name}.json`)));
+  const [blueprint, business] = LIBRARIES.map((page) => words(read(page)));
+  for (const { saysVisit, name } of plan.first) for (const word of [name, saysVisit]) assert.ok(blueprint.includes(word), word);
+  for (const { status, errorCode } of plan.asked) assert.ok(blueprint.includes(errorCode ?? status), errorCode ?? status);
+  for (const { state, refused } of shop.told) assert.ok(business.includes(state ?? refused.code), state ?? refused.code);
+  // paid once, although it was pressed again: the one claim of that page
+  assert.equal(shop.told.filter(({ what }) => /pay(s)? back/.test(what)).length, 3);
+  assert.deepEqual([shop.bank.toldToPay, shop.bank.paidOut], [1, shop.order.price]);
+  assert.ok(business.includes('The bank was told to pay: 1 time'));
 });
 
 test('the words claim no saving and use none of our inner words', () => {
-  for (const text of [words(html), read('llms.txt')]) {
+  for (const text of [words(html), read('llms.txt'), ...LIBRARIES.map((page) => words(read(page)))]) {
     assert.doesNotMatch(text, /north star|stitch/i);
     assert.doesNotMatch(text, /\b(\d+ ?%|\d+x) (less|fewer|cheaper|faster)|saves (tokens|time|money)(?! *[,o])/i);
   }
