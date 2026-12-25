@@ -1,7 +1,7 @@
 /* The story in 3D at the top of the page. It stands still in the window while a reader scrolls through its section, and its words come and go. */
 .stage > :is(canvas, .tells, .isles, .scroll-on, .parts) { display: none; }
 .flies .stage > .run { display: none; }
-.flies .story { --beside: 0; position: relative; height: 1300svh; overflow: visible; }
+.flies .story { --beside: 0; position: relative; height: 1558svh; overflow: visible; }
 .flies .stage { position: sticky; top: var(--bar, 4rem); display: block; max-width: none; height: calc(100lvh - var(--bar, 4rem)); margin: 0; padding: 0; overflow: clip; }
 .flies .stage > canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; opacity: 0; transition: opacity 0.7s; }
 .flies [data-ready] .stage > canvas { opacity: 1; }
@@ -30,19 +30,20 @@
 .isles small { display: block; font-size: 0.76em; font-weight: 550; }
 
 /* where in the story we are */
-.flies .parts { position: absolute; z-index: 4; left: 50%; bottom: calc(100lvh - 100svh + 0.35rem); display: flex; align-items: center; translate: -50%; padding: 0 0.7rem; border: 2px solid var(--line); border-radius: var(--drawn); background: var(--card); }
-.parts [data-stop] { display: grid; place-items: center; width: 1.75rem; height: 2.5rem; }
+.flies .parts { position: absolute; z-index: 4; left: 50%; bottom: calc(100lvh - 100svh + 0.35rem); display: flex; align-items: center; width: max-content; max-width: calc(100% - 0.8rem); translate: -50%; padding: 0 0.7rem; border: 2px solid var(--line); border-radius: var(--drawn); background: var(--card); }
+/* the dots move together when the window is small */
+.parts [data-stop] { flex: 0 1 auto; display: grid; place-items: center; width: 1.75rem; min-width: 0; height: 2.5rem; }
 .parts i { width: 0.7rem; height: 0.7rem; border: 2px solid var(--faint); border-radius: 50%; transition: scale 0.2s; }
 .parts .past i { border-color: var(--blue); background: var(--blue); }
 .parts [aria-current] i { scale: 1.45; border-color: var(--red); background: var(--red); }
-.parts .over { padding: 0.5rem 0.4rem 0.5rem 0.6rem; color: var(--soft); font-size: 0.9rem; font-weight: 600; }
+.parts .over { flex: none; padding: 0.5rem 0.4rem 0.5rem 0.6rem; color: var(--soft); font-size: 0.9rem; font-weight: 600; }
 .flies .scroll-on { position: absolute; z-index: 3; right: clamp(1rem, 4vw, 3rem); bottom: calc(100lvh - 100svh + 0.7rem); display: grid; justify-items: center; gap: 0.2rem; padding: 0.35rem 0.6rem; border-radius: 0.6rem; background: color-mix(in srgb, var(--paper) 88%, transparent); color: var(--red); font-size: 1.5rem; line-height: 1; text-decoration: none; opacity: 0; transition: opacity 0.3s; animation: nods 1.7s ease-in-out infinite; }
 .flies [data-part='0'] .scroll-on { opacity: 1; }
 .scroll-on .down { width: 1.5rem; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
 @keyframes nods { 50% { translate: 0 0.45rem; } }
 
-@media (max-width: 26rem) { .flies .parts { padding: 0 0.35rem; } .parts [data-stop] { width: 1.5rem; } .parts .over { padding-inline: 0.3rem; } }
-@media (max-width: 22rem) { .parts [data-stop] { width: 1.3rem; } .parts .over { font-size: 0.8rem; } }
+@media (max-width: 26rem) { .flies .parts { padding: 0 0.35rem; } .parts .over { padding-inline: 0.3rem; } }
+@media (max-width: 22rem) { .parts .over { font-size: 0.8rem; } }
 @media (orientation: portrait) { .flies .scroll-on { bottom: calc(100lvh - 100svh + 3.3rem); right: 1.1rem; } .isles small { display: none; } }
 @media (orientation: portrait) and (max-width: 23.75rem), (orientation: portrait) and (max-height: 43.75rem) { .isles a { padding: 0.05rem 0.35rem 0.1rem; border-width: 1.5px; font-size: 0.7rem; } }
 @media (orientation: landscape) and (max-height: 24rem) { .flies .isles a { padding: 0 0.3rem 0.05rem; border-width: 1.5px; font-size: 0.6rem; } .flies .ends .parts { scale: 0.62; } }
@@ -63,7 +64,8 @@
   .flies .story .button { min-height: 2.5rem; padding: 0.3rem 0.75rem; font-size: 0.85rem; white-space: nowrap; }
   .flies .parts { left: auto; right: 1rem; translate: none; scale: 0.8; transform-origin: right bottom; }
   .flies .ends .parts { right: auto; left: 1rem; transform-origin: left bottom; }
-  .flies .scroll-on { right: 18rem; font-size: 1.1rem; }
+  .flies .scroll-on { right: 1.2rem; bottom: calc(100lvh - 100svh + 2.7rem); font-size: 1.1rem; }
+  .flies .stage::before { background: linear-gradient(90deg, var(--paper) 76%, transparent); }
   .isles a { padding: 0.05rem 0.45rem 0.1rem; font-size: 0.7rem; }
   .isles :is(small, .middle) { display: none; }
 }

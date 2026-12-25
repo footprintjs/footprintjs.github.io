@@ -20,6 +20,8 @@ export function block(to: Object3D, name: string, [x, y]: Spot, { size: [w, d, u
   return { one, color, ink };
 }
 
+/** Where the way back touches a block: at its far edge, so that its name can be read. */
+export const beyond = ([x, y]: Spot, deep: number): Spot => [x, y + deep / 2 - 0.14];
 /** The way back over the blocks, from one place to another. Returns what draws as much of it. */
 export function arc(to: Object3D, [ax, ay]: Spot, [bx, by]: Spot, up: number): (much: number, clock: number) => void {
   const shape = tube([[ax, ay, up + 0.1], [lerp(ax, bx, 0.22), lerp(ay, by, 0.22), up + 1], [lerp(ax, bx, 0.5), lerp(ay, by, 0.5), up + 1.35], [lerp(ax, bx, 0.78), lerp(ay, by, 0.78), up + 1], [bx, by, up + 0.1]], 0.085, 48, 8);

@@ -10,11 +10,13 @@ export const WORDS = [
   { title: 'Then an AI has to work it out.', text: 'It reads all the lines and draws the board again. Where the lines say nothing, it has to guess.', from: 'drawn' },
   { title: 'You had that drawing on day one.', text: 'So keep it. Each box becomes a step in the code, with the same name. You write it, or your AI does.', from: 'code' },
   { title: 'It runs, and keeps its own record.', text: 'Each step leaves what it wrote and what it decided. For this you write no log lines.', from: 'run' },
-  { title: 'Ask why, and walk back.', text: 'Only the steps behind the answer light up. The points were counted too, but they played no part.', from: 'run' },
-  { title: 'But some work has no plan.', text: 'On a screen, people press what they like. So the code names each button, and nobody has to know the order.', from: 'code' },
-  { title: 'So the prints draw the way.', text: 'Each press leaves one: who it was, and what it changed. An agent can use the same screen, and leaves its own.', from: 'screen' },
+  { title: 'Ask why, and walk back.', text: 'Only the steps behind the answer light up. This is the flowchart pattern: your code picks each next step.', from: 'run' },
+  { title: 'But some work has no plan.', text: 'On a screen, a person or an agent picks the next step. Each of them wants something else, and goes another way.', from: 'drawn' },
+  { title: 'So name the buttons, not the order.', text: 'The code says what each button does, and when it may be pressed. What comes next stays open.', from: 'code' },
+  { title: 'The prints draw the way.', text: 'Each press that works leaves one: who it was, and what it changed. This is the trail pattern.', from: 'screen' },
   { title: 'Ask why here too.', text: 'The agent sent the voucher. It could, because you had opened the order, and the answer was no.', from: 'screen' },
-  { title: 'Two patterns. One family.', text: 'With a plan or without one, work leaves a connected record. Your AI can follow it to debug and watch your app.', from: '' },
+  { title: 'And both fit together.', text: 'The agent’s press starts a small flowchart, and that decides how much. The way back goes through both.', from: 'screen' },
+  { title: 'Two patterns. One family.', text: 'One is how your app works, the other is how it is used. Both leave a connected record that your AI can follow.', from: '' },
 ] as const;
 export const FROM = { drawn: 'A drawn example of how it often goes', code: 'The code of a real run', run: 'From a real run, and its code', screen: 'From a recorded run of a small screen' } as const;
 
@@ -26,17 +28,20 @@ export const T = {
   back: 3.94, lies: 4.18, down: 4.42, builds: 4.42, built: 4.8,
   runs: 4.96, answered: 5.6,
   asks: 5.78, walks: 5.98, walked: 6.5,
-  goes: 6.62, shows: 6.68, shown: 6.9, names: 6.92, named: 7.3,
-  turns: 7.52, wanders: 7.64, wandered: 8.16,
-  joins: 8.28, joined: 8.68,
-  wonders: 9, follows: 9.16, followed: 9.42,
-  away: 9.66, there: 10.12,
-  end: 10.42,
+  goes: 6.62, shows: 6.68, shown: 6.9,
+  roams: 7.02, roamed: 7.84,
+  clears: 8.02, names: 8.16, named: 8.54,
+  turns: 8.84, wanders: 8.96, wandered: 9.48,
+  joins: 9.6, joined: 10,
+  wonders: 10.3, follows: 10.46, followed: 10.72,
+  opens: 11.02, opened: 11.3, starts: 11.38, worked: 11.76, backs: 11.9, backed: 12.2,
+  away: 12.62, there: 13.08,
+  end: 13.38,
 } as const;
 /** When the words of each part are there. The first pair is the heading. */
-export const SAYS: readonly (readonly [from: number, until: number])[] = [[-1, 0.42], [0.68, 1.52], [1.66, 2.56], [2.78, 3.66], [3.94, 4.84], [4.94, 5.66], [5.76, 6.58], [6.74, 7.52], [7.6, 8.86], [8.94, 9.6], [9.8, 12]];
+export const SAYS: readonly (readonly [from: number, until: number])[] = [[-1, 0.42], [0.68, 1.52], [1.66, 2.56], [2.78, 3.66], [3.94, 4.84], [4.94, 5.66], [5.76, 6.58], [6.74, 7.96], [8.04, 8.8], [8.88, 10.18], [10.26, 10.92], [11, 12.56], [12.76, 15]];
 /** Where the page goes to when somebody chooses a part. */
-export const STOPS = [0, 1.25, 2.45, 3.58, 4.8, 5.62, 6.54, 7.44, 8.78, 9.54, 10.4] as const;
+export const STOPS = [0, 1.25, 2.45, 3.58, 4.8, 5.62, 6.54, 7.88, 8.7, 10.1, 10.86, 12.46, 13.36] as const;
 
 export type Place = readonly [x: number, z: number, turn: number];
 /** Where the four files stand. */
@@ -62,6 +67,15 @@ export interface Told {
     readonly presses: readonly { readonly button: string; readonly by: 'user' | 'agent'; readonly wrote: Readonly<Record<string, string | number>> }[];
     readonly behind: readonly string[];
     readonly needs: { readonly button: string; readonly key: string; readonly value: string };
+    /** The plan inside one of the buttons: its boxes, the steps that ran when it was pressed, what is behind its answer, and the values. */
+    readonly inside: {
+      readonly button: string;
+      readonly boxes: Readonly<Record<string, string>>;
+      readonly ran: readonly string[];
+      readonly behind: readonly string[];
+      readonly state: { readonly points: number; readonly voucher: string };
+      readonly rule: string;
+    };
   };
   /** The lines of code that make the steps. */
   readonly calls: readonly { readonly before: string; readonly name: string }[];

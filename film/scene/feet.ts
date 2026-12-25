@@ -67,8 +67,8 @@ export interface Walk {
   readonly long: number;
   /** How far it is to each place of the way. */
   readonly reached: readonly number[];
-  /** `far`: how far they have come. `left`: if the prints are there. `size`: how large the feet are, and 0 is nobody. */
-  readonly play: (far: number, left: boolean, size: number) => void;
+  /** `far`: how far they have come. `left`: how large the prints are that they left. `size`: how large the feet are. 0 is nobody. */
+  readonly play: (far: number, left: number, size: number) => void;
 }
 /** Two feet that go along a way and leave prints on the ground. They step on the things that `on` tells about, which are `up` high, and leave no prints there. */
 export function walker(to: Object3D, way: readonly Spot[], { stride, on, up, color, shoe }: { readonly stride: number; readonly on: (spot: Spot) => boolean; readonly up: number; readonly color: string; readonly shoe: string }): Walk {
@@ -82,7 +82,7 @@ export function walker(to: Object3D, way: readonly Spot[], { stride, on, up, col
       const at = far / stride;
       const k = Math.min(steps.length - 1, Math.floor(at));
       const u = Math.min(1, at - k);
-      leaves(({ far: mine }) => (left && mine <= far ? 1 : 0));
+      leaves(({ far: mine }) => (mine <= far ? left : 0));
       feet.forEach((foot, side) => {
         foot.visible = size > 0;
         if (!foot.visible) return;

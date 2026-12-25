@@ -19,7 +19,7 @@ import { FLOW, PLACES } from '../pictures/run.ts';
 import { FILES, nameOf } from '../pictures/today.ts';
 import { FOR, planned, together, wandering } from '../pictures/trails.ts';
 import { CALLS, universe } from '../pictures/universe.ts';
-import { BOTH, NAMED, NEEDS, SESSION } from '../pictures/session.ts';
+import { NAMED, NEEDS, SESSION } from '../pictures/session.ts';
 import { ASKED, system } from '../pictures/system.ts';
 import { TILES } from '../pictures/tiles.ts';
 import { drawnAs, figure, frames } from './figure.mjs';
@@ -46,7 +46,7 @@ const TURNS = [
   ['Then an AI has to work it out.', 'It reads all the lines and draws the board again. Where the lines say nothing, it has to guess.'],
   ['You had that drawing on day one.', 'So keep it. Each box becomes a step in the code, with the same name. You write it, or your AI does.'],
   ['It runs, and keeps its own record.', 'Ask why, and only the steps behind the answer light up. The points played no part.'],
-  ['Two patterns. One family.', 'With a plan or without one, work leaves a connected record. Your AI can follow it.'],
+  ['Two patterns. One family.', 'One is how your app works, the other is how it is used. Both leave a connected record.'],
 ];
 const run = figure({
   sheet: told.sheet, picture: told.picture, drawn: told.drawn, turns: told.turns, words: TURNS,
@@ -63,7 +63,7 @@ const film = {
   marks: told.strokes, boxes: FLOW.boxes, places: PLACES, ran: kept.ran, behind: kept.behindTheAnswer, state: kept.state,
   files: FILES.map(({ name, kind, steps }) => ({ name, kind, steps: steps.map((id) => ({ id, name: nameOf(FLOW.boxes[id]) })) })),
   calls: CALLS.map(({ before, name }) => ({ before, name })),
-  trail: { buttons: SESSION.buttons, calls: NAMED.map(({ before, name, when }) => ({ before, name, when })), presses: SESSION.presses.map(({ button, by, wrote }) => ({ button, by, wrote })), behind: SESSION.behindTheVoucher, needs: NEEDS },
+  trail: { buttons: SESSION.buttons, calls: NAMED.map(({ before, name, when }) => ({ before, name, when })), presses: SESSION.presses.map(({ button, by, wrote }) => ({ button, by, wrote })), behind: SESSION.behindTheVoucher, needs: NEEDS, inside: { button: SESSION.inside.button, boxes: SESSION.inside.boxes, ran: SESSION.inside.ran, behind: SESSION.inside.behind, state: SESSION.inside.state, rule: SESSION.inside.rule } },
 };
 if (stepsOf.length !== CALLS.length) throw new Error('A step of the flow has no line of code.');
 const tells = WORDS.map(({ title, text, from }) => `<div class="tells" data-say><p class="film-title">${byHand(title)}</p><p>${esc(text)}</p>${from ? `<p class="source">${esc(FROM[from])}</p>` : ''}</div>`).join('\n          ');
@@ -107,10 +107,10 @@ const because = (() => {
 })();
 /* where both meet, in words: from the voucher into the run, and from the press to the screen */
 const joined = (() => {
-  const { state, rule, behind, presses } = BOTH;
-  const who = (id) => presses.find(({ button }) => button === id).by;
-  if (behind.inTheRun.join() !== 'ten,rule,points' || behind.onTheScreen.join() !== 'send-voucher,open-order' || who('send-voucher') !== 'agent' || who('open-order') !== 'user' || state.answer !== 'No refund') throw new Error('The words about both patterns do not fit the record.');
-  return `Why <code>${esc(state.voucher)}</code>? The order had ${state.points} points, and the rule is “${esc(rule)}”. And why could the agent send it? A person had opened the order, and its answer was <code>${esc(state.answer)}</code>.`;
+  const { state: { answer }, presses, behindTheVoucher, inside: { button, state, rule, behind } } = SESSION;
+  const who = (id) => presses.find((press) => press.button === id).by;
+  if (behind.join() !== 'ten,rule,points' || button !== 'send-voucher' || behindTheVoucher.join() !== 'send-voucher,open-order' || who('send-voucher') !== 'agent' || who('open-order') !== 'user' || answer !== 'No refund') throw new Error('The words about both patterns do not fit the record.');
+  return `Why <code>${esc(state.voucher)}</code>? The order had ${state.points} points, and the rule is “${esc(rule)}”. And why could the agent send it? A person had opened the order, and its answer was <code>${esc(answer)}</code>.`;
 })();
 const dots = (xs) => xs.map((x) => `<circle cx="${x}" cy="28" r="5.5"/>`).join('');
 const slots = {
@@ -127,7 +127,7 @@ const slots = {
   code: CALLS.map(({ before, name }) => `${before.startsWith('.') ? '  ' : ''}${esc(before)}<b>${esc(name)}</b>', …)`).join('\n'),
   // the other pattern: its two drawings, the code of the buttons, and what each press left
   planned: planned(), wandering: wandering(), together: together(), joined, understand: FOR.understand(), better: FOR.build(), debug: FOR.debug(), watch: FOR.watch(),
-  named: NAMED.map(({ before, name, when }) => (when ? `${esc(before).replace('{ ', '{\n  ')}<b>${esc(name)}</b>',\n  ${esc(when.slice(2))}, … },` : `${esc(before)}<b>${esc(name)}</b>', … },`)).join('\n'),
+  named: NAMED.map(({ before, name, when }) => (when ? `${esc(before).replace('{ ', '{\n  ')}<b>${esc(name)}</b>',\n  ${esc(when.slice(2))}, …\n},` : `${esc(before)}<b>${esc(name)}</b>', … },`)).join('\n'),
   presses: SESSION.presses.map(({ button, by, wrote }, i) => `<tr class="${by}${SESSION.behindTheVoucher.includes(button) ? ' behind' : ''}"><td>${i + 1}</td><td>${by === 'user' ? 'Person' : 'Agent'}</td><td>${esc(SESSION.buttons[button])}</td><td>${Object.entries(wrote).map(([key, value]) => `<code>${esc(key)}: ${esc(value)}</code>`).join(' ')}</td></tr>`).join(''),
   because,
   dots: dots([12, 30, 48, 66, 84, 102, 120, 138, 156, 174, 192, 210, 228]),

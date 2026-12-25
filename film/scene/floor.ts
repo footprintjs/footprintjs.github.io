@@ -1,6 +1,7 @@
 /** The endless whiteboard that everything stands on, its light, and how it looks by day and by night. */
 import { CanvasTexture, Color, DirectionalLight, Fog, HemisphereLight, Mesh, MeshBasicMaterial, PlaneGeometry, RepeatWrapping, ShadowMaterial, SRGBColorSpace, type Scene, type Vector3 } from 'three';
 import { oneInk } from '../ink.ts';
+import { lerp, win } from '../math.ts';
 
 /** The colours of the page, by day and by night: the paper, its dots, what is drawn on the floor, and a road. */
 const DAY = { paper: '#f7f9fd', dots: '#bccdf3', ink: '#1d2a5c', road: '#e4ebf9', dash: '#e6a700', shade: 0.17, sky: '#ffffff', ground: '#cfdaf6' } as const;
@@ -68,7 +69,8 @@ export function floor(scene: Scene, fine: number): Floor {
       FLOOR.dash.color.set(now.dash);
     },
     light(at, wide, far) {
-      const all = Math.max(11, wide * 0.78);
+      // when it looks into a small thing, its shadows are finer
+      const all = Math.max(lerp(5.5, 11, win(3.4, 7, wide)), wide * 0.78);
       Object.assign(sun.shadow.camera, { left: -all, right: all, top: all, bottom: -all, near: 1, far: 90 });
       sun.shadow.camera.updateProjectionMatrix();
       sun.target.position.copy(at).setY(0);

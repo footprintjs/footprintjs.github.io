@@ -31,7 +31,7 @@ test('the film shows the drawing, the code and the values of the recorded run', 
 test('the other pattern shows the code, the presses and the way back of the recorded session', () => {
   const session = JSON.parse(readFileSync(root + 'record/trail.json', 'utf8'));
   const code = readFileSync(root + 'record/trail.mjs', 'utf8');
-  const { buttons, calls, presses, behind, needs } = told.trail;
+  const { buttons, calls, presses, behind, needs, inside } = told.trail;
   assert.deepEqual([buttons, behind], [session.buttons, session.behindTheVoucher]);
   assert.deepEqual(presses, session.presses.map(({ button, by, wrote }) => ({ button, by, wrote })));
   assert.deepEqual(calls.map(({ name }) => name), Object.values(session.buttons));
@@ -45,18 +45,46 @@ test('the other pattern shows the code, the presses and the way back of the reco
   // the table below the film has the same rows
   const rows = [...html.match(/<tbody>([\s\S]*?)<\/tbody>/)[1].matchAll(/<tr class="(\w+)( behind)?"><td>\d<\/td><td>\w+<\/td><td>([^<]+)<\/td>/g)];
   assert.deepEqual(rows.map(([, by, found, name]) => [by, Boolean(found), name]), presses.map(({ button, by }) => [by, behind.includes(button), buttons[button]]));
+  // the plan inside the button, and what it decided, is what this press left on the screen
+  const { runs, ...run } = session.inside;
+  assert.deepEqual(inside, run);
+  assert.equal(presses.find(({ button }) => button === inside.button).wrote.voucher, inside.state.voucher);
+  assert.deepEqual([inside.ran, inside.behind], [['points', 'rule', 'ten'], ['ten', 'rule', 'points']]);
+  assert.equal(inside.boxes.ten, inside.state.voucher);
+  assert.ok(inside.state.points >= parseInt(inside.rule, 10));
+});
+
+test('the run in the button is found by the name of the press that started it', () => {
+  const { inside: { runs, button, state } } = JSON.parse(readFileSync(root + 'record/trail.json', 'utf8'));
+  const mine = runs.filter(({ startedBy }) => startedBy.startsWith(`desk.${button}#`));
+  assert.deepEqual(mine.map(({ voucher }) => voucher), [state.voucher]);
+  // there was another run to be mistaken for it
+  assert.ok(runs.some(({ startedBy, voucher }) => !mine.some((one) => one.startedBy === startedBy) && voucher !== state.voucher));
+});
+
+test('what the film says about the presses is in the record', () => {
+  const { presses, needs, behind, inside } = told.trail;
+  const who = (id) => presses.find(({ button }) => button === id).by;
+  const said = (title) => WORDS.find((each) => each.title === title).text;
+  assert.equal(said('Ask why here too.'), 'The agent sent the voucher. It could, because you had opened the order, and the answer was no.');
+  assert.deepEqual([who('send-voucher'), who('open-order'), behind, needs], ['agent', 'user', ['send-voucher', 'open-order'], { button: 'send-voucher', key: 'answer', value: 'No refund' }]);
+  assert.match(said('And both fit together.'), /^The agent’s press starts a small flowchart/);
+  assert.equal(who(inside.button), 'agent');
+  // a press that the screen refuses leaves no print, so the words speak only of those that work
+  assert.match(said('The prints draw the way.'), /^Each press that works leaves one/);
+  assert.equal(presses.filter(({ button }) => button === needs.button).length, 1);
 });
 
 test('the card about both patterns shows what the two records hold', () => {
-  const { buttons, boxes, presses, runs, state, rule, behind } = JSON.parse(readFileSync(root + 'record/both.json', 'utf8'));
+  const { buttons, presses, state, behindTheVoucher, inside } = JSON.parse(readFileSync(root + 'record/trail.json', 'utf8'));
   const card = html.match(/<div class="sheet-card both">[\s\S]*?The code of this run/)[0];
   const seen = card.match(/aria-label="([^"]+)"/)[1].toLowerCase();
-  for (const name of [...Object.values(buttons), boxes.points, boxes.ten, boxes.five]) assert.ok(seen.includes(name.toLowerCase()), name);
-  for (const word of [state.voucher, `${state.points} points`, rule, state.answer]) assert.ok(card.includes(word), word);
-  assert.deepEqual(presses, [{ button: 'open-order', by: 'user' }, { button: 'send-voucher', by: 'agent' }]);
-  // two runs were there, and the name beside the press led to the right one. What is behind the voucher is green, and nothing else
-  assert.deepEqual([runs, behind], [2, { onTheScreen: ['send-voucher', 'open-order'], inTheRun: ['ten', 'rule', 'points'] }]);
-  assert.equal(card.match(/class="pen-line good"/g).length, behind.onTheScreen.length + behind.inTheRun.length);
+  for (const name of [...behindTheVoucher.map((id) => buttons[id]), inside.boxes.points, inside.boxes.ten, inside.boxes.five]) assert.ok(seen.includes(name.toLowerCase()), name);
+  for (const word of [state.voucher, `${inside.state.points} points`, inside.rule, state.answer]) assert.ok(card.includes(word), word);
+  assert.ok(card.includes('Here an agent sends a voucher, and a flowchart decides how much it is worth.'));
+  assert.equal(presses.find(({ button }) => button === inside.button).by, 'agent');
+  // what is behind the voucher is green, and nothing else
+  assert.equal(card.match(/class="pen-line good"/g).length, behindTheVoucher.length + inside.behind.length);
 });
 
 test('the page says what the patterns are for, and that nobody has measured how much they help', () => {
@@ -76,7 +104,7 @@ test('the words come one after the other, and each says where its picture comes 
     assert.ok(card, title);
     if (from) assert.ok(card.includes(FROM[from]), title);
   }
-  assert.deepEqual(WORDS.map(({ from }) => from), ['drawn', 'drawn', 'drawn', 'code', 'run', 'run', 'code', 'screen', 'screen', '']);
+  assert.deepEqual(WORDS.map(({ from }) => from), ['drawn', 'drawn', 'drawn', 'code', 'run', 'run', 'drawn', 'code', 'screen', 'screen', 'screen', '']);
 });
 
 test('every island leads to a library of the page', () => {
@@ -133,6 +161,17 @@ test('the rings are what the packages need', () => {
   // every library of the picture has its link below it
   const list = html.slice(html.indexOf('id="family-title"'));
   for (const { name, also } of BODIES) for (const each of [name, also?.split(' ').at(-1)]) if (each) assert.ok(list.includes(`${each}</`), each);
+});
+
+test('where nobody has a plan, each one goes another way, and nobody sends a voucher before the order is open', { skip: !existsSync(root + 'node_modules/three') && 'npm install' }, async () => {
+  const { WAYS } = await import('../film/scene/crowd.ts');
+  const ways = Object.values(WAYS).map((legs) => legs.map(({ button }) => button));
+  assert.equal(new Set(ways.map(String)).size, 3);
+  for (const step of [0, 1, 2]) assert.equal(new Set(ways.map((way) => way[step])).size, 3, 'at each moment they want three different things');
+  for (const way of ways) {
+    for (const button of way) assert.ok(button in told.trail.buttons, button);
+    if (way.includes('send-voucher')) assert.ok(way.indexOf('open-order') >= 0 && way.indexOf('open-order') < way.indexOf('send-voucher'));
+  }
 });
 
 test('every moment can be drawn, in both directions, on a wide and on a high window', { skip: !existsSync(root + 'node_modules/three') && 'npm install' }, async () => {

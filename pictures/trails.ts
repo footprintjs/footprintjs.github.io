@@ -1,7 +1,7 @@
 /** Drawings about the two patterns: work that has a plan and work that has none, and what both are made for. */
 import { closed, line, type Spot } from './kit/hand.ts';
 import { FOOT, Pen, prints, robot } from './pen.ts';
-import { BOTH, SESSION } from './session.ts';
+import { SESSION } from './session.ts';
 
 /** Somebody knows the way: the steps are drawn first, and the prints follow them. */
 export function planned(): string {
@@ -43,8 +43,8 @@ export const FOR: Readonly<Record<string, () => string>> = {
 
 /** One inside the other: a press on a screen starts a run that has a plan. What is behind the voucher is green. */
 export function together(): string {
-  const { buttons, boxes, behind } = BOTH;
-  const kind = (id: string) => ([...behind.onTheScreen, ...behind.inTheRun].includes(id) ? 'good' : '');
+  const { buttons, behindTheVoucher, inside: { boxes, behind } } = SESSION;
+  const kind = (id: string) => ([...behindTheVoucher, ...behind].includes(id) ? 'good' : '');
   const pen = new Pen().box([200, 72], 190, 62).draw('M12 38H388');
   pen.put('<circle cx="28" cy="24" r="5" class="light red"/><circle cx="46" cy="24" r="5" class="light gold"/><circle cx="64" cy="24" r="5" class="light green"/>');
   const two = (id: string, name: string, [x, y]: Spot, w = 48) => { pen.box([x, y], w, 28, kind(id)); name.split(' ').forEach((word, i) => pen.words(word, [x, y - 4 + i * 18], 1.12)); };

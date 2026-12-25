@@ -66,5 +66,39 @@
   "behindTheVoucher": [
     "send-voucher",
     "open-order"
-  ]
+  ],
+  "inside": {
+    "button": "send-voucher",
+    "boxes": {
+      "points": "Count points",
+      "rule": "Enough?",
+      "ten": "10 euros",
+      "five": "5 euros"
+    },
+    "ran": [
+      "points",
+      "rule",
+      "ten"
+    ],
+    "state": {
+      "points": 120,
+      "voucher": "10 euros"
+    },
+    "rule": "100 points or more",
+    "behind": [
+      "ten",
+      "rule",
+      "points"
+    ],
+    "runs": [
+      {
+        "startedBy": "another-desk.send-voucher#1",
+        "voucher": "5 euros"
+      },
+      {
+        "startedBy": "desk.send-voucher#4",
+        "voucher": "10 euros"
+      }
+    ]
+  }
 }

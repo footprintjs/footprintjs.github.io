@@ -160,18 +160,18 @@
       <section class="trail" id="trail" aria-labelledby="trail-title">
         <div class="wide">
           <h2 id="trail-title" data-hand>And if nobody knows the way?</h2>
-          <p class="under">Ask who picks the next step. In a refund it is your code, so you can draw the steps first. On a screen it is a person or an AI agent, and each one goes their own way. For that there is a second pattern.</p>
+          <p class="under">A flowchart is for how your app works. For how it is used, there is a second pattern. To tell them apart, ask who picks the next step: your code, or a person or an AI agent?</p>
           <div class="pair">
             <div class="sheet-card">
               <h3 data-hand>With a plan</h3>
               {{planned}}
-              <p>You draw the steps, and each run follows them. That is <a href="/blog/the-flowchart-pattern/">the flowchart pattern</a>.</p>
+              <p>How your app works. You draw the steps first, and each run follows them. That is <a href="/blog/the-flowchart-pattern/">the flowchart pattern</a>.</p>
             </div>
             <p class="plus" aria-hidden="true">+</p>
             <div class="sheet-card">
               <h3 data-hand>Without a plan</h3>
               {{wandering}}
-              <p>You name what can be done, and people and agents do it in any order. The prints show the way. That is <a href="/blog/the-trail-pattern/">the trail pattern</a>.</p>
+              <p>How your app is used. You name what can be done, and a person or an agent picks what comes next. The prints show the way. That is <a href="/blog/the-trail-pattern/">the trail pattern</a>.</p>
             </div>
           </div>
           <p class="plus" aria-hidden="true">=</p>
@@ -179,9 +179,9 @@
             {{together}}
             <div>
               <h3 data-hand>Many apps have both</h3>
-              <p>One sits inside the other. A press on a screen can start a run that has a plan. Here an agent sends a voucher, and a flowchart decides how much it is worth.</p>
+              <p>Then one sits inside the other: using the app starts its work. Here an agent sends a voucher, and a flowchart decides how much it is worth.</p>
               <p>{{joined}}</p>
-              <p class="asked">From a recorded run with HACI Footprint and footprintjs: a script pressed the buttons. The code of the app keeps the name of the run beside the press, so the way back goes through both records. <a href="https://github.com/footprintjs/footprintjs.github.io/blob/main/record/both.mjs">The code of this run</a></p>
+              <p class="asked">From a recorded run with HACI Footprint and footprintjs: a script pressed the buttons. The app gives each run the name of the press that started it, so the way back goes through both records. <a href="https://github.com/footprintjs/footprintjs.github.io/blob/main/record/trail.mjs">The code of this run</a></p>
             </div>
           </div>
           <div class="same">
@@ -210,11 +210,11 @@
       <section class="made-for" id="made-for" aria-labelledby="made-for-title">
         <div class="wide">
           <h2 id="made-for-title" data-hand>Both leave a connected record.</h2>
-          <p class="under">Lines in a log stand alone. In this record, a print points back to the ones that it used. An AI can follow that when it works on your app.</p>
+          <p class="under">A line in a log often stands alone. Here a print points back to earlier ones: a step to the values it read, a press to what its rule needed. An AI can follow that when it works on your app.</p>
           <ul class="four">
             <li>{{understand}}<h3 data-hand>Understand</h3><p>Each step and each button has its name in the code. The AI can read what there is before it changes anything.</p></li>
             <li>{{better}}<h3 data-hand>Build</h3><p>It adds a step or a button under its own name, and you can see where it belongs.</p></li>
-            <li>{{debug}}<h3 data-hand>Debug</h3><p>It starts at the wrong result, and walks back through the record to what led there.</p></li>
+            <li>{{debug}}<h3 data-hand>Debug</h3><p>It starts at the wrong result, and walks back along these links.</p></li>
             <li>{{watch}}<h3 data-hand>Watch</h3><p>Runs and presses leave a record, so you can look at what people and agents did.</p></li>
           </ul>
           <p class="asked">This is what the patterns are made for. How much they help an AI, we have not measured yet.</p>
@@ -282,13 +282,13 @@
             <dl>
               <div class="is-idea"><dt data-hand>The idea</dt><dd>Work leaves connected prints, so you and your AI can walk back.</dd></div>
               <div class="is-inner"><dt data-hand>The two parts</dt><dd><a href="https://footprintjs.github.io/footPrint/">footprintjs</a> is the flowchart pattern in JavaScript and TypeScript: it runs your plan. <a href="https://footprintjs.github.io/foottrace/">foottrace</a> is the record, and the way back through it. Every library on the outer ring needs both.</dd></div>
-              <div class="is-plan"><dt data-hand>With a plan</dt><dd>Somebody draws the steps first, and each run follows them: the loop of an AI agent, a small shop, a film. That is <a href="/blog/the-flowchart-pattern/">the flowchart pattern</a>.</dd></div>
-              <div class="is-trail"><dt data-hand>Without a plan</dt><dd>Apps and charts that people use as they like. An agent can use the same screen, and act on it. Each action leaves a print. That is <a href="/blog/the-trail-pattern/">the trail pattern</a>.</dd></div>
+              <div class="is-plan"><dt data-hand>With a plan</dt><dd>How something works. Somebody draws the steps first, and each run follows them: the loop of an AI agent, a small shop, a film. That is <a href="/blog/the-flowchart-pattern/">the flowchart pattern</a>.</dd></div>
+              <div class="is-trail"><dt data-hand>Without a plan</dt><dd>How something is used. In an app or a chart, a person or an agent picks what comes next, and their actions leave prints. That is <a href="/blog/the-trail-pattern/">the trail pattern</a>.</dd></div>
             </dl>
           </div>
           <p class="asked">Drawn from what the published packages need, asked on {{asked}}. AgentFootprint also needs the small helper ContextFootprint, and StoryReel and StoryDeck also need footprint-story.</p>
           <h3 class="each" data-hand>The whole family</h3>
-          <p class="under">All of them, with the viewers and helpers that are not in the picture. They are separate libraries, each with its own dependencies and limits.</p>
+          <p class="under">The libraries of the picture, and more that belong to them. They are separate libraries, each with its own dependencies and limits.</p>
           <div class="groups">
 {{family}}
           </div>

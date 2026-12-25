@@ -1341,7 +1341,7 @@
     },
     {
       "q": "Flowchart or trail: which one do I need?",
-      "a": "Ask who picks the next step. If your code picks it, draw a flowchart. That is also right when the code stops to ask a person, such as for an approval, and then goes on. If a person or an AI may pick what comes next, name what can be done and keep the trail. The line is not between front end and back end: a checkout with fixed pages has a plan. An AI agent has both. AgentFootprint draws its loop as a flowchart: ask the model, use the tool, ask again. Inside it, the model picks the tool."
+      "a": "Ask who picks the next step. If your code picks it, draw a flowchart: that is for how your app works. It is also right when the code stops to ask a person, such as for an approval, and then goes on. If a person or an AI may pick what comes next, name what can be done and keep the trail: that is for how your app is used. An AI agent has both. AgentFootprint draws its loop as a flowchart: ask the model, use the tool, ask again. Inside it, the model picks the tool."
     },
     {
       "q": "Do I have to rewrite my app?",

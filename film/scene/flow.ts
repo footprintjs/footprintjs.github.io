@@ -8,14 +8,14 @@ import { HIGH, UNIT, onBoard } from './board.ts';
 import { walker } from './feet.ts';
 import { person } from './person.ts';
 import { ROW, code, plate } from './plate.ts';
-import { FOUND, PALE, arc, block } from './steps.ts';
+import { FOUND, PALE, arc, beyond, block } from './steps.ts';
 
 /** How large a block is, and half of the decision. */
 const [W, D, UP] = [106 * UNIT, 66 * UNIT, 0.8] as const;
 const ASKS = [62 * UNIT, 41 * UNIT] as const;
 const STEP = 0.48;
 /** Where the sign of a step is, seen from the middle of its block: across, up, and nearer to the eye. */
-const BESIDE: Readonly<Record<string, V>> = { find: [0, UP + 1.15, -0.9], points: [-2.35, UP + 0.1, 0.3], rule: [0.8, UP + 1.45, -1], no: [-2.45, UP + 0.1, 0.3] };
+const BESIDE: Readonly<Record<string, V>> = { find: [0.1, UP + 1.6, -0.3], points: [-2.35, UP + 0.1, 0.3], rule: [0.8, UP + 1.45, -1], no: [-2.45, UP + 0.1, 0.3] };
 /** Where a place of the board is in the world, once the board lies on the floor. */
 const lying = ([x, y]: Spot, up = 0): V => [x, 0.3 + up, -y];
 
@@ -66,11 +66,11 @@ export function flow(to: Object3D, face: Object3D, told: Told): Act {
   // the way back
   const each = (T.walked - T.walks - 0.04) / (behind.length - 1);
   const found = Object.fromEntries(behind.map((id, i) => [id, T.walks + i * each]));
-  const arcs = behind.slice(1).map((id, i) => {
-    return { draw: arc(face, spot(behind[i]!), spot(id), UP), from: found[behind[i]!]! + 0.02, until: found[id]! };
-  });
+  // the decision stands right behind its answer. There the way goes along the right side of both
+  const touches = (id: string, other: string): Spot => { const [x, y] = spot(id); return Math.abs(x - spot(other)[0]) > W / 2 ? beyond([x, y], D) : id === 'rule' ? [x + 0.82, y + 0.12] : beyond([x + 0.62, y], D); };
+  const arcs = behind.slice(1).map((id, i) => ({ draw: arc(face, touches(behind[i]!, id), touches(id, behind[i]!), UP), from: found[behind[i]!]! + 0.02, until: found[id]! }));
 
-  const asks = person(to, { at: [6.35, 0, 3.5], turn: -0.42, comes: T.asks - 0.14, asks: T.asks, until: T.walked - 0.04 });
+  const asks = person(to, { at: [6.35, 0, 3.5], turn: -0.42, comes: T.asks - 0.14, until: T.walked - 0.04, says: [{ text: 'Why?', from: T.asks, until: T.walked }] });
   const plays = sheet(to, told, came, found);
   const above = (id: string, text: string, from: number, until: number, color?: string) => {
     // beside its block, so that the names and the way back stay free
@@ -102,7 +102,7 @@ export function flow(to: Object3D, face: Object3D, told: Told): Act {
       if (pales) mixed(ink.color, visited ? INK : '#ffffff', '#7584b4', pales);
     }
     const runs = t > begins - 0.05 && t < T.asks;
-    walks(walked(t), t > begins && t < T.away + 0.3, runs ? pop(t, begins - 0.06, T.asks, 0.06) : 0);
+    walks(walked(t), t > begins && t < T.away + 0.3 ? 1 : 0, runs ? pop(t, begins - 0.06, T.asks, 0.06) : 0);
     for (const { draw, from, until } of arcs) draw(win(from, until, t), clock);
     signs.forEach(({ one, from, until, y }, i) => {
       size(one, pop(t, from, until, 0.07));
