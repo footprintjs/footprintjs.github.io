@@ -4,7 +4,7 @@
 
 → [footprintjs.github.io](https://footprintjs.github.io/)
 
-This repository hosts the static ecosystem homepage. Its **Product**, **Technical** and **Business** views describe the same libraries for different readers. Switching views changes the wording, not package links, dependencies or release status.
+This repository is the front page of the family, and its blog. `/story/` holds the former front page: a film you scroll, with a **Product**, a **Technical** and a **Business** view of the same libraries.
 
 ## Start with the question
 
@@ -21,7 +21,7 @@ The home page is built round one idea. A record is notes with edges between them
 
 Either way you get a stitched record you can walk back and replay. A side effect is an audit trail for security monitoring. Default stitching can still have gaps, and record formats and capture limits differ by library.
 
-The last shot of the film draws this as a solar system. Every planet is a library, and the rings carry the two categories.
+The top of the home page ends with a solar system: the flowchart pattern is the middle, and six of the libraries go around it. `pictures/planets.ts` draws what stands on each planet. The last shot of the film draws all of them, and there the rings carry the two categories.
 
 ## Libraries
 
@@ -29,7 +29,7 @@ The last shot of the film draws this as a solar system. Every planet is a librar
 | --- | --- | --- |
 | Foundations | [FootPrint](https://github.com/footprintjs/footPrint), [Foottrace](https://github.com/footprintjs/foottrace) | Named stages, tracked scope, explicit decisions and recorders; record primitives, deterministic readers, replay, cause and impact queries, optional W3C PROV-O export in JSON-LD. |
 | Stitched by default | [AgentFootprint](https://github.com/footprintjs/agentfootprint), [Blueprint](https://www.npmjs.com/package/footprint-blueprint), [Smallbusiness](https://www.npmjs.com/package/smallbusiness-footprint), [StoryReel](https://github.com/footprintjs/storyreel) | Agents, platform capabilities, commerce and teaching films, all on FootPrint. |
-| Stitched in code | [HACI Footprint](https://github.com/footprintjs/hcifootprint), [VizFootprint](https://github.com/footprintjs/vizfootprint) (Alpha), [Datapipeline](https://www.npmjs.com/package/footprintjs-datapipeline), [footprintjs-ml](https://github.com/footprintjs/footprintjs-ml) (Beta, hybrid) | Framework apps, visual exploration, device collectors and orchestrated ML workflows, with their own contracts. |
+| Stitched in code | [HACI Footprint](https://github.com/footprintjs/hcifootprint), [VizFootprint](https://footprintjs.github.io/vizfootprint/), [Datapipeline](https://www.npmjs.com/package/footprintjs-datapipeline), [footprintjs-ml](https://github.com/footprintjs/footprintjs-ml) (Beta, hybrid) | Framework apps, visual exploration, device collectors and orchestrated ML workflows, with their own contracts. |
 | Walk back and replay | [Flow Lens](https://github.com/footprintjs/explainable-ui), [Why Lens](https://github.com/footprintjs/agentfootprint-lens), [Story Lens](https://github.com/footprintjs/agentThinkingUI) | Views over supported workflow and agent records. |
 | Also in the family | [StoryDeck](https://github.com/footprintjs/storydeck), [ContextFootprint](https://github.com/footprintjs/contextfootprint) | Structured content views; assertion identity and conflicts. |
 
@@ -37,19 +37,21 @@ These are different libraries, with different dependencies and maturity. They do
 
 ## Editing and previewing
 
-There is no build step or framework dependency.
+`npm run build` puts the finished files together (Node 24, nothing to install). `npm test` checks that they are up to date, that the links inside the site work, and that the words claim no saving. `npm start` serves the site on http://127.0.0.1:4482/.
 
-- `film.js` is the film: motion graphics written as code on one canvas. `draw(t, clock)` is a pure function of the cursor, so scrolling is scrubbing. It has two tracks that take turns on a split screen: on the left a flowchart runs and writes its notes, on the right a pile stays a pile and is stitched in code. They join for the walk back, and the scrubber draws the same shape. Timing lives in `T`, layout in `Film.layout()`, the caption schedule in `CHAPTERS` and the scrubber's stops in `RAIL`.
-- `ecosystem-views.json` owns the words: the three views, the film's captions and node labels, the library tiles, links and the orbit's rings.
-- `ecosystem-view-v4.js` renders the tiles, the working loop and the limits line, and owns the view switch.
-- `index.html` keeps the accessible fallback text, metadata and structure. Every caption is real text. Without JavaScript the film section is ordinary reading order, and with reduced motion each caption holds one still frame from the same film.
-- `styles-v4.css` owns the layout and the light and dark tokens, including the `--f-*` colours the film reads.
-- `assets/logo.svg` is the source of the mark. The favicons and the PNG logo copies, including those in `blog/`, `primer/` and `storydeck/`, are rendered from it. `assets/og.png` is drawn by the film engine on the joined record, just after the gap appears.
+| Where | What |
+|---|---|
+| `page/` | The front page: `home.html` (words and order), `home.css`, `home.js`, `tiles.json` (the six tiles). |
+| `ecosystem-views.json` | The libraries, their links, the family list, the questions, and all words of the film. |
+| `pictures/` | The moving pictures, drawn from code. `kit/` comes from the site of footprintjs (`docs-site/src/motion`) with two additions: a green face for a step that was found, and a walk that can end early. |
+| `record/` | The run at the top of the page. `cd record && npm install && npm run record` runs it again and writes `refund.json`. |
+| `scripts/` | The build. |
+| `story/` | The film. `film.js` draws on one canvas; `draw(t, clock)` only depends on the moment, so scrolling is scrubbing. `views.js` renders the list and owns the view switch. `FootprintFilm.seek(t)` in the console jumps to any frame. |
 
-What crawlers read is written into the static files, because many of them do not run JavaScript. Each view's `hero.line` splits its title into the parts that light as the film plays, and the script fails if they stop matching. After changing `ecosystem-views.json`, run `node scripts/seo-sync.mjs`. It writes the library list, the questions and the structured data into `index.html`, and regenerates `llms.txt`. Update `sitemap.xml` when a page is added, and list only real pages there, not redirects.
+Made by the build, so do not edit them by hand: `index.html`, `home.css`, `home.js`, `llms.txt`, `assets/pictures/`, and the library list in `story/index.html`.
 
-Keep the fallback text and metadata consistent with the default Product view. New tiles need copy in all three views. Switching views changes the wording, not links, dependencies, positions or release status. Show missing evidence as unknown, and do not claim measured savings without reproducible evidence. The film's numbers describe its illustrative example and nothing else. Do not advertise unreleased features: a planet goes in the solar system only when its library is public.
+The page is complete without scripts: the pictures then show one still moment, as they do for readers who ask for less motion. `assets/og.png` is the top of the page at 1200 × 630. `assets/logo.svg` is the source of the mark; the favicons and the copies in `blog/`, `primer/` and `storydeck/` are rendered from it.
 
-Preview with a local static server, for example `python3 -m http.server 8123`. Check all three views, both themes, a narrow viewport, keyboard navigation and reduced motion. `FootprintFilm.seek(t)` in the console jumps to any frame. Syntax can be checked with `node --check film.js`.
+Show missing evidence as unknown, and claim no saving without a measurement that others can repeat. Check a change in light and dark, on a narrow phone, with the keyboard, and with reduced motion.
 
-Open a feature PR and complete the owner's review gate before merging. GitHub Pages deploys the merged site; check the deployment and live content before reporting it updated.
+Open a pull request and complete the owner's review before merging. GitHub Pages publishes what is merged; check the live page before reporting it updated.

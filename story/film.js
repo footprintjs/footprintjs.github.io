@@ -1783,10 +1783,12 @@
         const R = orb.radii[k], ang = this.portrait ? -0.62 : -0.5;
         const x = O.x + Math.cos(ang) * R, y = O.y + Math.sin(ang) * R * tilt;
         const text = ring.toUpperCase();
+        /* a planet that passes keeps its name readable */
+        const clear = Math.min(...this.bodies.map((b) => Math.hypot(b.px - x, (b.py + 14 - y) * 1.6)));
         c.save();
         c.font = font(this.portrait ? 8 : 9.5, 700, true);
         const tw = c.measureText(text).width;
-        c.globalAlpha = f * 0.92;
+        c.globalAlpha = f * 0.92 * clamp((clear - 44) / 14);
         c.fillStyle = pal.bg;
         rr(c, x - tw / 2 - 4, y - 7, tw + 8, 14, 3); c.fill();
         c.fillStyle = ring === 'hybrid' ? pal.hybrid : pal.muted;
@@ -1803,7 +1805,8 @@
         const ink = pal.dark ? '#0a0a0b' : onLight;
         const za = this.portrait ? copy.zones.defaultShort : copy.zones.default;
         const zb = this.portrait ? copy.zones.manualShort : copy.zones.manual;
-        this.pill(O.x, O.y - orb.aOut * tilt, za, { size, bg: pal.own, ink, scale: E.back(zf), alpha: clamp(zf * 1.5), weight: 650 });
+        /* on its ring to the left, because the way back ends at the top of it */
+        this.pill(O.x - orb.aOut * 0.6, O.y - orb.aOut * 0.8 * tilt, za, { size, bg: pal.own, ink, scale: E.back(zf), alpha: clamp(zf * 1.5), weight: 650 });
         this.pill(O.x, O.y - orb.bOut * tilt, zb, { size, bg: pal.bind, ink, scale: E.back(win(0.25, 1, zf)), alpha: clamp(win(0.25, 1, zf) * 1.5), weight: 650 });
       }
 
@@ -2262,7 +2265,7 @@
       const g = this.railGeom;
       if (!g) return;
       const x = g.xOf(t), yA = g.yAt(x, g.yT), yC = g.yAt(x, g.yB);
-      this.railClip.setAttribute('width', x.toFixed(1));
+      this.railClip.setAttribute('width', Math.max(0, x).toFixed(1));
       this.railDotT.setAttribute('cx', x.toFixed(1)); this.railDotT.setAttribute('cy', yA.toFixed(1));
       this.railDotB.setAttribute('cx', x.toFixed(1)); this.railDotB.setAttribute('cy', yC.toFixed(1));
       this.railHead.setAttribute('x1', x.toFixed(1)); this.railHead.setAttribute('x2', x.toFixed(1));

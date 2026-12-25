@@ -1,38 +1,43 @@
 # footprintjs
 
-> Open source TypeScript libraries that record how software and AI agents reach a result, so you can walk back, replay and audit it, with gaps labelled.
+> Open-source TypeScript libraries that keep a record while software and AI agents run, so you can walk back from a result to the steps behind it.
 
-A record is notes with edges between them, so you can walk back from a result to only the notes behind it. There are two ways to get those edges. Software built in the pattern is stitched by default: it keeps its edges as it runs. Everything you cannot rebuild, such as a React app, a trainer or a device fleet, is stitched in code, and every gap keeps its reason. Either way you get a stitched record you can walk back and replay. A side effect is an audit trail for security monitoring. Default stitching can still have gaps, and record formats and capture limits differ by library. A record is evidence of what was observed. It does not by itself prove correctness, compliance or the cause of an outside event.
+While an app or an AI agent runs, the record keeps which steps ran, what they read and wrote, and how they decided. From a result you can walk back to the steps behind it, and leave the rest aside. A new app or agent can be built as a flow, and then the record comes with it. A web app, charts, collectors or a trainer that are already there get connected in code.
 
-## Foundations
+What it does not promise: a record is evidence of what was observed. By itself it does not prove that a result is correct, that a rule was met, or what caused something outside the app. What was not recorded stays unknown. Gaps that the record can see are named; what a step used without the record noticing leaves no mark. What is captured, and the format, differ by library. No saving of tokens, time or money is claimed for keeping a record.
 
-- [footprintjs](https://footprintjs.github.io/footPrint/): Inspect tracked reads, writes and explicit decisions behind an outcome, where the required evidence was captured.
-- [Foottrace](https://github.com/footprintjs/foottrace): Query execution records, follow supported dependencies and inspect reported gaps without running an AI model.
+## Build with a record
 
-## Stitched by default
+- [footprintjs](https://footprintjs.github.io/footPrint/): Build an app as a flow. Each run is recorded. Inspect tracked reads, writes and explicit decisions behind an outcome, where the required evidence was captured.
+- [AgentFootprint](https://agentfootprint.dev/): Build an AI agent, and check its words against its record. Inspect the recorded context, model calls, tools and decisions. Test suspected causes rather than treating an explanation as proof.
+- [Blueprint](https://github.com/footprintjs/footprint-blueprint): Ready-made parts for a platform, built on footprintjs. A modular platform framework with focused import paths and shared execution evidence.
+- [Smallbusiness](https://github.com/footprintjs/smallbusiness-footprint): Shop workflows you can set up for your own shop. Reusable commerce workflows built on Blueprint, configurable for different shop types.
 
-- [AgentFootprint](https://agentfootprint.dev/): Inspect the recorded context, model calls, tools and decisions. Test suspected causes rather than treating an explanation as proof.
-- [Blueprint](https://www.npmjs.com/package/footprint-blueprint): A modular platform framework with focused import paths and shared execution evidence.
-- [Smallbusiness](https://www.npmjs.com/package/smallbusiness-footprint): Reusable commerce workflows built on Blueprint, configurable for different shop types.
-- [StoryReel](https://github.com/footprintjs/storyreel): Build teaching films from a storyboard and recipe, with a seekable timeline, captions and a recorded production workflow.
+## Connect what you already have
 
-## Stitched in code
+- [HACI Footprint](https://footprintjs.github.io/hcifootprint/): Let an agent use your app, with your rules in charge. Give agents a typed map of the app's real capabilities while preserving permissions, confirmation gates, and the signed-in user's control.
+- [VizFootprint](https://footprintjs.github.io/vizfootprint/): Charts that people and agents work on together. Keep supported human and agent branches of an analysis, compare paths and replay retained findings. Recording settings and declared statistical obligations still matter. No npm release yet: install it from GitHub.
+- [Datapipeline](https://github.com/footprintjs/footprintjs-datapipeline): Collect data, and keep how each result was made. Collection and derivation workflows built on FootPrint, with traceable execution evidence.
+- [footprintjs-ml](https://footprintjs.github.io/footprintjs-ml/) (beta): Keep the evidence behind the release of a model. Your trainer stays yours. FootPrint coordinates the workflow and your trainer keeps its code. Check matching evaluation evidence, then reopen the release decision later. No npm release yet.
 
-- [HACI Footprint](https://footprintjs.github.io/hcifootprint/) (beta): Give agents a typed map of the app's real capabilities while preserving permissions, confirmation gates, and the signed-in user's control.
-- [VizFootprint](https://github.com/footprintjs/vizfootprint) (alpha): Keep supported human and agent branches of an analysis, compare paths and replay retained findings. Recording settings and declared statistical obligations still matter.
-- [footprintjs-ml](https://github.com/footprintjs/footprintjs-ml) (beta): FootPrint coordinates the workflow and your trainer keeps its code. Check matching evaluation evidence, then reopen the release decision later. No npm release yet.
-- [Datapipeline](https://www.npmjs.com/package/footprintjs-datapipeline): Collection and derivation workflows built on FootPrint, with traceable execution evidence.
+## Read and check
 
-## Lenses: read the record
+- [Foottrace](https://footprintjs.github.io/foottrace/): Read a record: walk back, go back in time, find the gaps. Query execution records, follow supported dependencies and inspect reported gaps without running an AI model.
+- [Flow Lens](https://footprintjs.github.io/explainable-ui/): A recorded run as a flowchart, step by step. Explore recorded steps, state and supported variable traces. Choose a recorded subflow invocation where the record format supports it.
+- [Why Lens](https://github.com/footprintjs/agentfootprint-lens): A recorded agent run, grouped by its reasons. Compare recorded messages, prompts, tool activity, decisions and cost while investigating an agent run.
+- [Story Lens](https://footprintjs.github.io/agentThinkingUI/): A recorded agent run, told as a story. Present a supported agent record as a story a person can replay and inspect. The story explains captured evidence, not a model’s hidden reasoning.
+- [ContextFootprint](https://github.com/footprintjs/contextfootprint): Find claims in your context that contradict each other. Compare supplied assertions by identity and find conflicts. It does not decide which one is true.
 
-- [Flow Lens](https://footprintjs.github.io/explainable-ui/): Explore recorded steps, state and supported variable traces. Choose a recorded subflow invocation where the record format supports it.
-- [Why Lens](https://github.com/footprintjs/agentfootprint-lens): Compare recorded messages, prompts, tool activity, decisions and cost while investigating an agent run.
-- [Story Lens](https://footprintjs.github.io/agentThinkingUI/): Present a supported agent record as a story a person can replay and inspect. The story explains captured evidence, not a model’s hidden reasoning.
+## Tell the story
 
-## Also in the family
+- [StoryReel](https://github.com/footprintjs/storyreel): Make a film from a script and a recipe. Build teaching films from a storyboard and recipe, with a seekable timeline, captions and a recorded production workflow.
+- [StoryDeck](https://footprintjs.github.io/storydeck/): One text as an article, a scrolling story or slides. Turn structured content into an article, a scrolling story or a presentation. It is built with footprintjs.
 
-- [StoryDeck](https://github.com/footprintjs/storydeck): Turn structured content into an article, a scrolling story or a presentation. FootPrint integration is optional.
-- [ContextFootprint](https://github.com/footprintjs/contextfootprint): Compare supplied assertions by identity and find conflicts. It does not decide which one is true.
+## Start here
+
+- [Quick start](https://footprintjs.github.io/footPrint/getting-started/quick-start/): The first flow with footprintjs.
+- [Instructions for coding agents](https://github.com/footprintjs/footPrint/tree/main/ai-instructions): How to build with footprintjs and read its record.
+- [Evidence and limits](https://github.com/footprintjs/footPrint/blob/main/docs/provenance-governance-and-limits.md): What a record shows, and what it does not.
 
 ## Articles
 
@@ -44,32 +49,32 @@ A record is notes with edges between them, so you can walk back from a result to
 
 ### What is footprintjs?
 
-footprintjs is a family of open source TypeScript libraries for execution provenance. Recorders capture the steps, tracked state and decisions behind a result as connected notes, so people and coding agents can walk back from it, replay it and audit it.
+footprintjs is a family of open-source TypeScript libraries for execution provenance. While an app or an AI agent runs, they keep a record of the steps, the data and the decisions, so people and coding agents can walk back from a result to what is behind it.
 
 ### What is execution provenance?
 
-It is a record of how a result was produced: which steps ran, what they read and wrote, and which decisions they took, joined by the edges between them. Logs give you facts. Provenance also gives you the links between them.
+A record of how a result came to be: which steps ran, what they read and wrote, which way they decided, and how these things hang together.
 
 ### How is this different from logs and traces?
 
-Logs record messages, and traces record order. A footprintjs record also keeps the decisions and the data behind them, so you can follow one result back through its dependencies instead of searching everything.
+Logs keep messages. Traces keep the order of calls. A footprintjs record also keeps what each step read and wrote, and why it decided the way it did. So you can follow one result back, and leave the rest aside.
 
-### How do I debug why an AI agent gave an answer?
+### How do I find out why an AI agent gave an answer?
 
-Build the agent with AgentFootprint, which records its context, tool calls, model calls and decisions as it runs. Start at the answer and follow the recorded evidence backward, or inspect the run in Why Lens. An LLM can explain those findings, but it does not invent the history.
+Build the agent with AgentFootprint. It records what the model was shown, which tools ran and what they gave back. Start at the answer and walk back, or look at the run in Why Lens. An LLM can put the findings into words, but it does not write the record.
 
-### Do I have to rewrite my app to use it?
+### Do I have to rewrite my app?
 
-No. Software built in the pattern is stitched by default. For what you cannot rebuild, you stitch in code: HACI Footprint and VizFootprint bind a framework's events into actions, Datapipeline does the same at the collector level, and footprintjs-ml coordinates workflows around your existing trainer.
+No. A new app can be built as a flow from the start, and then the record comes with it. For what is already there you connect the parts: HACI Footprint for a web app, VizFootprint for charts, Datapipeline for collectors, footprintjs-ml around your own trainer.
 
-### What happens when a link in the record is missing?
+### What if something was not recorded?
 
-It stays a labelled gap with a reason, such as not-collected or no-match. When backward evidence is incomplete, Foottrace withholds the root cause and reports its gaps instead of guessing.
+Where the record can see a gap, it says so, and Foottrace marks the answer as incomplete there. It does not fill the gap with a guess. Something that a step used without the record noticing leaves no mark.
 
-### Does recording need an LLM?
+### Do I need an AI model for this?
 
-No. An ordinary application can keep an execution record without an LLM. You enable the recorders you need before the run.
+No. An ordinary app keeps its record without one. You choose what is recorded before the run.
 
-### Can the record be used as an audit trail?
+### Can I use the record for an audit?
 
-Yes, as a side effect. The same record that lets you walk back and replay gives security monitoring a trail to read. It is evidence of what was observed. It does not by itself prove correctness, compliance or the cause of an outside event.
+It can be a source for one. It shows what was observed. By itself it does not prove that a result is correct, that a rule was met, or what caused something outside the app.

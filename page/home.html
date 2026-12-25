@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="google-site-verification" content="t1TAmxqtPZz0wDeHZWEO1BR-tKT9wKVHXuBZV48Ig2I" />
+    <meta name="msvalidate.01" content="E9FFCBEF05E5CECE4539BF53DF254ED5" />
+    <title>footprintjs: build software you can ask why</title>
+    <meta name="description" content="Open-source TypeScript libraries that keep a record while software and AI agents run, so you can walk back from a result to the steps behind it." />
+    <link rel="icon" type="image/svg+xml" href="/assets/logo.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192x192.png" />
+    <link rel="icon" type="image/png" sizes="512x512" href="/assets/favicon-512x512.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/favicon-180x180.png" />
+    <link rel="canonical" href="https://footprintjs.github.io/" />
+    <meta name="author" content="Sanjay Krishna Anbalagan" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#0a1638" />
+    <meta name="keywords" content="footprintjs, execution provenance, AI agent framework, agent observability, agent debugging, explainable AI agents, causal trace, decision evidence, audit trail, time travel debugging, flowchart pattern, MCP, TypeScript, foottrace, agentfootprint, hcifootprint, vizfootprint" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="footprintjs" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="footprintjs: build software you can ask why" />
+    <meta property="og:description" content="Open-source TypeScript libraries that keep a record while software and AI agents run, so you can walk back from a result to the steps behind it." />
+    <meta property="og:url" content="https://footprintjs.github.io/" />
+    <meta property="og:image" content="https://footprintjs.github.io/assets/og.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="A small flowchart in the middle, and six libraries around it like planets: a robot, a web app, a written record, a chart, a film clapper and a small flow in JavaScript." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="footprintjs: build software you can ask why" />
+    <meta name="twitter:description" content="Open-source TypeScript libraries that keep a record while software and AI agents run, so you can walk back from a result to the steps behind it." />
+    <meta name="twitter:site" content="@1909sanjay" />
+    <meta name="twitter:creator" content="@1909sanjay" />
+    <meta name="twitter:image" content="https://footprintjs.github.io/assets/og.png" />
+    <link rel="stylesheet" href="/home.css" />
+    <script>
+      /* The colours are set before the first paint. An old link to a view of the former page goes to where that page is now. */
+      (function () {
+        var asked = new URLSearchParams(location.search).get('view');
+        if (asked) location.replace('/story/' + location.search + location.hash);
+        try {
+          var kept = localStorage.getItem('theme');
+          if (kept) document.documentElement.dataset.theme = kept;
+        } catch (e) {}
+      })();
+    </script>
+{{jsonld}}
+  </head>
+  <body>
+    <a class="skip" href="#libraries">Skip to the libraries</a>
+    {{shared}}
+
+    <header class="top">
+      <div class="top-in">
+        <a class="brand" href="/" aria-label="footprintjs, home">{{logo}}<span class="word">footprint<em>js</em></span></a>
+        <a class="by" href="https://www.linkedin.com/in/sanjay-krishna-anbalagan/">by Sanjay Krishna Anbalagan</a>
+        <nav class="menu" aria-label="Main">
+          <a href="#libraries">Libraries</a>
+          <a href="#look">Look inside</a>
+          <a href="/blog/">Blog</a>
+          <a href="https://github.com/footprintjs">GitHub</a>
+        </nav>
+        <button class="light" type="button" id="theme" aria-label="Light or dark"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="8.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 3.800a8.200 8.200 0 0 1 0 16.400Z" fill="currentColor"/></svg></button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-in">
+          <div class="hero-words">
+            <h1>Build software you can ask <span class="why">why.</span></h1>
+            <p class="lead">These open-source libraries keep a record while your app or AI agent runs. When a result surprises you, walk back to the steps behind it.</p>
+            <p class="go"><a class="button main" href="#libraries">Find your library</a><a class="button" href="https://footprintjs.github.io/footPrint/getting-started/quick-start/">Quick start</a></p>
+          </div>
+          {{run}}
+        </div>
+      </section>
+
+      <section class="libraries" id="libraries" aria-labelledby="libraries-title">
+        <div class="wide">
+          <h2 id="libraries-title">Where are you now?</h2>
+          <p class="under">Pick what sounds like you. You can start with any one of them.</p>
+          <div class="tiles">
+{{tiles}}
+          </div>
+          <p class="stop"><button type="button" class="play" data-play-pictures hidden><i aria-hidden="true"></i><span>Pause the pictures</span></button></p>
+        </div>
+      </section>
+
+      <section class="look" id="look" aria-labelledby="look-title">
+        <div class="wide">
+          <h2 id="look-title">One run. Three ways to look at it.</h2>
+          <p class="under">The same kind of record, read as every step, as reasons, or as a story.</p>
+          <div class="lenses">
+            <a class="lens" href="https://footprintjs.github.io/explainable-ui/">
+              <svg viewBox="0 0 240 56" aria-hidden="true"><path d="M12 28H228" class="line"/><g class="dot">{{dots}}</g><circle cx="138" cy="28" r="9" class="now"/></svg>
+              <h3>Every step</h3>
+              <p>Watch the flowchart run, and stop at any step to see its data.</p>
+              <span class="to">Flow Lens, live demo</span>
+            </a>
+            <a class="lens" href="https://github.com/footprintjs/agentfootprint-lens">
+              <svg viewBox="0 0 240 56" aria-hidden="true"><path d="M12 28H228" class="line"/><rect x="8" y="12" width="66" height="32" rx="16" class="group"/><rect x="88" y="12" width="84" height="32" rx="16" class="group picked"/><rect x="186" y="12" width="46" height="32" rx="16" class="group"/><g class="dot in">{{groups}}</g></svg>
+              <h3>The reasons</h3>
+              <p>For AI agents: what the model was shown, which tools ran, and what was decided.</p>
+              <span class="to">Why Lens, on GitHub</span>
+            </a>
+            <a class="lens" href="https://footprintjs.github.io/agentThinkingUI/">
+              <svg viewBox="0 0 240 56" aria-hidden="true"><path d="M12 50H228" class="line"/><path d="M20 6H92Q100 6 100 14V28Q100 36 92 36H40L30 45V36H20Q12 36 12 28V14Q12 6 20 6Z" class="bubble"/><path d="M24 16H86M24 26H66" class="text"/><path d="M148 6H220Q228 6 228 14V28Q228 36 220 36H212V45L202 36H148Q140 36 140 28V14Q140 6 148 6Z" class="bubble second"/><path d="M152 16H214M152 26H190" class="text"/></svg>
+              <h3>The story</h3>
+              <p>For AI agents: the same run, told so that anybody can follow it.</p>
+              <span class="to">Story Lens, live demo</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section class="coding" aria-labelledby="coding-title">
+        <div class="wide two">
+          <div>
+            <h2 id="coding-title">Your coding agent can read the record too.</h2>
+            <p class="under">Instead of guessing from the code, it can start at the wrong result and follow the steps behind it. Your app needs no AI model for this.</p>
+            <p class="go"><a class="button main" id="share-agent" href="/llms.txt">Copy a note for your agent</a><a class="button" href="https://github.com/footprintjs/footPrint/tree/main/ai-instructions">Instructions for coding agents</a></p>
+          </div>
+          <ol class="turns">
+            <li><b>Build</b> Give the steps names, and make each decision a step.</li>
+            <li><b>Run</b> The app keeps its record. You choose what goes in.</li>
+            <li><b>Ask</b> Start at the wrong result, and walk back.</li>
+            <li><b>Fix</b> Repair the step, add a test, and compare a new run.</li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="honest" aria-labelledby="honest-title">
+        <div class="wide">
+          <h2 id="honest-title">What we do not promise.</h2>
+          <ul class="limits">
+            <li><b>A record is not a proof.</b> It shows what was observed. It does not say that the result is right.</li>
+            <li><b>What was not recorded stays unknown.</b> The record names the gaps it can see, and fills none with a guess. What a step uses without the record noticing, it cannot name.</li>
+            <li><b>No saving is claimed for the record.</b> We have not shown that keeping one saves tokens, time or money, so we do not say it.</li>
+          </ul>
+          <p class="more"><a href="https://github.com/footprintjs/footPrint/blob/main/docs/provenance-governance-and-limits.md">Evidence and limits, in full</a></p>
+        </div>
+      </section>
+
+      <section class="family" id="family" aria-labelledby="family-title">
+        <div class="wide">
+          <h2 id="family-title">The whole family</h2>
+          <p class="under">Separate libraries, each with its own dependencies and limits.</p>
+          <div class="groups">
+{{family}}
+          </div>
+        </div>
+      </section>
+
+      <section class="next" id="research" aria-labelledby="next-title">
+        <div class="wide">
+          <h2 id="next-title">What we are finding out</h2>
+          <p class="under">Research behind the libraries. Each line says how far it is.</p>
+          <ul class="cards">
+            <li><a href="https://arxiv.org/abs/2610.35483"><i>Published</i><b>Visible Reasoning</b><span>How a generative AI system can show people why it decided. A paper at HCII 2026. The author’s version is free to read.</span></a></li>
+            <li><div><i>Being measured</i><b>Does an agent stay true to its data?</b><span>We test when an answer goes beyond what the agent was given, and how often our check notices.</span></div></li>
+            <li><div><i>Open</i><b>Does a record save an agent work?</b><span>Our small tests have not shown it. Until a test does, we do not claim it.</span></div></li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="reading" aria-labelledby="reading-title">
+        <div class="wide">
+          <h2 id="reading-title">Read and watch</h2>
+          <ul class="cards">
+            <li><a href="/story/"><b>The idea in twelve scenes</b><span>A film you scroll, for product, technical and business readers.</span></a></li>
+            <li><a href="https://youtu.be/vx5amF94ipI"><b>An agent uses a live app</b><span>37 seconds of video, with HACI Footprint.</span></a></li>
+            <li><a href="/blog/the-flowchart-pattern/"><b>The Flowchart Pattern</b><span>Article: the pattern behind footprintjs.</span></a></li>
+            <li><a href="/blog/visible-reasoning/"><b>Visible Reasoning</b><span>Article: why a run should show its own work.</span></a></li>
+            <li><a href="/blog/the-trail-pattern/"><b>The Trail Pattern</b><span>Article: the pattern behind VizFootprint.</span></a></li>
+            <li><a href="/primer/"><b>Primer</b><span>The ideas, as slides.</span></a></li>
+            <li><a href="https://footprintjs.github.io/footprint-playground/"><b>Playground</b><span>Change the examples in your browser.</span></a></li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="questions" id="questions" aria-labelledby="questions-title">
+        <div class="wide">
+          <h2 id="questions-title">Questions</h2>
+          <div class="faq">
+{{faq}}
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="end">
+      <div class="wide">
+        <p class="made">Created by<br /><a class="name" href="https://www.linkedin.com/in/sanjay-krishna-anbalagan/">Sanjay Krishna Anbalagan</a></p>
+        <p class="mine"><a href="https://sanjay1909.github.io/">Website</a><a href="https://www.linkedin.com/in/sanjay-krishna-anbalagan/">LinkedIn</a><a href="https://github.com/sanjay1909">GitHub</a></p>
+        <p class="mine"><a href="https://github.com/footprintjs">All code on GitHub</a><a href="/blog/">Blog</a><a href="/llms.txt">For AI readers</a><a href="https://github.com/footprintjs/footPrint/blob/main/LICENSE">Open source, MIT license</a></p>
+      </div>
+    </footer>
+    <script type="module" src="/home.js"></script>
+  </body>
+</html>

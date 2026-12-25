@@ -1,0 +1,13 @@
+{
+  "name": "front-page-record",
+  "private": true,
+  "type": "module",
+  "description": "Runs the small flow that the front page shows, and keeps what the library recorded.",
+  "scripts": {
+    "record": "node refund.mjs --write"
+  },
+  "dependencies": {
+    "footprintjs": "17.0.0",
+    "foottrace": "4.6.3"
+  }
+}

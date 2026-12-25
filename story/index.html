@@ -1,0 +1,566 @@
+<!doctype html>
+<html lang="en" class="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="google-site-verification" content="t1TAmxqtPZz0wDeHZWEO1BR-tKT9wKVHXuBZV48Ig2I" />
+    <meta name="msvalidate.01" content="E9FFCBEF05E5CECE4539BF53DF254ED5" />
+    <title>footprintjs: the idea in twelve scenes</title>
+    <meta
+      name="description"
+      content="A film you scroll: from a pile of logs to a record you can walk back, for product, technical and business readers."
+    />
+    <link rel="icon" type="image/svg+xml" href="/assets/logo.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192x192.png" />
+    <link rel="icon" type="image/png" sizes="512x512" href="/assets/favicon-512x512.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/favicon-180x180.png" />
+
+    <link rel="canonical" href="https://footprintjs.github.io/story/" />
+    <meta name="author" content="Sanjay Krishna Anbalagan" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="theme-color" content="#ffc700" />
+    <meta
+      name="keywords"
+      content="footprintjs, execution provenance, AI agent framework, agent observability, agent debugging, explainable AI agents, causal trace, decision evidence, audit trail, time travel debugging, flowchart pattern, MCP, TypeScript, foottrace, agentfootprint, hcifootprint, vizfootprint"
+    />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="footprintjs" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="footprintjs: the idea in twelve scenes" />
+    <meta
+      property="og:description"
+      content="A film you scroll: from a pile of logs to a record you can walk back, for product, technical and business readers."
+    />
+    <meta property="og:url" content="https://footprintjs.github.io/story/" />
+    <meta property="og:image" content="https://footprintjs.github.io/assets/og.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="A pile of notes with one connected path walking back from a result, ending at a labelled gap."
+    />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="footprintjs: the idea in twelve scenes" />
+    <meta
+      name="twitter:description"
+      content="A film you scroll: from a pile of logs to a record you can walk back, for product, technical and business readers."
+    />
+    <meta name="twitter:site" content="@1909sanjay" />
+    <meta name="twitter:creator" content="@1909sanjay" />
+    <meta name="twitter:image" content="https://footprintjs.github.io/assets/og.png" />
+
+    <link rel="stylesheet" href="/story/story.css" />
+
+    <!-- set the theme BEFORE first paint so there's no flash -->
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem('theme');
+          if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+          var el = document.documentElement;
+          el.classList.remove('light', 'dark');
+          el.classList.add(t);
+        } catch (e) {}
+        document.documentElement.classList.add('js');
+      })();
+    </script>
+
+  </head>
+  <body>
+    <a class="skip" href="#libraries">Skip to the libraries</a>
+
+    <!-- ── header. The view switch sits in the bar and rides the whole page. ── -->
+    <header class="hd">
+      <div class="hd-in">
+        <a class="hd-brand" href="/" aria-label="footprintjs, home">
+          <svg class="hd-mark" viewBox="0 0 64 64" width="28" height="28" aria-hidden="true">
+            <g stroke="#e0a400" stroke-width="2.1" stroke-linecap="round"><path d="M25.2 14.6 21.6 9.2"/><path d="M32 12.4 31.4 7.4"/><path d="M38.2 13 40 8.2"/><path d="M43.2 15.8 46.6 11.8"/><path d="M46.6 20.2 51 17.2"/></g>
+            <g fill="#ffc700" class="logo-toes"><circle cx="19.8" cy="6.9" r="5"/><circle cx="31.2" cy="5.2" r="3.5"/><circle cx="40.8" cy="6.2" r="3.2"/><circle cx="48" cy="10.2" r="2.9"/><circle cx="52.8" cy="16" r="2.6"/></g>
+            <path fill="#0b2a55" stroke="#2f74d6" stroke-width="1.3" d="M33 12.6c8.2-.6 16 3.8 16 12.4 0 8.8-4.6 13.4-6.4 21.2C41.2 52.8 36 60 28.6 60c-7 0-11.4-5.4-10.4-12.2.8-5.4 5.2-8.8 5-14.8-.2-4.6-5.6-5.6-5.6-12 0-5.6 6.6-8 15.4-8.4Z"/>
+            <path class="logo-run" fill="none" stroke="#2bb8ff" stroke-width="3" stroke-linecap="round" stroke-dasharray="3.2 4.2" d="M27.6 19.4c-1.8 4.2.4 8.2 2 12.4 1.4 3.8.4 7.8-.6 11.2"/>
+            <path fill="#2bb8ff" d="M23.4 44.6h11l-5.6 8.6Z"/>
+            <path fill="none" stroke="#8be23a" stroke-width="3" stroke-linecap="round" d="M34.6 49.4c0-5.4 3.8-9 5-14.6.8-3.8.8-7.2.4-10"/>
+            <path fill="#8be23a" d="M34.4 26.6 39.8 17l5.6 8.8Z"/>
+          </svg>
+          <span class="hd-word">footprint<em>js</em></span>
+        </a>
+        <div class="lens-toggle" role="group" aria-label="View as: Product, Technical or Business">
+          <span class="lens-toggle-label" aria-hidden="true">View as</span>
+          <button class="lens-option active" type="button" data-view="product" aria-pressed="true">Product</button>
+          <button class="lens-option" type="button" data-view="technical" aria-pressed="false">Technical</button>
+          <button class="lens-option" type="button" data-view="business" aria-pressed="false">Business</button>
+        </div>
+        <div class="hd-right">
+          <a class="hd-nav hd-nav-opt" href="#libraries">Libraries</a>
+          <a class="hd-nav hd-nav-opt" href="/blog/">Blog</a>
+          <a class="hd-nav" href="https://github.com/footprintjs" target="_blank" rel="noreferrer" aria-label="footprintjs on GitHub">GitHub ↗</a>
+          <button id="theme-toggle" class="hd-icon" type="button" aria-label="Toggle dark mode">
+            <svg class="ic-sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M19 5l-1.5 1.5M6.5 17.5L5 19" stroke-linecap="round" /></svg>
+            <svg class="ic-moon" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" /></svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- ── the film. See film.js. Without JavaScript or with reduced motion this
+           section is ordinary reading order: every caption below is real text. ── -->
+      <section class="film" id="film" aria-label="How footprintjs works, in twelve short steps">
+        <div class="film-stage">
+          <div class="film-grid" aria-hidden="true"></div>
+          <canvas id="film-canvas" aria-hidden="true"></canvas>
+
+          <div class="film-hero on">
+            <p class="hero-kicker">Execution provenance for AI agents and software</p>
+            <h1 id="hero-title">Build software you can investigate.</h1>
+            <p id="hero-tagline" class="hero-tagline">Open-source TypeScript libraries that record the steps, state and decisions behind a result as connected notes, and keep the gaps visible.</p>
+            <div class="hero-cta">
+              <button class="btn btn-primary" type="button" data-film-play data-play-idle="Play to know more"><svg class="ic-play" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path class="ic-p" d="M4 2.6v10.8L13 8Z" fill="currentColor"/><path class="ic-pp" d="M4 2.8h3v10.4H4zM9 2.8h3v10.4H9z" fill="currentColor"/></svg><span data-play-label>Play to know more</span></button>
+              <a class="btn btn-ghost" href="https://github.com/footprintjs/footPrint#one-workflow-one-recorded-investigation" target="_blank" rel="noreferrer">See the code ↗</a>
+            </div>
+            <p class="hero-hint" aria-hidden="true"><span class="hero-steps"><i></i><i></i></span><span>Scroll to see how</span></p>
+          </div>
+
+          <p class="film-line" aria-hidden="true"></p>
+
+          <ol class="film-caps">
+          <li class="cap" data-chapter="own">
+            <span class="cap-num" aria-hidden="true">01</span>
+            <h2>The run writes its own notes.</h2>
+            <p>Built in the pattern, with recorders on, each note is connected as it is written.</p>
+          </li>
+          <li class="cap" data-chapter="pile">
+            <span class="cap-num" aria-hidden="true">02</span>
+            <h2>Everything else leaves a pile of notes.</h2>
+            <p>One question, and you reread them all.</p>
+          </li>
+          <li class="cap" data-chapter="bind">
+            <span class="cap-num" aria-hidden="true">03</span>
+            <h2>You can't rebuild React.</h2>
+            <p>So stitch in code: bind its events into one action.</p>
+          </li>
+          <li class="cap" data-chapter="hybrid">
+            <span class="cap-num" aria-hidden="true">04</span>
+            <h2>Orchestration is a hybrid.</h2>
+            <p>The flow runs in the pattern. Your trainer stays yours and leaves a receipt.</p>
+          </li>
+          <li class="cap" data-chapter="collect">
+            <span class="cap-num" aria-hidden="true">05</span>
+            <h2>Same idea at the collector.</h2>
+            <p>On-prem devices: join what shares an ID, and give every other gap its reason.</p>
+          </li>
+          <li class="cap" data-chapter="stitch">
+            <span class="cap-num" aria-hidden="true">06</span>
+            <h2>The pile stays a pile.</h2>
+            <p>Code threads through the notes where they lie. A note it can't reach keeps the reason.</p>
+          </li>
+          <li class="cap" data-chapter="join">
+            <span class="cap-num" aria-hidden="true">07</span>
+            <h2>Either way, the notes now have edges.</h2>
+            <p>Two tracks, one kind of record.</p>
+          </li>
+          <li class="cap" data-chapter="walk">
+            <span class="cap-num" aria-hidden="true">08</span>
+            <h2>Start at the result. Walk back.</h2>
+            <p>Only the notes behind it light up.</p>
+          </li>
+          <li class="cap" data-chapter="gap">
+            <span class="cap-num" aria-hidden="true">09</span>
+            <h2>Can't connect it? Say why.</h2>
+            <p>A labelled gap beats a confident guess.</p>
+            <div class="answers">
+              <figure class="answer answer-guess">
+                <figcaption class="answer-label">Gap hidden</figcaption>
+                <blockquote class="answer-text">“No warranty applied.”</blockquote>
+              </figure>
+              <figure class="answer answer-honest">
+                <figcaption class="answer-label">Gap labelled</figcaption>
+                <blockquote class="answer-text">“Denied: 45 days¹ is past the 30-day policy². Warranty: unknown³, no order ID to connect it.”</blockquote>
+              </figure>
+            </div>
+          </li>
+          <li class="cap" data-chapter="lenses">
+            <span class="cap-num" aria-hidden="true">10</span>
+            <h2>One record. A view for each question.</h2>
+            <p>Flow for steps. Why for causes. Story for people.</p>
+            <p class="cap-hint">This page does the same. Try the switch above.</p>
+          </li>
+          <li class="cap" data-chapter="orbit">
+            <span class="cap-num" aria-hidden="true">11</span>
+            <h2>Two ways in. One kind of record.</h2>
+            <p>Stitched by default, or in code with a reason for every gap.</p>
+          </li>
+          <li class="cap" data-chapter="payoff">
+            <span class="cap-num" aria-hidden="true">12</span>
+            <h2>Walk back. Replay.</h2>
+            <p>And a side effect: an audit trail for security monitoring.</p>
+          </li>
+          </ol>
+
+          <div class="film-readout" aria-hidden="true"><b>0</b><span></span></div>
+          <div class="film-tag" aria-hidden="true">Illustrative example</div>
+          <div class="orbit-tip" aria-hidden="true"><b></b><span></span></div>
+
+          <div class="film-rail">
+            <button class="rail-play" type="button" data-film-play data-play-idle="Play" aria-pressed="false"><svg class="ic-play" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path class="ic-p" d="M4 2.6v10.8L13 8Z" fill="currentColor"/><path class="ic-pp" d="M4 2.8h3v10.4H4zM9 2.8h3v10.4H9z" fill="currentColor"/></svg><span data-play-label>Play</span></button>
+            <div class="rail-track" aria-hidden="false"></div>
+            <a class="rail-skip" href="#libraries">Skip<span class="rail-skip-opt"> to libraries</span> ↓</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="limits" aria-label="What a record does and does not establish">
+        <p id="limits-text">Recording does not need an LLM. Enable the evidence you need before the run; missing evidence stays unknown.</p>
+      </section>
+
+      <!-- ── the libraries, in the categories the film just explained ── -->
+      <section class="libs" id="libraries" aria-labelledby="libs-heading">
+        <div class="wrap">
+          <h2 id="libs-heading" class="section-title">The footprintjs libraries</h2>
+          <p class="libs-intro">footprintjs is a family of open source TypeScript libraries for execution provenance. They record the steps, state and decisions behind a result as connected notes, so people and coding agents can walk back from it, replay it and audit it.</p>
+          <p class="libs-share"><a class="btn btn-ghost" id="share-agent" href="/llms.txt">Docs for your agent</a></p>
+          <div id="ecosystem-cards" class="libs-groups"><!-- libraries:start -->
+<section class="libs-group" data-group="foundations" aria-labelledby="group-foundations">
+<header class="libs-group-head"><h4 class="libs-group-title" id="group-foundations" data-group-title="foundations">Foundations</h4><p class="libs-group-note" data-group-note="foundations">Run the work and keep the record.</p></header>
+<div class="libs-grid">
+<article class="lib" id="card-footprintjs" data-node-id="footprintjs" data-group="foundations">
+  <details class="lib-details">
+    <summary class="lib-summary">
+      <svg class="lib-icon" viewBox="0 0 24 24" aria-hidden="true"></svg>
+      <div class="lib-head">
+        <div class="lib-name-row"><h5 class="lib-name">footprintjs</h5></div>
+        <p class="lib-title">Follow a recorded application decision</p>
+      </div>
+      <span class="lib-more"></span>
+    </summary>
+    <div class="lib-body"><p class="lib-desc">Inspect tracked reads, writes and explicit decisions behind an outcome, where the required evidence was captured.</p></div>
+  </details>
+  <nav class="lib-links" aria-label="footprintjs links"><a href="https://footprintjs.github.io/footPrint/" target="_blank" rel="noreferrer" data-link-index="0">See it in action</a><a href="https://github.com/footprintjs/footPrint" target="_blank" rel="noreferrer" data-link-index="1">GitHub</a><a class="lk-npm" href="https://www.npmjs.com/package/footprintjs" target="_blank" rel="noreferrer" data-link-index="2">npm</a></nav>
+</article>
+<article class="lib" id="card-foottrace" data-node-id="foottrace" data-group="foundations">
+  <details class="lib-details">
+    <summary class="lib-summary">
+      <svg class="lib-icon" viewBox="0 0 24 24" aria-hidden="true"></svg>
+      <div class="lib-head">
+        <div class="lib-name-row"><h5 class="lib-name">Foottrace</h5></div>
+        <p class="lib-title">Investigate a supported saved run</p>
+      </div>
+      <span class="lib-more"></span>
+    </summary>
+    <div class="lib-body"><code class="lib-package">foottrace</code><p class="lib-desc">Query execution records, follow supported dependencies and inspect reported gaps without running an AI model.</p></div>
+  </details>
+  <nav class="lib-links" aria-label="Foottrace links"><a href="https://footprintjs.github.io/foottrace/" target="_blank" rel="noreferrer" data-link-index="0">See it in action</a><a href="https://github.com/footprintjs/foottrace" target="_blank" rel="noreferrer" data-link-index="1">GitHub</a><a class="lk-npm" href="https://www.npmjs.com/package/foottrace" target="_blank" rel="noreferrer" data-link-index="2">npm</a></nav>
+</article>
+</div>
+</section>
+<div class="libs-cat" data-category="default"><h3 class="libs-cat-title">Stitched by default</h3><p class="libs-cat-note">Connected as the work happens.</p></div>
+<section class="libs-group" data-group="own" aria-labelledby="group-own">
+<header class="libs-group-head"><h4 class="libs-group-title" id="group-own" data-group-title="own">Built in the pattern</h4><p class="libs-group-note" data-group-note="own">The run keeps its own edges.</p></header>
+<div class="libs-grid">
+<article class="lib" id="card-agentfootprint" data-node-id="agentfootprint" data-group="own">
+  <details class="lib-details">
+    <summary class="lib-summary">
+      <svg class="lib-icon" viewBox="0 0 24 24" aria-hidden="true"></svg>
+      <div class="lib-head">
+        <div class="lib-name-row"><h5 class="lib-name">AgentFootprint</h5></div>
+        <p class="lib-title">Investigate an agent’s answer</p>
+      </div>
+      <span class="lib-more"></span>
+    </summary>
+    <div class="lib-body"><p class="lib-desc">Inspect the recorded context, model calls, tools and decisions. Test suspected causes rather than treating an explanation as proof.</p></div>
+  </details>
+  <nav class="lib-links" aria-label="AgentFootprint links"><a href="https://agentfootprint.dev/" target="_blank" rel="noreferrer" data-link-index="0">Explore</a><a href="https://github.com/footprintjs/agentfootprint" target="_blank" rel="noreferrer" data-link-index="1">GitHub</a><a class="lk-npm" href="https://www.npmjs.com/package/agentfootprint" target="_blank" rel="noreferrer" data-link-index="2">npm</a></nav>
+</article>
+<article class="lib" id="card-blueprint" data-node-id="blueprint" data-group="own">
+  <details class="lib-details">
+    <summary class="lib-summary">
+      <svg class="lib-icon" viewBox="0 0 24 24" aria-hidden="true"></svg>
+      <div class="lib-head">
+        <div class="lib-name-row"><h5 class="lib-name">Blueprint</h5></div>
+        <p class="lib-title">Compose reusable platform capabilities</p>
+      </div>
+      <span class="lib-more"></span>
+    </summary>
+    <div class="lib-body"><code class="lib-package">footprint-blueprint</code><p class="lib-desc">A modular platform framework with focused import paths and shared execution evidence.</p></div>
+  </details>
+  <nav class="lib-links" aria-label="Blueprint links"><a href="https://github.com/footprintjs/footprint-blueprint" target="_blank" rel="noreferrer" data-link-index="0">GitHub</a><a class="lk-npm" href="https://www.npmjs.com/package/footprint-blueprint" target="_blank" rel="noreferrer" data-link-index="1">npm</a></nav>
+</article>
+<article class="lib" id="card-smallbusiness" data-node-id="smallbusiness" data-group="own">
+  <details class="lib-details">
+    <summary class="lib-summary">
+      <svg class="lib-icon" viewBox="0 0 24 24" aria-hidden="true"></svg>
+      <div class="lib-head">
+        <div class="lib-name-row"><h5 class="lib-name">Smallbusiness</h5></div>
+        <p class="lib-title">Configure commerce for your shop</p>
+      </div>
+      <span class="lib-more"></span>
+    </summary>
+    <div class="lib-body"><code class="lib-package">smallbusiness-footprint</code><p class="lib-desc">Reusable commerce workflows built on Blueprint, configurable for different shop types.</p></div>
+  </details>
+  <nav class="lib-links" aria-label="Smallbusiness links"><a href="https://github.com/footprintjs/smallbusiness-footprint" target="_blank" rel="noreferrer" data-link-index="0">GitHub</a><a class="lk-npm" href="https://www.npmjs.com/package/smallbusiness-footprint" target="_blank" rel="noreferrer" data-link-index="1">npm</a></nav>
+</article>
+<article class="lib" id="card-storyreel" data-node-id="storyreel" data-group="own">
+  <details class="lib-details">
+    <summary class="lib-summary">
+      <svg class="lib-icon" viewBox="0 0 24 24" aria-hidden="true"></svg>
+      <div class="lib-head">
+        <div class="lib-name-row"><h5 class="lib-name">StoryReel</h5></div>
+        <p class="lib-title">Make a film with a making-of record</p>
+      </div>
+      <span class="lib-more"></span>
+    </summary>
+    <div class="lib-body"><code class="lib-package">footprint-storyreel</code><p class="lib-desc">Build teaching films from a storyboard and recipe, with a seekable timeline, captions and a recorded production workflow.</p></div>
+  </details>
+  <nav class="lib-links" aria-label="StoryReel links"><a href="https://github.com/footprintjs/storyreel" target="_blank" rel="noreferrer" data-link-index="0">GitHub</a><a class="lk-npm" href="https://www.npmjs.com/package/footprint-storyreel" target="_blank" rel="noreferrer" data-link-index="1">npm</a></nav>
+</article>
+</div>
+</section>
+<div class="libs-cat" data-category="code"><h3 class="libs-cat-title">Stitched in code</h3><p class="libs-cat-note">For what you cannot rebuild. Every gap keeps its reason.</p></div>
+<section class="libs-group" data-group="frameworks" aria-labelledby="group-frameworks">
+<header class="libs-group-head"><h4 class="libs-group-title" id="group-frameworks" data-group-title="frameworks">Framework apps</h4><p class="libs-group-note" data-group-note="frameworks">You can't rebuild React, so bind its events.</p></header>
+<div class="libs-grid">
+<article class="lib" id="card-hcifootprint" data-node-id="hcifootprint" data-group="frameworks">
+  <details class="lib-details">
+    <summary class="lib-summary">
+      <svg class="lib-icon" viewBox="0 0 24 24" aria-hidden="true"></svg>
+      <div class="lib-head">
+        <div class="lib-name-row"><h5 class="lib-name">HACI Footprint</h5></div>
+        <p class="lib-title">Make applications agent-operable</p>
+      </div>
+      <span class="lib-more"></span>
+    </summary>
+    <div class="lib-body"><code class="lib-package">hcifootprint</code><p class="lib-desc">Give agents a typed map of the app's real capabilities while preserving permissions, confirmation gates, and the signed-in user's control.</p></div>
+  </details>
+  <nav class="lib-links" aria-label="HACI Footprint links"><a href="https://footprintjs.github.io/hcifootprint/" target="_blank" rel="noreferrer" data-link-index="0">See the journey</a><a href="https://github.com/footprintjs/hcifootprint" target="_blank" rel="noreferrer" data-link-index="1">GitHub</a><a class="lk-npm" href="https://www.npmjs.com/package/hcifootprint" target="_blank" rel="noreferrer" data-link-index="2">npm</a><a href="https://youtu.be/vx5amF94ipI" target="_blank" rel="noreferrer" data-link-index="3">Watch 37s demo</a></nav>
+</article>
+<article class="lib" id="card-vizfootprint" data-node-id="vizfootprint" data-group="frameworks">
+  <details class="lib-details">
+    <summary class="lib-summary">
+      <svg class="lib-icon" viewBox="0 0 24 24" aria-hidden="true"></svg>
+      <div class="lib-head">
+        <div class="lib-name-row"><h5 class="lib-name">VizFootprint</h5></div>
+        <p class="lib-title">Preserve recorded exploration paths</p>
+      </div>
+      <span class="lib-more"></span>
+    </summary>
+    <div class="lib-body"><p class="lib-desc">Keep supported human and agent branches of an analysis, compare paths and replay retained findings. Recording settings and declared statistical obligations still matter. No npm release yet: install it from GitHub.</p></div>
+  </details>
+  <nav class="lib-links" aria-label="VizFootprint links"><a href="https://footprintjs.github.io/vizfootprint/" target="_blank" rel="noreferrer" data-link-index="0">See it in action</a><a href="https://footprintjs.github.io/vizfootprint-demos/" target="_blank" rel="noreferrer" data-link-index="1">Live demos</a><a href="https://github.com/footprintjs/vizfootprint" target="_blank" rel="noreferrer" data-link-index="2">GitHub</a><a href="https://footprintjs.github.io/blog/the-trail-pattern/" target="_blank" rel="noreferrer" data-link-index="3">Read the story</a></nav>
+</article>
+</div>
+</section>
+<section class="libs-group" data-group="hybrid" aria-labelledby="group-hybrid">
+<header class="libs-group-head"><h4 class="libs-group-title" id="group-hybrid" data-group-title="hybrid">Orchestrated workflows</h4><p class="libs-group-note" data-group-note="hybrid">Hybrid: the flow is in the pattern, the trainer stays yours.</p></header>
+<div class="libs-grid">
+<article class="lib" id="card-footprintjs-ml" data-node-id="footprintjs-ml" data-group="hybrid">
+  <details class="lib-details">
+    <summary class="lib-summary">
+      <svg class="lib-icon" viewBox="0 0 24 24" aria-hidden="true"></svg>
+      <div class="lib-head">
+        <div class="lib-name-row"><h5 class="lib-name">footprintjs-ml</h5><span class="lib-status">beta</span></div>
+        <p class="lib-title">Keep the evidence behind a model release</p>
+      </div>
+      <span class="lib-more"></span>
+    </summary>
+    <div class="lib-body"><p class="lib-desc">FootPrint coordinates the workflow and your trainer keeps its code. Check matching evaluation evidence, then reopen the release decision later. No npm release yet.</p></div>
+  </details>
+  <nav class="lib-links" aria-label="footprintjs-ml links"><a href="https://footprintjs.github.io/footprintjs-ml/" target="_blank" rel="noreferrer" data-link-index="0">See the story</a><a href="https://github.com/footprintjs/footprintjs-ml/blob/main/QUICKSTART.md" target="_blank" rel="noreferrer" data-link-index="1">Quickstart</a><a href="https://github.com/footprintjs/footprintjs-ml" target="_blank" rel="noreferrer" data-link-index="2">GitHub</a></nav>
+</article>
+</div>
+</section>
+<section class="libs-group" data-group="collectors" aria-labelledby="group-collectors">
+<header class="libs-group-head"><h4 class="libs-group-title" id="group-collectors" data-group-title="collectors">Device collectors</h4><p class="libs-group-note" data-group-note="collectors">The same idea at the collector, for on-prem devices.</p></header>
+<div class="libs-grid">
+<article class="lib" id="card-datapipeline" data-node-id="datapipeline" data-group="collectors">
+  <details class="lib-details">
+    <summary class="lib-summary">
+      <svg class="lib-icon" viewBox="0 0 24 24" aria-hidden="true"></svg>
+      <div class="lib-head">
+        <div class="lib-name-row"><h5 class="lib-name">Datapipeline</h5></div>
+        <p class="lib-title">Keep the work behind a data result</p>
+      </div>
+      <span class="lib-more"></span>
+    </summary>
+    <div class="lib-body"><code class="lib-package">footprintjs-datapipeline</code><p class="lib-desc">Collection and derivation workflows built on FootPrint, with traceable execution evidence.</p></div>
+  </details>
+  <nav class="lib-links" aria-label="Datapipeline links"><a href="https://github.com/footprintjs/footprintjs-datapipeline" target="_blank" rel="noreferrer" data-link-index="0">GitHub</a><a class="lk-npm" href="https://www.npmjs.com/package/footprintjs-datapipeline" target="_blank" rel="noreferrer" data-link-index="1">npm</a></nav>
+</article>
+</div>
+</section>
+<div class="libs-cat" data-category="read"><h3 class="libs-cat-title">Walk back and replay</h3><p class="libs-cat-note">Whichever way it was stitched.</p></div>
+<section class="libs-group" data-group="lenses" aria-labelledby="group-lenses">
+<header class="libs-group-head"><h4 class="libs-group-title" id="group-lenses" data-group-title="lenses">Lenses</h4><p class="libs-group-note" data-group-note="lenses">Read the record.</p></header>
+<div class="libs-grid">
+<article class="lib" id="card-explainable-ui" data-node-id="explainable-ui" data-group="lenses">
+  <details class="lib-details">
+    <summary class="lib-summary">
+      <svg class="lib-icon" viewBox="0 0 24 24" aria-hidden="true"></svg>
+      <div class="lib-head">
+        <div class="lib-name-row"><h5 class="lib-name">Flow Lens</h5></div>
+        <p class="lib-title">Inspect a recorded run</p>
+      </div>
+      <span class="lib-more"></span>
+    </summary>
+    <div class="lib-body"><code class="lib-package">footprint-explainable-ui</code><p class="lib-desc">Explore recorded steps, state and supported variable traces. Choose a recorded subflow invocation where the record format supports it.</p></div>
+  </details>
+  <nav class="lib-links" aria-label="Flow Lens links"><a href="https://footprintjs.github.io/explainable-ui/" target="_blank" rel="noreferrer" data-link-index="0">Try the demo</a><a href="https://github.com/footprintjs/explainable-ui" target="_blank" rel="noreferrer" data-link-index="1">GitHub</a><a class="lk-npm" href="https://www.npmjs.com/package/footprint-explainable-ui" target="_blank" rel="noreferrer" data-link-index="2">npm</a></nav>
+</article>
+<article class="lib" id="card-lens" data-node-id="lens" data-group="lenses">
+  <details class="lib-details">
+    <summary class="lib-summary">
+      <svg class="lib-icon" viewBox="0 0 24 24" aria-hidden="true"></svg>
+      <div class="lib-head">
+        <div class="lib-name-row"><h5 class="lib-name">Why Lens</h5></div>
+        <p class="lib-title">Inspect context and tools</p>
+      </div>
+      <span class="lib-more"></span>
+    </summary>
+    <div class="lib-body"><code class="lib-package">agentfootprint-lens</code><p class="lib-desc">Compare recorded messages, prompts, tool activity, decisions and cost while investigating an agent run.</p></div>
+  </details>
+  <nav class="lib-links" aria-label="Why Lens links"><a href="https://github.com/footprintjs/agentfootprint-lens" target="_blank" rel="noreferrer" data-link-index="0">Explore the debugger</a><a class="lk-npm" href="https://www.npmjs.com/package/agentfootprint-lens" target="_blank" rel="noreferrer" data-link-index="1">npm</a></nav>
+</article>
+<article class="lib" id="card-thinking-ui" data-node-id="thinking-ui" data-group="lenses">
+  <details class="lib-details">
+    <summary class="lib-summary">
+      <svg class="lib-icon" viewBox="0 0 24 24" aria-hidden="true"></svg>
+      <div class="lib-head">
+        <div class="lib-name-row"><h5 class="lib-name">Story Lens</h5></div>
+        <p class="lib-title">Follow the recorded journey</p>
+      </div>
+      <span class="lib-more"></span>
+    </summary>
+    <div class="lib-body"><code class="lib-package">agentthinkingui</code><p class="lib-desc">Present a supported agent record as a story a person can replay and inspect. The story explains captured evidence, not a model’s hidden reasoning.</p></div>
+  </details>
+  <nav class="lib-links" aria-label="Story Lens links"><a href="https://footprintjs.github.io/agentThinkingUI/" target="_blank" rel="noreferrer" data-link-index="0">Watch a replay</a><a href="https://github.com/footprintjs/agentThinkingUI" target="_blank" rel="noreferrer" data-link-index="1">GitHub</a><a class="lk-npm" href="https://www.npmjs.com/package/agentthinkingui" target="_blank" rel="noreferrer" data-link-index="2">npm</a></nav>
+</article>
+</div>
+</section>
+<section class="libs-group" data-group="more" aria-labelledby="group-more">
+<header class="libs-group-head"><h4 class="libs-group-title" id="group-more" data-group-title="more">Also in the family</h4><p class="libs-group-note" data-group-note="more">Related tools from the same project.</p></header>
+<div class="libs-grid">
+<article class="lib" id="card-storydeck" data-node-id="storydeck" data-group="more">
+  <details class="lib-details">
+    <summary class="lib-summary">
+      <svg class="lib-icon" viewBox="0 0 24 24" aria-hidden="true"></svg>
+      <div class="lib-head">
+        <div class="lib-name-row"><h5 class="lib-name">StoryDeck</h5></div>
+        <p class="lib-title">One story, several ways to read it</p>
+      </div>
+      <span class="lib-more"></span>
+    </summary>
+    <div class="lib-body"><code class="lib-package">footprint-storydeck</code><p class="lib-desc">Turn structured content into an article, a scrolling story or a presentation. It is built with footprintjs.</p></div>
+  </details>
+  <nav class="lib-links" aria-label="StoryDeck links"><a href="https://footprintjs.github.io/storydeck/" target="_blank" rel="noreferrer" data-link-index="0">See the demo</a><a href="https://github.com/footprintjs/storydeck" target="_blank" rel="noreferrer" data-link-index="1">GitHub</a><a class="lk-npm" href="https://www.npmjs.com/package/footprint-storydeck" target="_blank" rel="noreferrer" data-link-index="2">npm</a></nav>
+</article>
+<article class="lib" id="card-contextfootprint" data-node-id="contextfootprint" data-group="more">
+  <details class="lib-details">
+    <summary class="lib-summary">
+      <svg class="lib-icon" viewBox="0 0 24 24" aria-hidden="true"></svg>
+      <div class="lib-head">
+        <div class="lib-name-row"><h5 class="lib-name">ContextFootprint</h5></div>
+        <p class="lib-title">Spot conflicting claims in your context</p>
+      </div>
+      <span class="lib-more"></span>
+    </summary>
+    <div class="lib-body"><code class="lib-package">contextfootprint</code><p class="lib-desc">Compare supplied assertions by identity and find conflicts. It does not decide which one is true.</p></div>
+  </details>
+  <nav class="lib-links" aria-label="ContextFootprint links"><a href="https://github.com/footprintjs/contextfootprint" target="_blank" rel="noreferrer" data-link-index="0">GitHub</a><a class="lk-npm" href="https://www.npmjs.com/package/contextfootprint" target="_blank" rel="noreferrer" data-link-index="1">npm</a></nav>
+</article>
+</div>
+</section>
+<!-- libraries:end --></div>
+        </div>
+      </section>
+
+      <!-- ── the working loop: stations and list share one 12s cycle, CSS only ── -->
+      <section class="build" id="build" aria-labelledby="development-heading">
+        <div class="wrap build-in">
+          <div class="loop" aria-hidden="true">
+            <svg viewBox="0 0 400 400" width="400" height="400">
+              <circle class="loop-ring" cx="200" cy="200" r="150" />
+              <circle class="loop-comet" cx="200" cy="200" r="150" pathLength="100" transform="rotate(-90 200 200)" />
+              <g class="loop-center"><text class="loop-word" style="--i:0" x="200" y="200">Build</text><text class="loop-word" style="--i:1" x="200" y="200">Record</text><text class="loop-word" style="--i:2" x="200" y="200">Inspect</text><text class="loop-word" style="--i:3" x="200" y="200">Verify</text></g>
+              <g class="loop-station" style="--i:0" transform="translate(200 50)"><circle class="loop-halo" r="30"/><circle class="loop-node" r="23"/><g class="loop-ic"><path d="M-7-7h6v6h-6zM1 1h6v6H1z"/><path d="M-1-4h4a2 2 0 0 1 2 2v3"/></g></g>
+              <g class="loop-station" style="--i:1" transform="translate(350 200)"><circle class="loop-halo" r="30"/><circle class="loop-node" r="23"/><g class="loop-ic"><circle r="7"/><circle r="2.6" fill="currentColor" stroke="none"/></g></g>
+              <g class="loop-station" style="--i:2" transform="translate(200 350)"><circle class="loop-halo" r="30"/><circle class="loop-node" r="23"/><g class="loop-ic"><circle cx="-1.5" cy="-1.5" r="5.2"/><path d="m2.4 2.4 4.6 4.6"/></g></g>
+              <g class="loop-station" style="--i:3" transform="translate(50 200)"><circle class="loop-halo" r="30"/><circle class="loop-node" r="23"/><g class="loop-ic"><path d="m-6.5.5 4.2 4.2 8.8-9.4"/></g></g>
+            </svg>
+          </div>
+          <div class="build-copy">
+            <h2 id="development-heading" class="section-title">Build with a coding agent. Debug from the record.</h2>
+            <p id="development-intro" class="build-lead">Use FootPrint in an ordinary application. Your coding agent can inspect its recorded run without putting an AI model inside the application.</p>
+            <ol id="development-steps" class="build-steps">
+              <li style="--i:0"><h3>Build</h3><p>Use named stages, tracked state and explicit decisions.</p></li>
+              <li style="--i:1"><h3>Record</h3><p>Run the application with the required recorders enabled.</p></li>
+              <li style="--i:2"><h3>Inspect</h3><p>Follow the wrong result back through its recorded dependencies.</p></li>
+              <li style="--i:3"><h3>Verify</h3><p>Add a regression test, repair the code and record another run.</p></li>
+            </ol>
+            <p id="development-note" class="build-note">Share the relevant trace slice rather than an entire log dump. The context needed depends on the workflow and tooling; no measured token or speed saving is claimed.</p>
+            <div class="build-links">
+              <a href="https://github.com/footprintjs/footPrint/tree/main/ai-instructions" target="_blank" rel="noreferrer">Coding-agent instructions ↗</a>
+              <a href="https://github.com/footprintjs/footPrint/blob/main/docs/provenance-governance-and-limits.md" target="_blank" rel="noreferrer">Evidence and limits ↗</a>
+              <a href="https://footprintjs.github.io/footprint-playground/" target="_blank" rel="noreferrer">Try the playground ↗</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="ft">
+      <div class="wrap ft-in">
+        <div class="ft-about">
+          <div class="ft-brand"><img src="/assets/logo.svg" width="24" height="24" alt="" /><span class="hd-word">footprint<em>js</em></span></div>
+          <p>Connected runtime evidence for people and coding agents. Inspect what was recorded; keep missing evidence unknown.</p>
+        </div>
+        <nav class="ft-col mono" aria-label="Packages">
+          <span class="ft-col-h">packages</span>
+          <div class="ft-links">
+            <a href="https://www.npmjs.com/package/footprintjs" target="_blank" rel="noreferrer">footprintjs</a>
+            <a href="https://www.npmjs.com/package/foottrace" target="_blank" rel="noreferrer">foottrace</a>
+            <a href="https://www.npmjs.com/package/agentfootprint" target="_blank" rel="noreferrer">agentfootprint</a>
+            <a href="https://www.npmjs.com/package/hcifootprint" target="_blank" rel="noreferrer">hcifootprint</a>
+            <a href="https://www.npmjs.com/package/contextfootprint" target="_blank" rel="noreferrer">contextfootprint</a>
+            <a href="https://www.npmjs.com/package/footprintjs-datapipeline" target="_blank" rel="noreferrer">footprintjs-datapipeline</a>
+            <a href="https://www.npmjs.com/package/footprint-blueprint" target="_blank" rel="noreferrer">footprint-blueprint</a>
+            <a href="https://www.npmjs.com/package/smallbusiness-footprint" target="_blank" rel="noreferrer">smallbusiness-footprint</a>
+            <a href="https://www.npmjs.com/package/footprint-storydeck" target="_blank" rel="noreferrer">footprint-storydeck</a>
+            <a href="https://www.npmjs.com/package/footprint-storyreel" target="_blank" rel="noreferrer">footprint-storyreel</a>
+            <a href="https://www.npmjs.com/package/footprint-explainable-ui" target="_blank" rel="noreferrer">footprint-explainable-ui</a>
+            <a href="https://www.npmjs.com/package/agentfootprint-lens" target="_blank" rel="noreferrer">agentfootprint-lens</a>
+            <a href="https://www.npmjs.com/package/agentthinkingui" target="_blank" rel="noreferrer">agentthinkingui</a>
+          </div>
+        </nav>
+        <nav class="ft-col" aria-label="Elsewhere">
+          <span class="ft-col-h">elsewhere</span>
+          <a href="https://github.com/footprintjs" target="_blank" rel="noreferrer">GitHub org ↗</a>
+          <a href="/blog/">Blog</a>
+          <a href="/primer/">Primer</a>
+        </nav>
+      </div>
+      <div class="wrap ft-bottom">
+        <span>open source</span><span>·</span><a href="https://github.com/footprintjs/footPrint/blob/main/LICENSE" target="_blank" rel="noreferrer">MIT</a><span>·</span><span>© 2024–present Sanjay Krishna Anbalagan</span><span>·</span><span>Created by <a href="https://github.com/sanjay1909" target="_blank" rel="author noreferrer">Sanjay</a></span>
+      </div>
+    </footer>
+
+    <script>
+      document.getElementById('theme-toggle').addEventListener('click', function () {
+        var el = document.documentElement;
+        var dark = el.classList.contains('dark');
+        el.classList.remove('light', 'dark');
+        el.classList.add(dark ? 'light' : 'dark');
+        try {
+          localStorage.setItem('theme', dark ? 'light' : 'dark');
+        } catch (e) {}
+      });
+    </script>
+    <script src="/story/film.js"></script>
+    <script src="/story/views.js"></script>
+  </body>
+</html>
