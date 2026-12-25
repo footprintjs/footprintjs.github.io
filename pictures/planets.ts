@@ -1,6 +1,6 @@
 /**
  * What stands on each island, so that a visitor knows a library before they read its name: a small flow in JavaScript,
- * a written record, a robot, a web app with two pointers, a chart, and a film. Each does its own work while it goes
+ * a written record, a robot, a web app with two pointers, a chart, a film, and a house from a plan with a small shop as its moon. Each does its own work while it goes
  * around. A planet is drawn with the middle of its island as [0, 0].
  */
 import { Block, seen, type At, type Moves, type World } from './kit/iso.ts';
@@ -103,4 +103,23 @@ const stories: Planet = (follow, from, to) => {
     + onSide([0, 0, PLATE], w, d, `<path d="M18 -20L31 -12.500L18 -5Z" fill="#ffc83a" stroke="#ffc83a" stroke-width="2.500" stroke-linejoin="round"/><g transform="translate(4 -3)"><rect width="38" height="1.800" rx=".9" fill="#fff" fill-opacity=".25"/><rect width="38" height="1.800" rx=".9" fill="#ffc83a" ${follow(plays)}/></g><g transform="translate(0 -27)"><g ${follow(claps)}>${stripes(-8)}</g></g>`);
 };
 
-export const PLANETS = { footprintjs, foottrace, agentfootprint, hcifootprint, vizfootprint, stories } as const satisfies Record<string, Planet>;
+/** A house from a plan, floor by floor, and the shop that is built with it: its moon. */
+const blueprint: Planet = (follow, from, to) => {
+  const { blueprint: world, smallbusiness } = WORLDS;
+  // each round begins with an empty plan and ends with the whole house, so that it stands after the last one
+  const every = 3;
+  const floors = ([['#fff4ea', '#d3c0a8', '#efe0cb'], ['#7fe3f0', '#2a93a5', '#49bccd'], ['#ffd25e', '#c28d10', '#eeb52c']] as const).map(([top, left, right], i) => {
+    const lands = again(new Track({ o: 1 }), from, to, every, i ? [[0, 0.2, { o: 0, y: -14 }], [0.2 + i * 0.4, 0.35, { o: 1, y: 0 }]] : []);
+    const floor = block([-3, -3, PLATE + i * 10], 26, 26, 10, paint(world, top, left, right));
+    return i ? `<g ${follow(lands)}>${floor}</g>` : floor;
+  }).join('');
+  const lines = put([0, 0, PLATE], '<g transform="matrix(.866 .5 -.866 .5 0 0)" fill="none" stroke="#fff"><rect x="-21" y="-21" width="42" height="42" rx="3" stroke-opacity=".8" stroke-width="1.2"/><path d="M-21 -7H21M-21 7H21M-7 -21V21M7 -21V21" stroke-opacity=".3" stroke-width=".8"/></g>');
+  const shop = new Block([0, 0], '', { w: 17, d: 14, h: 4, world: smallbusiness }).draw(still)
+    + block([0, 0, 4], 13, 10, 9, paint(smallbusiness, '#fff8ea', '#d9c6a5', '#f3e5c8'))
+    + onSide([0, 0, 4], 13, 10, '<path d="M0 -9H13V-5.500H0Z" fill="#e2574c"/><path d="M3.300 -9H6.500V-5.500H3.300ZM9.800 -9H13V-5.500H9.800Z" fill="#fff"/>');
+  // the moon stays in front of the island, so it is never hidden
+  const swings = again(new Track({ x: 40, y: 2 }), from, to, 4, [[0, 2, { x: 30, y: 13 }], [2, 2, { x: 40, y: 2 }]]);
+  return plate(world) + lines + floors + `<g ${follow(swings)}>${shop}</g>`;
+};
+
+export const PLANETS = { footprintjs, foottrace, agentfootprint, hcifootprint, vizfootprint, stories, blueprint } as const satisfies Record<string, Planet>;

@@ -22,18 +22,21 @@ export const descriptionOf = (page) => page.match(/name="description"\s+content=
 
 export const faqOf = (data) => data.faq.map(({ q, a }) => `            <details><summary><h3>${esc(q)}</h3></summary><p>${esc(a)}</p></details>`).join('\n');
 
+const PERSON = { '@id': 'https://sanjay1909.github.io/#person' };
+/** One library, as search engines read it. */
+export const appOf = (node) => {
+  const { url, also } = homeOf(node);
+  return {
+    '@type': 'SoftwareApplication', name: node.name, applicationCategory: 'DeveloperApplication', operatingSystem: 'Cross-platform',
+    url, description: describe(node), isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, creator: PERSON,
+    ...(also.length && { sameAs: also }),
+  };
+};
+
 /** The structured data for search engines. It says nothing that the page does not say. */
 export function structured(data, page) {
   const [title, description] = [titleOf(page), descriptionOf(page)];
-  const [person, org, site] = [{ '@id': 'https://sanjay1909.github.io/#person' }, { '@id': SITE + '#org' }, { '@id': SITE + '#website' }];
-  const app = (node) => {
-    const { url, also } = homeOf(node);
-    return {
-      '@type': 'SoftwareApplication', name: node.name, applicationCategory: 'DeveloperApplication', operatingSystem: 'Cross-platform',
-      url, description: describe(node), isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, creator: person,
-      ...(also.length && { sameAs: also }),
-    };
-  };
+  const [person, org, site] = [PERSON, { '@id': SITE + '#org' }, { '@id': SITE + '#website' }];
   const graph = {
     '@context': 'https://schema.org',
     '@graph': [
@@ -42,7 +45,7 @@ export function structured(data, page) {
       { '@type': 'Person', ...person, name: 'Sanjay Krishna Anbalagan', url: 'https://sanjay1909.github.io/', sameAs: ['https://github.com/sanjay1909', 'https://www.linkedin.com/in/sanjay-krishna-anbalagan/', 'https://x.com/1909sanjay'] },
       { '@type': 'WebPage', '@id': SITE + '#page', url: SITE, name: title, description, isPartOf: site, about: org, inLanguage: 'en', primaryImageOfPage: { '@type': 'ImageObject', url: SITE + 'assets/og.png' }, mainEntity: { '@id': SITE + '#questions' } },
       { '@type': 'FAQPage', '@id': SITE + '#questions', mainEntity: data.faq.map(({ q, a }) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
-      ...data.nodes.map(app),
+      ...data.nodes.map(appOf),
     ],
   };
   return `    <script type="application/ld+json">${JSON.stringify(graph).replace(/</g, '\\u003c')}</script>`;

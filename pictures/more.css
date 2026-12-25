@@ -79,5 +79,22 @@
 .picture .middle rect { fill: #ffc83a; }
 .picture .middle text { fill: #1a1400; font: 700 12.5px Inter, system-ui, sans-serif; text-anchor: middle; }
 .picture .island > text { fill: #fff; font: 650 12.5px Inter, system-ui, sans-serif; text-anchor: middle; paint-order: stroke; stroke: #0d1c47; stroke-width: 3px; stroke-linejoin: round; }
+.picture .island > .also { font-size: 10.5px; font-weight: 600; }
 .picture .js { fill: #221a00; font: 800 13px Inter, system-ui, sans-serif; text-anchor: middle; }
 .picture .wire { fill: none; stroke: #ffe3cf; stroke-width: 2.6; stroke-linecap: round; }
+/* a plan and the houses from it, and a shop */
+.picture .part .name { fill: #14202b; font-weight: 700; }
+.picture .planned rect { fill: none; stroke: #fff; stroke-opacity: 0.75; stroke-width: 1.4; }
+.picture .planned path { fill: none; stroke: #fff; stroke-opacity: 0.22; stroke-width: 1; }
+.picture .glass rect { fill: #fffbe8; }
+.picture .glass path { fill: #4a3426; }
+.picture .board { fill: #fff; font: 800 10.5px Inter, system-ui, sans-serif; letter-spacing: 0.06em; text-anchor: middle; }
+.picture .board.dark { fill: #33436b; }
+.picture .coin { fill: #4a3500; font: 800 13px Inter, system-ui, sans-serif; text-anchor: middle; }
+.picture .who { fill: #fff; font: 650 12.5px Inter, system-ui, sans-serif; text-anchor: middle; paint-order: stroke; stroke: rgb(0 0 0 / 0.45); stroke-width: 3px; stroke-linejoin: round; }
+/* the first part of the story of Smallbusiness: the words in the room, at the desks and in the log */
+.picture .told { fill: #17331f; font: 700 12.5px Inter, system-ui, sans-serif; text-anchor: middle; }
+.picture .told.light { fill: #fff; font-size: 12px; }
+.picture .told.large { font-size: 23px; font-weight: 800; }
+.picture .told.first { text-anchor: start; }
+.picture .told.mono { font: 600 11.5px 'JetBrains Mono', ui-monospace, monospace; }

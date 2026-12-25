@@ -1,0 +1,142 @@
+{
+  "madeBy": "record/business/shop.mjs",
+  "library": "smallbusiness-footprint 4.0.0",
+  "order": {
+    "daysSinceDelivery": 8,
+    "price": 4800
+  },
+  "policy": {
+    "version": "returns-v1",
+    "returnWindowDays": 30,
+    "requireUnworn": true,
+    "requireTags": true,
+    "cancellationEnabled": true,
+    "returnsEnabled": true
+  },
+  "told": [
+    {
+      "who": "customer",
+      "what": "asks to send the dress back",
+      "state": "REQUESTED",
+      "decisions": [
+        "return.policy-satisfied",
+        "request.persisted-owner-approval-required"
+      ],
+      "ran": [
+        "validate-request",
+        "authorize-request",
+        "deduplicate-request",
+        "check-eligibility",
+        "persist-request"
+      ],
+      "toldTheBankToPay": 0,
+      "askedTheBank": 0
+    },
+    {
+      "who": "customer",
+      "what": "tries to say yes for the owner",
+      "refused": {
+        "code": "AFTERSALES_UNAUTHORIZED",
+        "message": "This action is not authorized"
+      },
+      "decisions": [],
+      "ran": [
+        "validate-action"
+      ],
+      "toldTheBankToPay": 0,
+      "askedTheBank": 0
+    },
+    {
+      "who": "owner",
+      "what": "asks to pay back before saying yes",
+      "refused": {
+        "code": "AFTERSALES_INELIGIBLE",
+        "message": "This order or case is not eligible for this action"
+      },
+      "decisions": [],
+      "ran": [
+        "validate-action",
+        "authorize-owner",
+        "load-current-case",
+        "route-owner-action"
+      ],
+      "toldTheBankToPay": 0,
+      "askedTheBank": 0
+    },
+    {
+      "who": "owner",
+      "what": "says yes",
+      "state": "APPROVED",
+      "decisions": [
+        "owner.approved"
+      ],
+      "ran": [
+        "validate-action",
+        "authorize-owner",
+        "load-current-case",
+        "route-owner-action",
+        "owner-approve"
+      ],
+      "toldTheBankToPay": 0,
+      "askedTheBank": 0
+    },
+    {
+      "who": "owner",
+      "what": "has the dress back, and it is fine",
+      "state": "RETURN_RECEIVED",
+      "decisions": [
+        "return.inspection-accepted"
+      ],
+      "ran": [
+        "validate-action",
+        "authorize-owner",
+        "load-current-case",
+        "route-owner-action",
+        "owner-receive"
+      ],
+      "toldTheBankToPay": 0,
+      "askedTheBank": 0
+    },
+    {
+      "who": "owner",
+      "what": "pays back, and the bank does not answer",
+      "state": "REFUND_UNKNOWN",
+      "decisions": [
+        "refund.intent-persisted-and-budget-reserved",
+        "refund.provider-outcome-unknown"
+      ],
+      "ran": [
+        "validate-action",
+        "authorize-owner",
+        "load-current-case",
+        "route-owner-action",
+        "owner-refund"
+      ],
+      "toldTheBankToPay": 1,
+      "askedTheBank": 0
+    },
+    {
+      "who": "owner",
+      "what": "presses pay back again",
+      "state": "REFUNDED",
+      "decisions": [
+        "refund.existing-intent-reconcile-only",
+        "refund.authoritative-reconciliation"
+      ],
+      "ran": [
+        "validate-action",
+        "authorize-owner",
+        "load-current-case",
+        "route-owner-action",
+        "owner-refund"
+      ],
+      "toldTheBankToPay": 0,
+      "askedTheBank": 1
+    }
+  ],
+  "bank": {
+    "toldToPay": 1,
+    "askedAbout": 1,
+    "paidOut": 4800
+  }
+}

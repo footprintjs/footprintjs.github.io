@@ -25,9 +25,12 @@ const NOTE = [
   'Source: https://github.com/footprintjs',
 ].join('\n');
 const share = document.getElementById('share-agent');
+// the page of one library has its own note
+const own = document.getElementById('note');
+const text = own ? JSON.parse(own.textContent) : NOTE;
 if (navigator.clipboard) share.addEventListener('click', (event) => {
   event.preventDefault();
-  navigator.clipboard.writeText(NOTE).then(() => {
+  navigator.clipboard.writeText(text).then(() => {
     const before = share.textContent;
     share.textContent = 'Copied. Paste it to your agent';
     setTimeout(() => { share.textContent = before; }, 2600);

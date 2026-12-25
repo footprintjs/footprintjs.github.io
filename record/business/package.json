@@ -1,0 +1,15 @@
+{
+  "name": "business-record",
+  "private": true,
+  "type": "module",
+  "description": "The runs on the pages of Blueprint and Smallbusiness.",
+  "scripts": {
+    "record": "node plan.mjs --write && node shop.mjs --write && node stuck.mjs --write && node words.mjs --write && node start-plan.mjs > start-plan.txt && node start-shop.mjs > start-shop.txt"
+  },
+  "dependencies": {
+    "footprint-blueprint": "4.0.0",
+    "footprintjs": "15.0.0",
+    "foottrace": "3.3.1",
+    "smallbusiness-footprint": "4.0.0"
+  }
+}

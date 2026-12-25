@@ -1,0 +1,138 @@
+{
+  "madeBy": "record/business/plan.mjs",
+  "library": "footprint-blueprint 4.0.0",
+  "first": [
+    {
+      "type": "school",
+      "name": "School",
+      "asked": [
+        "visits",
+        "grades"
+      ],
+      "gets": [
+        "people",
+        "visits",
+        "grades"
+      ],
+      "saysVisit": "Session"
+    },
+    {
+      "type": "dance",
+      "name": "Dance studio",
+      "asked": [
+        "visits",
+        "fees"
+      ],
+      "gets": [
+        "people",
+        "visits",
+        "fees"
+      ],
+      "saysVisit": "Check-in"
+    },
+    {
+      "type": "clinic",
+      "name": "Clinic",
+      "asked": [
+        "visits",
+        "fees"
+      ],
+      "gets": [
+        "people",
+        "visits",
+        "fees"
+      ],
+      "saysVisit": "Visit"
+    }
+  ],
+  "changed": [
+    {
+      "type": "school",
+      "name": "School",
+      "asked": [
+        "visits",
+        "grades"
+      ],
+      "gets": [
+        "people",
+        "visits",
+        "grades",
+        "reminders"
+      ],
+      "saysVisit": "Session"
+    },
+    {
+      "type": "dance",
+      "name": "Dance studio",
+      "asked": [
+        "visits",
+        "fees"
+      ],
+      "gets": [
+        "people",
+        "visits",
+        "fees",
+        "reminders"
+      ],
+      "saysVisit": "Check-in"
+    },
+    {
+      "type": "clinic",
+      "name": "Clinic",
+      "asked": [
+        "visits",
+        "fees"
+      ],
+      "gets": [
+        "people",
+        "visits",
+        "fees",
+        "reminders"
+      ],
+      "saysVisit": "Visit"
+    }
+  ],
+  "asked": [
+    {
+      "unitId": "school",
+      "userId": "teacher",
+      "input": {
+        "grade": "A"
+      },
+      "status": "success"
+    },
+    {
+      "unitId": "school",
+      "userId": "visitor",
+      "input": {
+        "grade": "A"
+      },
+      "status": "error",
+      "error": "Action is not authorized",
+      "errorCode": "ACTION_FORBIDDEN"
+    },
+    {
+      "unitId": "school",
+      "userId": "teacher",
+      "input": {
+        "mark": "A"
+      },
+      "status": "error",
+      "error": "Action input does not match its declared schema",
+      "errorCode": "ACTION_INPUT_INVALID"
+    },
+    {
+      "unitId": "clinic",
+      "userId": "teacher",
+      "input": {
+        "grade": "A"
+      },
+      "status": "error",
+      "error": "Action requires disabled modules",
+      "errorCode": "ACTION_MODULE_DISABLED"
+    }
+  ],
+  "written": [
+    "school"
+  ]
+}
