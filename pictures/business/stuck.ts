@@ -1,14 +1,14 @@
 /**
  * The second part of the story at the top of the page of Smallbusiness: an order gets stuck, the shop walks back over its own
  * steps to the cause, asks the owner, and puts it right once. What happens comes from ../../record/business.
- * The first part, which leads here, is in film.ts.
+ * The first part, which leads here, is in film/film.ts.
  */
 import { readFileSync } from 'node:fs';
 import { Scene, seen, stay, type At, type Block } from '../kit/iso.ts';
 import { Track } from '../kit/track.ts';
 import { WORLDS } from '../worlds.ts';
 import type { Told } from './plan.ts';
-import { flight, shop, van } from './street.ts';
+import { flight, shop, van, YOURS } from './street.ts';
 
 interface Kept {
   readonly ran: readonly string[]; readonly prices: number; readonly status: string; readonly back: { readonly nodes: Readonly<Record<string, { readonly stageId: string }>> };
@@ -21,7 +21,8 @@ const BACK = ['can-go', 'price', 'order'] as const;
 
 const world = WORLDS.smallbusiness;
 const PARCEL = '<g transform="translate(0 -8)"><path d="M-13 -5L0 1.500V15L-13 8.500Z" fill="#c98f55"/><path d="M13 -5L0 1.500V15L13 8.500Z" fill="#e2b07a"/><path d="M-13 -5L0 -11.500L13 -5L0 1.500Z" fill="#ffdfb8"/><path d="M-6.500 -8.200L6.500 -1.800V3" fill="none" stroke="#e2574c" stroke-width="2.400"/></g>';
-const CANDLES = [['#ff7a59', 15], ['#9b87f5', 25], ['#ffc83a', 35], ['#22b39c', 45]].map(([fill, x]) => `<rect x="${Number(x) - 2.5}" y="-18" width="5" height="8.500" rx="1" fill="${fill}"/><path d="M${x} -23.500q2.200 3 0 5q-2.200 -2 0 -5Z" fill="#ff9d1f"/>`).join('');
+/** Small dresses in the window of the shop. */
+const DRESSES = [['#c56f7c', 17], ['#8d7ab8', 32], ['#5f9a8c', 47]].map(([fill, x]) => `<path d="M${Number(x) - 2.5} -23.500h5l-.5 5l4 7.500h-12l4 -7.500Z" fill="${fill}"/>`).join('');
 const question = '<circle r="12" fill="#ffc83a"/><text class="coin" y="5">?</text>';
 
 export interface Stuck extends Told {
@@ -39,13 +40,13 @@ export interface Stuck extends Told {
 /** It begins at `start`. The owner comes in from the first part, and is there from `comes` on. */
 export function stuckPicture({ start, comes }: { readonly start: number; readonly comes: number }): Stuck {
   const { ends } = tell(Infinity, start, comes);
-  const { s, places, owner, asks } = tell(ends, start, comes);
+  const { s, places, owner, asks, answers } = tell(ends, start, comes);
   const picture = s.done(0.5, ends + 0.7);
   const steps = Object.fromEntries(Object.entries(places).map(([id, at]) => [id, picture.place(at)]));
-  return { picture, still: ends - 0.3, turns: [start, asks.why, asks.sees, asks.yes], steps, owner: picture.place(owner), asks, ends, wrote: { ...Object.fromEntries(kept.ran.map((id) => [id, id])), price: `prices: ${kept.prices}`, 'can-go': kept.status } };
+  return { picture, still: ends - 0.3, turns: [start, asks.why, asks.sees, asks.yes], answers, steps, owner: picture.place(owner), asks, ends, wrote: { ...Object.fromEntries(kept.ran.map((id) => [id, id])), price: `prices: ${kept.prices}`, 'can-go': kept.status } };
 }
 
-function tell(until: number, start: number, comes: number): { readonly s: Scene; readonly ends: number; readonly asks: Stuck['asks']; readonly places: Readonly<Record<string, At>>; readonly owner: At } {
+function tell(until: number, start: number, comes: number): { readonly s: Scene; readonly ends: number; readonly asks: Stuck['asks']; readonly places: Readonly<Record<string, At>>; readonly owner: At; readonly answers: readonly number[] } {
   const found = Object.values(kept.back.nodes).map(({ stageId }) => stageId);
   const answers = kept.answers.map(({ outcome, order }) => `${outcome} ${order}`).join();
   if (kept.ran.join() !== 'order,paid,price,can-go,stuck' || found.join() !== `stuck,${BACK.join()}` || kept.prices !== 0 || kept.beforeYes.status !== 'stuck' || kept.beforeYes.secondCarrierAsked !== 0
@@ -62,7 +63,7 @@ function tell(until: number, start: number, comes: number): { readonly s: Scene;
   s.way([[[-28, 226], order!.at, paid!.at, price!.at, go!.at]]);
   const store: At = [-112, 4];
   const [first, second]: [At, At] = [[2, -118], [92, -104]];
-  s.thing(store, shop(world, { name: 'YOUR SHOP', board: ['#2f7a3b', '#1f5429', '#34783c', '#c9f5c4'], roof: ['#ff7a59', '#fff'], goods: CANDLES }), undefined, 'stands', 0);
+  s.thing(store, shop(world, { ...YOURS, goods: DRESSES }), undefined, 'stands', 0);
   s.room(store, { w: 96, d: 74, h: 66 });
   for (const at of [first, second]) s.room(at, { w: 40, d: 70, h: 44 });
   const above = ([x, y]: At, z = 46): At => [x, y, z];
@@ -121,5 +122,6 @@ function tell(until: number, start: number, comes: number): { readonly s: Scene;
   s.thing(owner, '<text class="who" y="17">You</text>', new Track({ o: 0 }).to(comes, 0.2, { o: 1 }));
   s.thing(first, van(world, ['#e9edf3', '#8d98a8', '#b9c2cf']), undefined, 'stands', 0);
   s.thing(second, van(world, ['#ffd25e', '#c28d10', '#eeb52c']), undefined, 'stands', 0);
-  return { s, ends, asks: { why: back - 0.8, sees: tells, yes, again }, places: Object.fromEntries(Object.entries(blocks).map(([id, { at }]) => [id, at])), owner };
+  // no price, stuck, the shop asks, sent, done already
+  return { s, ends, answers: [asks + 0.9, stuck, tells, right, again + 1.2], asks: { why: back - 0.8, sees: tells, yes, again }, places: Object.fromEntries(Object.entries(blocks).map(([id, { at }]) => [id, at])), owner };
 }

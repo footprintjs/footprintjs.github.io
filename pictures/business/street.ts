@@ -4,7 +4,7 @@ import { Track } from '../kit/track.ts';
 import { box, leftSide, painted, rightSide } from './parts.ts';
 
 export interface Front { readonly name: string; readonly board: readonly [string, string, string, string]; /** The stripes of the sun roof. */ readonly roof: readonly [string, string]; /** What lies in the window. */ readonly goods: string }
-const YOURS: Front = { name: 'YOUR SHOP', board: ['#2f7a3b', '#1f5429', '#34783c', '#c9f5c4'], roof: ['#e2574c', '#fff'], goods: '' };
+export const YOURS: Front = { name: 'YOUR SHOP', board: ['#a9565f', '#7c3a43', '#914750', '#f6d3d6'], roof: ['#e79aa6', '#fff'], goods: '' };
 
 /** A shop: a door, two windows, a striped sun roof, and its name. */
 export function shop(world: World, { name, board, roof, goods }: Front = YOURS): string {

@@ -3,15 +3,26 @@
  * same thing, and one change in the plan that all three get. Parts, houses and words come from ../../record/business.
  */
 import { readFileSync } from 'node:fs';
-import { flat, Scene, seen, type At, type Block, type Picture } from '../kit/iso.ts';
+import { flat, Scene, seen, under, type At, type Block, type Picture } from '../kit/iso.ts';
 import { Track } from '../kit/track.ts';
+import { CUSTOMER, person, SECOND } from '../kit/person.ts';
 import { WORLDS } from '../worlds.ts';
+import { flight } from './street.ts';
 import { painted, leftSide, rightSide, roof } from './parts.ts';
 
 interface Kind { readonly type: string; readonly name: string; readonly gets: readonly string[]; readonly saysVisit: string }
-const kept = JSON.parse(readFileSync(new URL('../../record/business/plan.json', import.meta.url), 'utf8')) as { readonly first: readonly Kind[]; readonly changed: readonly Kind[] };
+const kept = JSON.parse(readFileSync(new URL('../../record/business/plan.json', import.meta.url), 'utf8')) as { readonly first: readonly Kind[]; readonly changed: readonly Kind[]; readonly asked: readonly Ask[] };
 
-export interface Told { readonly picture: Picture; readonly still: number; /** When each of its parts begins. */ readonly turns: readonly number[] }
+interface Ask { readonly unitId: string; readonly userId: string; readonly errorCode?: string; readonly status: string }
+
+export interface Told {
+  readonly picture: Picture;
+  readonly still: number;
+  /** When each of its parts begins. */
+  readonly turns: readonly number[];
+  /** When each answer of the library comes, in the order of the record. */
+  readonly answers: readonly number[];
+}
 
 const PAINTS: Readonly<Record<string, readonly [string, string, string, string]>> = {
   people: ['#fff4ea', '#d3c0a8', '#efe0cb', '#fff'],
@@ -28,10 +39,13 @@ const HOUSES: Readonly<Record<string, readonly [At, readonly [string, string]]>>
   dance: [[74, 74], ['#5b2fb0', '#8156dc']],
   clinic: [[128, -52], ['#2a5f8f', '#3f86c4']],
 };
+/** What the picture shows of the four asks, one after the other. */
+const ASKED = 'school teacher success,school visitor ACTION_FORBIDDEN,school teacher ACTION_INPUT_INVALID,clinic teacher ACTION_MODULE_DISABLED';
 const [WIDE, HIGH, FLOOR] = [58, 20, 6];
 
 export function planPicture(): Told {
-  const { first, changed } = kept;
+  const { first, changed, asked } = kept;
+  if (asked.map(({ unitId, userId, status, errorCode }) => `${unitId} ${userId} ${errorCode ?? status}`).join() !== ASKED) throw new Error('The run has other asks than the picture.');
   if (first.map(({ type }) => type).join() !== Object.keys(HOUSES).join()) throw new Error('The run has other houses than the picture.');
   const s = new Scene(WORLDS.blueprint, [400, 340], { letters: 1.1 });
 
@@ -54,7 +68,13 @@ export function planPicture(): Told {
   const speaks = builds + 4.1;
   const changes = speaks + 2.7;
   const lands = changes + 1.6;
-  const ends = lands + 3.6;
+  const acts = lands + 3.3;
+  // each ask: the moment somebody asks. The answer comes a second later.
+  const asks = [0, 1, 2, 3].map((i) => acts + 0.7 + i * 2.9);
+  const ANSWERS = 1.1;
+  const ends = asks[3]! + 4.6;
+  /** The storey of the school that has the grades. */
+  let written: Block | undefined;
   parts.reminders = part('reminders', changes + 0.1);
   for (const [i, { type, name, gets, saysVisit }] of first.entries()) {
     const [at, colours] = HOUSES[type]!;
@@ -70,6 +90,7 @@ export function planPicture(): Told {
       const [a, b] = [seen(from(id)), seen(place)];
       const flies = new Track({ o: 0, x: a[0] - b[0], y: a[1] - b[1] - 6, s: 0.6 }).to(at0, 0.12, { o: 1 }).to(at0, 0.75, { x: 0, y: 0, s: 1 }, 'soft');
       const block = s.block(place, '', { w: WIDE, d: WIDE, h: HIGH, over: 40 + level * 2, world: painted(WORLDS.blueprint, PAINTS[id]!) });
+      if (type === 'school' && id === 'grades') written = block;
       block.moves = flies;
       block.shadow = new Track({ o: 0 }).to(at0 + 0.6, 0.2, { o: level ? 0 : 1 });
       parts[id]!.works.push([at0, at0 + 0.35]);
@@ -82,8 +103,29 @@ export function planPicture(): Told {
     });
     s.thing([x, y, FLOOR + HIGH], (follow) => `<g ${follow(top)}>${roof(WIDE + 5, 34, colours)}</g>`, undefined, 'stands', 60);
     s.sign([x, y, FLOOR + (storeys.length - 1) * HIGH + 26], saysVisit, speaks + i * 0.45, changes - 0.1, i === 1 ? 'why' : 'paper');
-    s.sign([x, y, FLOOR + storeys.length * HIGH + 26], '+ Reminders', lands + 0.9 + i * 0.18, ends, 'yes');
+    s.sign([x, y, FLOOR + storeys.length * HIGH + 26], '+ Reminders', lands + 0.9 + i * 0.18, acts, 'yes');
   }
+
+  // the teacher asks at the school, a visitor asks there, and the teacher asks at the clinic
+  const [desk, door, away]: At[] = [under(-196, 126), under(-120, 126), under(140, 126)];
+  for (const at of [desk!, door!, away!]) s.room(at, { w: 34, d: 34, h: 10 });
+  const arm = (...times: readonly number[]) => { const track = new Track({ r: 0 }); for (const at of times) track.to(at, 0.3, { r: -110 }, 'back').to(at + 1.2, 0.3, { r: 0 }); return track; };
+  const goes = seen(away!)[0] - seen(desk!)[0];
+  const walks = new Track({ o: 0 }).to(acts, 0.3, { o: 1 }).to(asks[2]! + 1.9, 0.9, { x: goes });
+  s.thing(desk!, (follow) => `${person({ ...SECOND, arm: follow(arm(asks[0]!, asks[2]!, asks[3]!)) })}<text class="who" y="18">Teacher</text>`, walks, 'stands', 500);
+  s.thing(door!, (follow) => `${person({ ...CUSTOMER, arm: follow(arm(asks[1]!)) })}<text class="who" y="18">Visitor</text>`, new Track({ o: 0 }).to(asks[1]! - 0.5, 0.3, { o: 1 }).to(asks[2]! - 0.3, 0.3, { o: 0 }), 'stands', 500);
+  const sheetOf = (text: string) => `<g class="sign paper"><rect x="-39" y="-13" width="78" height="26" rx="4"/><text y="4.500">${text}</text></g>`;
+  const roofOf = (type: string): At => { const [[x, y]] = HOUSES[type]!; return [x, y, FLOOR + 4 * HIGH + 26]; };
+  const wallOf = (type: string): At => { const [[x, y]] = HOUSES[type]!; return [x, y, FLOOR + 2.5 * HIGH]; };
+  const above = ([x, y]: At): At => [x, y, 62];
+  const shows = [['school', desk!, 'Grade: A', 'Done', 'yes'], ['school', door!, 'Grade: A', 'Not allowed', 'no'], ['school', desk!, 'Mark: A', 'Wrong form', 'no'], ['clinic', away!, 'Grade: A', 'No grades here', 'no']] as const;
+  shows.forEach(([type, from0, says, answer, kind], i) => {
+    const at = asks[i]!;
+    // what is refused does not get into the house
+    s.thing([0, 0], (follow) => `<g ${follow(flight(above(from0), wallOf(type), at, 1.05, kind === 'yes' ? {} : { part: 0.5, goes: 0.7 }))}>${sheetOf(says)}</g>`, undefined, 'air', 900);
+    s.sign(roofOf(type), answer, at + ANSWERS, i === 3 ? ends : at + 2.7, kind);
+  });
+  written!.found.push([asks[0]! + ANSWERS - 0.1, asks[0]! + 2.6]);
   const picture = s.done(0.5);
-  return { picture, still: ends - 0.4, turns: [0, builds - 0.3, speaks, changes] };
+  return { picture, still: ends - 0.4, turns: [0, builds - 0.3, speaks, changes, acts], answers: asks.map((at) => at + ANSWERS) };
 }

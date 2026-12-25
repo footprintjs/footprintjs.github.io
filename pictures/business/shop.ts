@@ -35,11 +35,11 @@ function bank(): string {
 /** The footprints stay until the end, and only the whole story tells when that is. So it is told twice. */
 export function shopPicture(): Told {
   const { ends } = tell(Infinity);
-  const { s, turns } = tell(ends);
-  return { picture: s.done(0.5, ends + 0.7), still: ends - 0.3, turns };
+  const { s, turns, answers } = tell(ends);
+  return { picture: s.done(0.5, ends + 0.7), still: ends - 0.3, turns, answers };
 }
 
-function tell(until: number): { readonly s: Scene; readonly ends: number; readonly turns: readonly number[] } {
+function tell(until: number): { readonly s: Scene; readonly ends: number; readonly turns: readonly number[]; readonly answers: readonly number[] } {
   const { order, policy, told, bank: did } = kept;
   if (told.map(({ who, state, refused }) => `${who} ${state ?? refused!.code}`).join() !== HAPPENED) throw new Error('The run is no longer the one that the picture shows.');
   const money = `$${order.price / 100}`;
@@ -68,13 +68,18 @@ function tell(until: number): { readonly s: Scene; readonly ends: number; readon
   const waits = came[1]! + 1.1;
   s.sign(above(asks), 'May I send it back?', wants, wants + 2.1);
   s.sign(corner(rules), `${order.daysSinceDelivery} of ${policy.returnWindowDays} days`, came[1]! + 0.1, waits + 1.6, 'yes');
-  s.sign(corner(yes), 'waits', waits + 0.1, waits + 4.7, 'why');
 
   // only the owner can say yes
   const tries = waits + 1.9;
   s.sign(above(asks), 'I say yes!', tries, tries + 1.5);
   s.sign(above(asks), 'Not yours to say', tries + 1.6, tries + 3, 'no');
-  const agrees = tries + 2.9;
+  // and the money cannot go before that yes
+  const early = tries + 3.1;
+  s.sign(above(stands, 60), 'Pay back!', early, early + 1.2);
+  s.sign(above(stands, 60), 'Not yet', early + 1.3, early + 2.8, 'no');
+  const agrees = early + 2.9;
+  // it makes room while the customer is told no
+  for (const [from, to] of [[waits + 0.1, tries + 1.5], [tries + 3.1, agrees - 0.1]] as const) s.sign(corner(yes), 'waits', from, to, 'why');
   s.sign(above(stands, 60), 'Yes', agrees, agrees + 1.6, 'yes');
   const on = s.walk([rules, stay(yes, 0.5)], agrees + 0.3, { speed: 150, until });
 
@@ -111,7 +116,7 @@ function tell(until: number): { readonly s: Scene; readonly ends: number; readon
   // the arm of each goes up when they speak
   const arm = (...times: readonly (readonly [number, number])[]) => { const track = new Track({ r: 0 }); for (const [from, to] of times) track.to(from, 0.3, { r: -120 }, 'back').to(to, 0.3, { r: 0 }); return track; };
   for (const [at, name] of [[stands, 'You'], [asks, 'Customer']] as const) s.thing(at, `<text class="who" y="17">${name}</text>`);
-  s.thing(stands, (follow) => `<g transform="scale(1.15)">${inApron(follow(arm([agrees, agrees + 1.5], [again, again + 1.4])))}</g>`, undefined, 'stands', 6);
+  s.thing(stands, (follow) => `<g transform="scale(1.15)">${inApron(follow(arm([early, early + 1.1], [agrees, agrees + 1.5], [again, again + 1.4])))}</g>`, undefined, 'stands', 6);
   s.thing(asks, (follow) => person({ ...CUSTOMER, arm: follow(arm([wants, wants + 1.8], [tries, tries + 1.4])) }), undefined, 'stands', 6);
-  return { s, ends, turns: [0, tries - 0.2, pays - 0.2, again] };
+  return { s, ends, turns: [0, tries - 0.2, pays - 0.2, again], answers: [waits + 0.1, tries + 1.6, early + 1.3, agrees + 0.2, off[1]! + 0.1, lost + 1.1, done] };
 }

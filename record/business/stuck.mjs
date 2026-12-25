@@ -17,7 +17,7 @@ const carriers = {
 const orders = new Map([['order-1', { status: 'new' }]]);
 
 // 1. the order runs, step by step
-const checkout = flowChart('Order', (s) => { s.order = { id: 'order-1', item: 'Lavender candle', cents: 5400 }; }, 'order')
+const checkout = flowChart('Order', (s) => { s.order = { id: 'order-1', item: 'Dress', cents: 5200 }; }, 'order')
   .addFunction('Paid', (s) => { s.paid = s.order.cents; }, 'paid')
   .addFunction('Delivery price', async (s) => { s.prices = (await carriers.first.prices(s.order.id)).length; }, 'price')
   .addDeciderFunction('Can it go?', (s) => decide(s, [{ when: { prices: { gt: 0 } }, then: 'sent', label: 'There is a price' }], { branch: 'stuck', label: 'No price' }), 'can-go')
