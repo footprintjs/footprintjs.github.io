@@ -67,6 +67,16 @@ h1 { font-size: clamp(2.6rem, 1.7rem + 3.9vw, 4.9rem); font-weight: 750; letter-
 .run .turns i { position: absolute; inset: 0 0 auto; height: 3px; border-radius: 2px; background: var(--gold); transform-origin: left; }
 .run .turns b { display: block; font-size: 1.06rem; letter-spacing: -0.01em; }
 .run .turns span { color: #cdd8ff; font-size: 0.97rem; }
+/* all the words stand there, unless the picture moves on a phone: then each comes with its part of the picture */
+html:not(.moves) .run .say { opacity: 1 !important; }
+@media (min-width: 62rem) { .run .say { opacity: 1 !important; } }
+@media (max-width: 61.99rem) {
+  .moves .run .turns { grid-template-columns: repeat(4, 1fr); grid-template-rows: auto 1fr; gap: 0 0.5rem; }
+  .moves .run .turns li { display: contents; }
+  .moves .run .turns i { position: static; display: block; grid-row: 1; }
+  .moves .run .turns li::before { display: none; }
+  .moves .run .say { grid-area: 2 / 1 / 3 / -1; padding-top: 0.8rem; }
+}
 .says { margin-top: 1.1rem; font-size: 0.95rem; color: #cdd8ff; }
 .says summary { display: inline-block; padding: 0.5rem 0; cursor: pointer; text-decoration: underline; text-underline-offset: 0.2em; }
 .says pre { margin: 0.5rem 0; padding: 1rem; overflow-x: auto; border-radius: 0.65rem; background: #060d24; color: #e8eeff; font: 500 0.82rem/1.6 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
@@ -139,9 +149,10 @@ main > section:not(.hero) { padding-block: clamp(3.25rem, 7.5vw, 6rem); }
 .status { margin-left: 0.5rem; padding: 0.1rem 0.5rem; border-radius: 1rem; background: light-dark(#fff0c2, #403309); font-size: 0.82rem; font-weight: 600; }
 
 .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15.5rem), 1fr)); gap: 0.9rem; margin-top: 1.75rem; }
-.cards a { display: block; height: 100%; padding: 1.05rem 1.2rem; border: 1px solid var(--line); border-radius: 0.9rem; background: var(--card); text-decoration: none; }
+.cards :is(a, div) { display: block; height: 100%; padding: 1.05rem 1.2rem; border: 1px solid var(--line); border-radius: 0.9rem; background: var(--card); text-decoration: none; }
 .cards a:hover b { text-decoration: underline; text-underline-offset: 0.2em; }
 .cards b { display: block; font-size: 1.12rem; }
+.cards i { display: inline-block; margin-bottom: 0.45rem; padding: 0.05rem 0.6rem; border: 1px solid var(--line); border-radius: 1rem; color: var(--soft); font-size: 0.85rem; font-style: normal; }
 .cards span { color: var(--soft); }
 
 .faq { max-width: 50rem; margin-top: 1.5rem; }
@@ -161,7 +172,9 @@ main > section:not(.hero) { padding-block: clamp(3.25rem, 7.5vw, 6rem); }
 
 @media (min-width: 62rem) {
   .hero-in { grid-template-columns: minmax(0, 0.82fr) minmax(0, 1fr); align-items: center; }
-  .run .turns { grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
+  .run .turns { grid-template-columns: repeat(4, 1fr); gap: 1.1rem; }
+  .run .turns b { font-size: 1rem; line-height: 1.3; margin-bottom: 0.2rem; }
+  .run .turns span { display: block; font-size: 0.9rem; line-height: 1.45; }
 }
 @media (max-width: 52rem) {
   .top-in { grid-template-columns: 1fr auto; padding-block: 0.35rem 0; }

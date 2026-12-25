@@ -71,3 +71,13 @@
   stroke-width: 3;
   paint-order: stroke;
 }
+/* the story at the top: the loose lines, the flow in the middle, and the libraries around it */
+.picture .slip rect { fill: #e9edf8; }
+.picture .slip path { stroke: #8d9ac0; stroke-width: 3; stroke-linecap: round; }
+.picture .slip text { fill: #1b2350; font: 600 11.5px 'JetBrains Mono', ui-monospace, monospace; text-anchor: middle; }
+.picture .orbit { fill: none; stroke: #a9c4ff; stroke-opacity: 0.45; stroke-width: 1.3; stroke-dasharray: 1; }
+.picture .middle rect { fill: #ffc83a; }
+.picture .middle text { fill: #1a1400; font: 700 12.5px Inter, system-ui, sans-serif; text-anchor: middle; }
+.picture .island > text { fill: #fff; font: 650 12.5px Inter, system-ui, sans-serif; text-anchor: middle; paint-order: stroke; stroke: #0d1c47; stroke-width: 3px; stroke-linejoin: round; }
+.picture .js { fill: #221a00; font: 800 13px Inter, system-ui, sans-serif; text-anchor: middle; }
+.picture .wire { fill: none; stroke: #ffe3cf; stroke-width: 2.6; stroke-linecap: round; }

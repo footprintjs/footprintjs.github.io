@@ -4,6 +4,8 @@ import { playPictures } from './assets/pictures/play.js';
 playPictures();
 
 const page = document.documentElement;
+// a reader who asked for less motion keeps all the words of the first picture
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) page.classList.add('moves');
 document.getElementById('theme').addEventListener('click', () => {
   const dark = page.dataset.theme ? page.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
   page.dataset.theme = dark ? 'light' : 'dark';

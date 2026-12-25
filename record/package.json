@@ -3,6 +3,11 @@
   "private": true,
   "type": "module",
   "description": "Runs the small flow that the front page shows, and keeps what the library recorded.",
-  "scripts": { "record": "node refund.mjs" },
-  "dependencies": { "footprintjs": "16.0.0", "foottrace": "4.6.3" }
+  "scripts": {
+    "record": "node refund.mjs"
+  },
+  "dependencies": {
+    "footprintjs": "17.0.0",
+    "foottrace": "4.6.3"
+  }
 }

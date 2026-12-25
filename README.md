@@ -21,7 +21,7 @@ The home page is built round one idea. A record is notes with edges between them
 
 Either way you get a stitched record you can walk back and replay. A side effect is an audit trail for security monitoring. Default stitching can still have gaps, and record formats and capture limits differ by library.
 
-The last shot of the film draws this as a solar system. Every planet is a library, and the rings carry the two categories.
+The top of the home page ends with a solar system: the flowchart pattern is the middle, and six of the libraries go around it. `pictures/planets.ts` draws what stands on each planet. The last shot of the film draws all of them, and there the rings carry the two categories.
 
 ## Libraries
 
