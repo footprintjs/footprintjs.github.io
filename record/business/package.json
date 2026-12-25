@@ -8,6 +8,8 @@
   },
   "dependencies": {
     "footprint-blueprint": "4.0.0",
+    "footprintjs": "15.0.0",
+    "foottrace": "3.3.1",
     "smallbusiness-footprint": "4.0.0"
   }
 }

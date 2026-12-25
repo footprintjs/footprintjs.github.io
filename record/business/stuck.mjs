@@ -1,8 +1,9 @@
 /* An order gets stuck, and the shop itself finds out why. The page of Smallbusiness shows only what this run gives back.
    Three libraries work together: footprintjs runs the order, foottrace walks back over its record, and Smallbusiness asks
-   the owner and acts once. The two carriers, the orders and the words for the owner belong to the shop, and are played here.
+   the owner, waits, and hands the shop one key for each case. The rest belongs to the shop, and is played here: the two
+   carriers, the orders, the rule that names the cause, the words for the owner, and the list that stops a second yes.
    Run it with `npm install && npm run record` in this folder. It writes stuck.json. */
-import { writeFileSync } from 'node:fs';
+import { readFileSync, writeFileSync } from 'node:fs';
 import { decide, flowChart, FlowChartExecutor } from 'footprintjs';
 import { controlDepRecorder } from 'footprintjs/trace';
 import { keysReadFromExecutionTree, sliceForKey, sliceToJSON } from 'foottrace';
@@ -42,6 +43,7 @@ const target = { tenant: 'shop', incident: 'incident-1', subject: 'order-1' };
 const isStuck = () => orders.get('order-1').status === 'stuck';
 // the finding comes from the way back: it leads to the step that asked for a price, and that step got none
 const noPrice = Object.values(back.nodes).some(({ stageId }) => stageId === 'price') && sharedState.prices === 0;
+// the shop's own list: what it did already, by the key that Smallbusiness hands it for each case
 const done = new Set();
 const ports = {
   inspect: async () => (isStuck() && noPrice ? 'no-price' : null),
@@ -71,8 +73,9 @@ for (const [what, incident] of [['says yes to another case', 'incident-2'], ['sa
   answers.push({ what, outcome: goesOn.getSnapshot().sharedState.outcome, order: orders.get('order-1').status, carrierAsked: carriers.second.asked - before });
 }
 
+const versionOf = (name) => JSON.parse(readFileSync(new URL(`./node_modules/${name}/package.json`, import.meta.url), 'utf8')).version;
 const record = {
-  madeBy: 'record/business/stuck.mjs', libraries: 'footprintjs 15.0.0, foottrace 3.3.1, smallbusiness-footprint 4.0.0',
+  madeBy: 'record/business/stuck.mjs', libraries: ['footprintjs', 'foottrace', 'smallbusiness-footprint'].map((name) => `${name} ${versionOf(name)}`).join(', '),
   ran, prices: sharedState.prices, status: sharedState.status,
   back, asked: { finding, action, says: words[finding], asks: words[action] }, beforeYes, answers, order: orders.get('order-1'), secondCarrierAsked: carriers.second.asked,
 };

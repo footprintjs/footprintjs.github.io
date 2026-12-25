@@ -113,12 +113,13 @@ function tell(until: number, start: number, comes: number): { readonly s: Scene;
   s.sign(above(second, 44), `$${(kept.order.price.cents / 100).toFixed(2)}`, yes + 1.6, ends, 'yes');
   s.sign(corner(go!), 'Sent', right, ends, 'yes');
   s.thing([0, 0], (follow) => `<g ${follow(flight(over(go!), above(second, 24), right + 0.2, 0.9))}>${PARCEL}</g>`);
-  for (const block of [order!, paid!, price!, go!]) block.found.push([right, ends + 0.2]);
+  // only this step: the others did not run again
+  go!.found.push([right, ends + 0.2]);
   s.sign(above(owner, 64), 'Yes!', again, again + 1.1);
   s.sign(above(owner, 64), 'Done already', again + 1.2, ends, 'yes');
 
   s.thing(owner, '<text class="who" y="17">You</text>', new Track({ o: 0 }).to(comes, 0.2, { o: 1 }));
-  s.thing(first, van(world, ['#e9edf3', '#8d98a8', '#b9c2cf'], ''), undefined, 'stands', 0);
-  s.thing(second, van(world, ['#ffd25e', '#c28d10', '#eeb52c'], ''), undefined, 'stands', 0);
+  s.thing(first, van(world, ['#e9edf3', '#8d98a8', '#b9c2cf']), undefined, 'stands', 0);
+  s.thing(second, van(world, ['#ffd25e', '#c28d10', '#eeb52c']), undefined, 'stands', 0);
   return { s, ends, asks: { why: back - 0.8, sees: tells, yes, again }, places: Object.fromEntries(Object.entries(blocks).map(([id, { at }]) => [id, at])), owner };
 }

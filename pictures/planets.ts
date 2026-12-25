@@ -106,9 +106,10 @@ const stories: Planet = (follow, from, to) => {
 /** A house from a plan, floor by floor, and the shop that is built with it: its moon. */
 const blueprint: Planet = (follow, from, to) => {
   const { blueprint: world, smallbusiness } = WORLDS;
-  const every = 3.4;
+  // each round begins with an empty plan and ends with the whole house, so that it stands after the last one
+  const every = 3;
   const floors = ([['#fff4ea', '#d3c0a8', '#efe0cb'], ['#7fe3f0', '#2a93a5', '#49bccd'], ['#ffd25e', '#c28d10', '#eeb52c']] as const).map(([top, left, right], i) => {
-    const lands = again(new Track({ o: 1 }), from, to, every, i ? [[2.9, 0.2, { o: 0, y: -14 }], [0.2 + i * 0.4, 0.35, { o: 1, y: 0 }]].sort((a, b) => (a[0] as number) - (b[0] as number)) as [number, number, Look][] : []);
+    const lands = again(new Track({ o: 1 }), from, to, every, i ? [[0, 0.2, { o: 0, y: -14 }], [0.2 + i * 0.4, 0.35, { o: 1, y: 0 }]] : []);
     const floor = block([-3, -3, PLATE + i * 10], 26, 26, 10, paint(world, top, left, right));
     return i ? `<g ${follow(lands)}>${floor}</g>` : floor;
   }).join('');

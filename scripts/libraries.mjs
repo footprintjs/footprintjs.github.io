@@ -79,6 +79,7 @@ const start = ({ name, run, needs, also }) => `      <section class="start" id="
             <p class="go"><a class="button main" id="share-agent" href="${`https://github.com/footprintjs/${name}`}#readme">Copy a note for your agent</a></p>
           </div>
           <div>
+            <p class="prints">Save it as <code>${run}.mjs</code>, and run <code>node ${run}.mjs</code>:</p>
             <pre class="code" tabindex="0"><code>${esc(read(`record/business/${run}.mjs`).trim())}</code></pre>
             <p class="prints">It prints:</p>
             <pre class="code out" tabindex="0"><code>${esc(read(`record/business/${run}.txt`).trim())}</code></pre>
@@ -90,7 +91,7 @@ const LIBRARIES = [
   {
     id: 'blueprint', name: 'footprint-blueprint', body: 'page/library/blueprint.html', told: planPicture,
     title: 'Blueprint: one plan, many kinds of customers',
-    description: 'A TypeScript library for apps that serve many kinds of customers. One plan says which parts each kind gets, what things are called there, and who may do what.',
+    description: 'A TypeScript library for apps that serve many kinds of customers. One plan says which parts each kind gets, what things are called there, and what can be done there.',
     words: [
       ['Write down the parts once.', 'People, visits, grades, fees. Each part says what it needs.'],
       ['Say who gets what.', 'A school gets grades. A dance studio and a clinic get fees.'],
@@ -106,7 +107,7 @@ const LIBRARIES = [
   {
     id: 'smallbusiness', name: 'smallbusiness-footprint', body: 'page/library/smallbusiness.html', told: filmPicture,
     title: 'Smallbusiness: your shop explains itself',
-    description: 'A TypeScript library for small shops: orders, returns, refunds and stock. When an order gets stuck, the shop finds the step, asks the owner, and acts once.',
+    description: 'A TypeScript library for small shops: orders, returns, refunds and stock. A step can wait for the owner’s yes, and a payment without an answer stays “unknown” until the bank is asked.',
     words: [
       ['An order gets stuck.', 'Two orders go out. The third one does not, and you do not know why.'],
       ['The question goes round.', 'Support, level 2, a developer. It can take days, and the answer lies in a log.'],
@@ -114,7 +115,7 @@ const LIBRARIES = [
       ['It asks you, and acts once.', `“${stuck.asked.says} ${stuck.asked.asks}” A second yes changes nothing.`],
     ],
     seen: 'First, how it often goes: a shopkeeper opens a candle shop. Two orders are sent, the third is stuck. The shopkeeper calls support, and the question “Why?” goes from support to level 2 to a developer, while the calendar goes from day 1 to day 3. The answer lies in a dark wall of log lines. Then the lines go to their steps: Order, Paid, Delivery price, Can it go. The order runs over them, the first carrier sends no price, and it is stuck. The shopkeeper asks why. The steps behind it light up in green: Can it go, Delivery price with 0 prices, Order. Paid stays dark. The shop asks: ask the second carrier? The shopkeeper says yes, the second carrier sends a price of 6.90 dollars, and the order is sent. A second yes changes nothing: it is done already.',
-    more: `<details class="says"><summary>The walk back is a real run. See what came out.</summary><pre tabindex="0">${esc(found)}</pre><p>footprintjs runs the order, foottrace walks back, and Smallbusiness asks and acts once. The two carriers and the words for the owner are the shop’s own, played in memory. The first part, up to the log, is a drawn example. <a href="https://github.com/footprintjs/footprintjs.github.io/blob/main/record/business/stuck.mjs">The code of this run</a></p></details>`,
+    more: `<details class="says"><summary>The first part is drawn. The walk back is a real run: see what came out.</summary><pre tabindex="0">${esc(found)}</pre><p>footprintjs runs the order, and foottrace walks back. Smallbusiness asks the owner, waits, and hands the shop one key for each case. The rest is the shop’s own, played in memory here: the two carriers, the rule that names the cause, the words for the owner, and the list of keys that stops a second yes. The first part, the log included, is a drawn example. <a href="https://github.com/footprintjs/footprintjs.github.io/blob/main/record/business/stuck.mjs">The code of this run</a></p></details>`,
     slots: {
       told: happened, toldToPay: times(shop.bank.toldToPay), words,
       refund: second({

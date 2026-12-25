@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Blueprint: one plan, many kinds of customers</title>
-    <meta name="description" content="A TypeScript library for apps that serve many kinds of customers. One plan says which parts each kind gets, what things are called there, and who may do what." />
+    <meta name="description" content="A TypeScript library for apps that serve many kinds of customers. One plan says which parts each kind gets, what things are called there, and what can be done there." />
     <link rel="icon" type="image/svg+xml" href="/assets/logo.svg" />
     <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="/assets/favicon-180x180.png" />
@@ -16,7 +16,7 @@
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="footprintjs" />
     <meta property="og:title" content="Blueprint: one plan, many kinds of customers" />
-    <meta property="og:description" content="A TypeScript library for apps that serve many kinds of customers. One plan says which parts each kind gets, what things are called there, and who may do what." />
+    <meta property="og:description" content="A TypeScript library for apps that serve many kinds of customers. One plan says which parts each kind gets, what things are called there, and what can be done there." />
     <meta property="og:url" content="https://footprintjs.github.io/footprint-blueprint/" />
     <meta property="og:image" content="https://footprintjs.github.io/assets/og-blueprint.png" />
     <meta property="og:image:width" content="1200" />
@@ -29,7 +29,7 @@
     <link rel="stylesheet" href="/home.css" />
     <link rel="stylesheet" href="/library.css" />
     <script>try { var kept = localStorage.getItem('theme'); if (kept) document.documentElement.dataset.theme = kept; } catch (e) {}</script>
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Blueprint","applicationCategory":"DeveloperApplication","operatingSystem":"Cross-platform","url":"https://footprintjs.github.io/footprint-blueprint/","description":"One plan for an app with many kinds of customers. One plan says which parts each kind of customer gets, what things are called there, and who may do what.","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"creator":{"@id":"https://sanjay1909.github.io/#person"},"sameAs":["https://github.com/footprintjs/footprint-blueprint","https://www.npmjs.com/package/footprint-blueprint"]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Blueprint","applicationCategory":"DeveloperApplication","operatingSystem":"Cross-platform","url":"https://footprintjs.github.io/footprint-blueprint/","description":"One plan for an app with many kinds of customers. One plan says which parts each kind of customer gets, what things are called there, and what can be done there.","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"creator":{"@id":"https://sanjay1909.github.io/#person"},"sameAs":["https://github.com/footprintjs/footprint-blueprint","https://www.npmjs.com/package/footprint-blueprint"]}</script>
   </head>
   <body style="--near:#11699a;--far:#052436;--top:#2f8dbd;--left:#0c4869;--right:#17648c;--edge:#b5e4ff">
     <a class="skip" href="#start">Skip to the start</a>
@@ -127,6 +127,7 @@ Clinic        parts: people, visits, fees     a visit is a “Visit”
             <p class="go"><a class="button main" id="share-agent" href="https://github.com/footprintjs/footprint-blueprint#readme">Copy a note for your agent</a></p>
           </div>
           <div>
+            <p class="prints">Save it as <code>start-plan.mjs</code>, and run <code>node start-plan.mjs</code>:</p>
             <pre class="code" tabindex="0"><code>import * as blueprint from 'footprint-blueprint/features';
 
 const visits = blueprint.defineModule({

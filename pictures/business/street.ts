@@ -18,7 +18,7 @@ export function shop(world: World, { name, board, roof, goods }: Front = YOURS):
 }
 
 /** A van that looks to the lower left. Its [0, 0] is its middle on the floor. */
-export function van(world: World, [top, left, right]: readonly [string, string, string], name: string): string {
+export function van(world: World, [top, left, right]: readonly [string, string, string]): string {
   const [w, d] = [34, 46];
   const wheel = (x: number) => `<circle cx="${x}" cy="-1" r="6.5" fill="#1d2430"/><circle cx="${x}" cy="-1" r="2.6" fill="#aeb8c8"/>`;
   return '<ellipse cx="-5" cy="4" rx="47" ry="22" fill="#000" fill-opacity=".22"/>'
@@ -26,7 +26,6 @@ export function van(world: World, [top, left, right]: readonly [string, string, 
     + box([0, 21, 5], { w, d: 20, h: 21 }, painted(world, [top, left, right, '#fff']))
     + leftSide([0, 21, 5], w, 20, '<rect x="4" y="-19" width="26" height="9" rx="2" fill="#bfe8f2"/><circle cx="6" cy="-4" r="2" fill="#ffe08a"/><circle cx="28" cy="-4" r="2" fill="#ffe08a"/>')
     + rightSide([0, 21, 5], w, 20, '<rect x="3" y="-18" width="11" height="8" rx="1.500" fill="#d6f3f9"/>')
-    + rightSide([0, -12, 5], w, d, `<text class="board" x="23" y="-14">${name}</text>`)
     + rightSide([0, 0, 0], w, 62, `${wheel(12)}${wheel(50)}`);
 }
 

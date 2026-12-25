@@ -113,5 +113,5 @@ function tell(until: number): { readonly s: Scene; readonly ends: number; readon
   for (const [at, name] of [[stands, 'You'], [asks, 'Customer']] as const) s.thing(at, `<text class="who" y="17">${name}</text>`);
   s.thing(stands, (follow) => `<g transform="scale(1.15)">${inApron(follow(arm([agrees, agrees + 1.5], [again, again + 1.4])))}</g>`, undefined, 'stands', 6);
   s.thing(asks, (follow) => person({ ...CUSTOMER, arm: follow(arm([wants, wants + 1.8], [tries, tries + 1.4])) }), undefined, 'stands', 6);
-  return { s, ends, turns: [0, waits, sends, again] };
+  return { s, ends, turns: [0, tries - 0.2, pays - 0.2, again] };
 }
