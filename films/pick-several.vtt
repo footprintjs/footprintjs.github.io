@@ -1,0 +1,52 @@
+WEBVTT
+
+00:00:00.761 --> 00:00:03.168
+Someone asks: why did we insure this parcel?
+
+00:00:03.761 --> 00:00:06.328
+There were three rules, and no note about any of them.
+
+00:00:07.731 --> 00:00:11.297
+In footprintjs, one step can pick several ways.
+
+00:00:12.111 --> 00:00:14.977
+It asks every rule, and takes each way that matches.
+
+00:00:16.244 --> 00:00:16.966
+Is it a gift?
+
+00:00:17.502 --> 00:00:18.746
+Yes, so wrap it.
+
+00:00:19.423 --> 00:00:20.325
+Is it worth a lot?
+
+00:00:20.841 --> 00:00:22.404
+Yes, so insure it.
+
+00:00:23.283 --> 00:00:24.386
+Must it stay cold?
+
+00:00:24.884 --> 00:00:25.097
+No.
+
+00:00:26.151 --> 00:00:29.578
+So two ways are taken: the gift wrap, and the insurance.
+
+00:00:31.662 --> 00:00:32.526
+Here is the code.
+
+00:00:33.021 --> 00:00:35.187
+Three rules, and each one names its way.
+
+00:00:36.331 --> 00:00:38.556
+The recorder keeps the rules, and what they saw.
+
+00:00:39.290 --> 00:00:42.658
+The value was nine hundred, and that is more than five hundred.
+
+00:00:44.882 --> 00:00:46.208
+That is pick several.
+
+00:00:46.721 --> 00:00:49.306
+Every rule that matches gets its way, and you can read why.

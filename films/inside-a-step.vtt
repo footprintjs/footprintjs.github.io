@@ -1,0 +1,43 @@
+WEBVTT
+
+00:00:00.721 --> 00:00:02.928
+A new library often means a new language.
+
+00:00:03.502 --> 00:00:04.707
+How do I read a value?
+
+00:00:05.222 --> 00:00:06.245
+How do I write one?
+
+00:00:07.811 --> 00:00:11.197
+In footprintjs, the state is an object, as you know it.
+
+00:00:12.011 --> 00:00:14.036
+You write to it, and you read from it.
+
+00:00:15.741 --> 00:00:17.587
+A cup and a book go into the list.
+
+00:00:18.221 --> 00:00:21.468
+The next step adds a card, deletes the note, and counts.
+
+00:00:22.023 --> 00:00:22.642
+Three things.
+
+00:00:25.033 --> 00:00:25.935
+Here is the code.
+
+00:00:26.531 --> 00:00:28.717
+For the rest there are a few helpers.
+
+00:00:29.412 --> 00:00:30.877
+They all begin with a dollar sign.
+
+00:00:32.320 --> 00:00:36.327
+And every write is in the record, without one line of logging in your steps.
+
+00:00:38.392 --> 00:00:40.036
+That is what you do inside a step.
+
+00:00:40.691 --> 00:00:43.098
+You write plain code, and the record comes with it.

@@ -1,0 +1,40 @@
+WEBVTT
+
+00:00:00.721 --> 00:00:03.167
+A basket can have three things in it, or thirty.
+
+00:00:03.961 --> 00:00:06.867
+How do you draw that as a flow, when you do not know the number?
+
+00:00:08.451 --> 00:00:10.777
+In footprintjs, you draw one branch.
+
+00:00:11.411 --> 00:00:13.957
+When it runs, every item gets a branch of its own.
+
+00:00:15.101 --> 00:00:17.087
+A cup, a book, and a lamp.
+
+00:00:17.721 --> 00:00:19.647
+All three are packed at the same time.
+
+00:00:20.321 --> 00:00:22.506
+And the labels come back in the order of the basket.
+
+00:00:24.733 --> 00:00:25.635
+Here is the code.
+
+00:00:26.230 --> 00:00:31.338
+The items, the branch for one item, and a limit, so that it cannot grow without end.
+
+00:00:32.521 --> 00:00:34.607
+Every branch has its own place in the record.
+
+00:00:35.281 --> 00:00:37.747
+The book was ready first, and it still has number two.
+
+00:00:40.173 --> 00:00:41.257
+That is one for each.
+
+00:00:41.731 --> 00:00:44.177
+You draw it once, and it runs for every item.

@@ -1,0 +1,43 @@
+WEBVTT
+
+00:00:00.662 --> 00:00:01.967
+This order takes too long.
+
+00:00:02.501 --> 00:00:05.427
+It checks the stock, then the card, then the address.
+
+00:00:06.243 --> 00:00:07.425
+One after the other.
+
+00:00:09.111 --> 00:00:11.017
+But these checks do not need each other.
+
+00:00:11.651 --> 00:00:15.497
+In footprintjs, you put them in one list, and they start together.
+
+00:00:17.102 --> 00:00:18.307
+The stock is ready first.
+
+00:00:18.822 --> 00:00:19.986
+Then the address.
+
+00:00:20.642 --> 00:00:22.026
+The card takes the longest.
+
+00:00:22.681 --> 00:00:24.647
+The next step waits for the last of them.
+
+00:00:26.553 --> 00:00:27.455
+Here is the code.
+
+00:00:28.112 --> 00:00:29.817
+One list, with three steps in it.
+
+00:00:31.320 --> 00:00:34.887
+The recorder keeps that they started together, and what each of them wrote.
+
+00:00:37.633 --> 00:00:38.757
+That is many at once.
+
+00:00:39.271 --> 00:00:42.239
+They start together, and you only wait for the slowest one.

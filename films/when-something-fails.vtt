@@ -1,0 +1,43 @@
+WEBVTT
+
+00:00:00.722 --> 00:00:01.987
+Something failed last night.
+
+00:00:02.522 --> 00:00:03.605
+The log has an error.
+
+00:00:04.321 --> 00:00:07.327
+But it does not say which step it was, or what happened before.
+
+00:00:08.611 --> 00:00:12.098
+In footprintjs, a step can fail, and the record is still there.
+
+00:00:13.303 --> 00:00:14.226
+The mail fails.
+
+00:00:14.781 --> 00:00:17.287
+Here, that is allowed, and the flow goes on.
+
+00:00:17.942 --> 00:00:18.984
+Then the bank says no.
+
+00:00:19.661 --> 00:00:20.787
+And that ends the run.
+
+00:00:22.773 --> 00:00:23.675
+Here is the code.
+
+00:00:24.311 --> 00:00:26.337
+One line keeps an error, and goes on.
+
+00:00:27.072 --> 00:00:28.796
+Any other error ends the run.
+
+00:00:30.660 --> 00:00:35.148
+Afterwards, you know the error, the step it came from, and what was written before it.
+
+00:00:37.532 --> 00:00:38.955
+That is when something fails.
+
+00:00:39.671 --> 00:00:41.316
+You do not have to guess what happened.

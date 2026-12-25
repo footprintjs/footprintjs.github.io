@@ -88,7 +88,7 @@ test('the words claim no saving and use none of our inner words', () => {
 });
 
 test('each film has its first picture and its subtitles, and is small enough for a phone', () => {
-  const files = readdirSync(root + 'films').filter((file) => file !== 'README.md');
+  const files = readdirSync(root + 'films').filter((file) => file !== 'README.md' && !file.startsWith('.'));
   const names = [...new Set(files.map((file) => file.split('.')[0]))];
   assert.deepEqual(files.sort(), names.flatMap((name) => ['jpg', 'mp4', 'vtt'].map((kind) => `${name}.${kind}`)).sort());
   for (const name of names) {
