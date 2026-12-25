@@ -107,7 +107,7 @@ const LIBRARIES = [
   {
     id: 'smallbusiness', name: 'smallbusiness-footprint', body: 'page/library/smallbusiness.html', told: filmPicture,
     title: 'Smallbusiness: your shop explains itself',
-    description: 'A TypeScript library for small shops: orders, returns, refunds and stock. A step can wait for the owner’s yes, and a payment without an answer stays “unknown” until the bank is asked.',
+    description: 'A TypeScript library for small shops: orders, returns, refunds and stock. A step can wait for the owner’s yes, and a refund without an answer stays “unknown” until the bank confirms it.',
     words: [
       ['An order gets stuck.', 'Two orders go out. The third one does not, and you do not know why.'],
       ['The question goes round.', 'Support, level 2, a developer. It can take days, and the answer lies in a log.'],
