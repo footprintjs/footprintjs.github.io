@@ -1,7 +1,7 @@
 /* What must stay true of the finished page. Run it with:  npm test */
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
-import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 
@@ -84,5 +84,15 @@ test('the words claim no saving and use none of our inner words', () => {
   for (const text of [words(html), read('llms.txt'), ...LIBRARIES.map((page) => words(read(page)))]) {
     assert.doesNotMatch(text, /north star|stitch/i);
     assert.doesNotMatch(text, /\b(\d+ ?%|\d+x) (less|fewer|cheaper|faster)|saves (tokens|time|money)(?! *[,o])/i);
+  }
+});
+
+test('each film has its first picture and its subtitles, and is small enough for a phone', () => {
+  const files = readdirSync(root + 'films').filter((file) => file !== 'README.md');
+  const names = [...new Set(files.map((file) => file.split('.')[0]))];
+  assert.deepEqual(files.sort(), names.flatMap((name) => ['jpg', 'mp4', 'vtt'].map((kind) => `${name}.${kind}`)).sort());
+  for (const name of names) {
+    assert.ok(statSync(`${root}films/${name}.mp4`).size < 5e6, `${name}.mp4 is more than 5 MB`);
+    assert.match(read(`films/${name}.vtt`), /^WEBVTT\n\n\d\d:/, `${name}.vtt`);
   }
 });

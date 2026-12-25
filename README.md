@@ -47,6 +47,7 @@ These are different libraries, with different dependencies and maturity. They do
 | `pictures/` | The moving pictures, drawn from code. `kit/` comes from the site of footprintjs (`docs-site/src/motion`) with two additions: a green face for a step that was found, and a walk that can end early. |
 | `record/` | The run at the top of the page. `cd record && npm install && npm run record` runs it again and writes `refund.json`. |
 | `record/business/` | The runs on the pages of Blueprint and Smallbusiness, and their first lines of code, with the packages from npm. `cd record/business && npm install && npm run record` runs them again. |
+| `films/` | The films about one feature each, for the pages of footprintjs. `films/README.md` tells how to add one. |
 | `scripts/` | The build. |
 | `story/` | The film. `film.js` draws on one canvas; `draw(t, clock)` only depends on the moment, so scrolling is scrubbing. `views.js` renders the list and owns the view switch. `FootprintFilm.seek(t)` in the console jumps to any frame. |
 

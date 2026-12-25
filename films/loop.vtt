@@ -1,0 +1,58 @@
+WEBVTT
+
+00:00:00.640 --> 00:00:03.508
+Someone asks: why did this answer take three tries?
+
+00:00:04.122 --> 00:00:05.446
+A plain loop does not tell.
+
+00:00:06.122 --> 00:00:07.447
+It ran, and it ended.
+
+00:00:08.791 --> 00:00:12.178
+In footprintjs, a loop is a way in the flow.
+
+00:00:12.832 --> 00:00:14.276
+Write a draft, and check it.
+
+00:00:14.934 --> 00:00:15.735
+Not good enough?
+
+00:00:16.332 --> 00:00:17.474
+Then round again.
+
+00:00:18.721 --> 00:00:20.406
+The first draft gets a four.
+
+00:00:21.101 --> 00:00:23.107
+That is not good enough, so it goes back.
+
+00:00:24.272 --> 00:00:25.535
+The next one gets a seven.
+
+00:00:26.252 --> 00:00:27.556
+Better, but not yet.
+
+00:00:28.682 --> 00:00:30.267
+The third one gets a nine.
+
+00:00:30.901 --> 00:00:32.748
+That is good enough, so it stops.
+
+00:00:34.412 --> 00:00:35.315
+Here is the code.
+
+00:00:36.052 --> 00:00:38.597
+One line ends the loop, and one line goes back.
+
+00:00:39.721 --> 00:00:42.007
+Every round has its own place in the record.
+
+00:00:42.701 --> 00:00:45.007
+So you see each score, and where it stopped.
+
+00:00:46.612 --> 00:00:47.315
+That is a loop.
+
+00:00:47.810 --> 00:00:51.097
+It goes round until it is good enough, and you can see every round.
