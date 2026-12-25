@@ -2,14 +2,17 @@
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { planPicture } from '../pictures/business/plan.ts';
 import { shopPicture } from '../pictures/business/shop.ts';
+import { shops, shopsPicture } from '../pictures/business/shops.ts';
+import { stuckPicture } from '../pictures/business/stuck.ts';
 import { colours, Sheet } from '../pictures/kit/frames.ts';
 import { appOf, esc, SITE } from './facts.mjs';
-import { figure } from './figure.mjs';
+import { drawnAs, figure, frames } from './figure.mjs';
 
 const at = (path) => new URL('../' + path, import.meta.url);
 const read = (path) => readFileSync(at(path), 'utf8');
 const plan = JSON.parse(read('record/business/plan.json'));
 const shop = JSON.parse(read('record/business/shop.json'));
+const stuck = JSON.parse(read('record/business/stuck.json'));
 const times = (n) => `${n} ${n === 1 ? 'time' : 'times'}`;
 
 /** One line of a list of what happened: who, what, how it ended, and the word that the library has for it. */
@@ -38,6 +41,31 @@ const happened = told(shop.told.map(({ who, what, state, refused, toldTheBankToP
   'owner pays back, and the bank does not answer': { who: 'Owner', what: 'presses “pay back”, and no answer comes.', ends: 'Unknown', kind: 'waits' },
   'owner presses pay back again': { who: 'Owner', what: 'presses “pay back” again.', ends: 'Refunded', kind: 'good' },
 });
+
+/** A second picture, further down on a page, with its own story. */
+const second = ({ draws, words, seen, more }) => {
+  const { picture, still, turns } = draws();
+  const sheet = new Sheet(picture, still);
+  return figure({ sheet, picture, drawn: picture.at(still), turns, words, seen, more });
+};
+/** A small picture without a story of its own. */
+const small = ({ draws, seen }) => {
+  const { picture, still } = draws();
+  const sheet = new Sheet(picture, still);
+  return `<div class="shops" data-picture style="${colours(picture)}"><div class="picture">${drawnAs(picture.at(still), picture, seen)}</div>${frames(sheet)}</div>`;
+};
+const NAMES = { product: 'What it sells', color: 'What it comes in', customer: 'Who buys', shipping: 'How it gets there' };
+const words = `<table class="own"><thead><tr><td></td>${shops.map(({ name }) => `<th scope="col">${esc(name)}</th>`).join('')}</tr></thead><tbody>${Object.entries(NAMES).map(([term, name]) => `<tr><th scope="row">${name}</th>${shops.map(({ says }) => `<td>${esc(says[term])}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+
+const [other, yes, again] = stuck.answers;
+const found = [
+  `order-1           ${stuck.status}`,
+  `the way back      ${Object.values(stuck.back.nodes).map(({ stageName }) => stageName).join(' ← ')}`,
+  `the finding       ${stuck.asked.finding}`,
+  `the shop asks     ${stuck.asked.says} ${stuck.asked.asks}`,
+  '',
+  ...[['a yes for another case', other], ['your yes', yes], ['the same yes again', again]].map(([what, { outcome, order, carrierAsked }]) => `${what.padEnd(23)} ${outcome.padEnd(17)} order: ${order.padEnd(6)} second carrier asked: ${carrierAsked}`),
+].join('\n');
 
 const parts = plan.first.map(({ name, gets, saysVisit }, i) => `${name.padEnd(13)} parts: ${gets.join(', ').padEnd(24)} a visit is a “${saysVisit}”\n${''.padEnd(13)} after the change: ${plan.changed[i].gets.join(', ')}`).join('\n');
 
@@ -76,23 +104,38 @@ const LIBRARIES = [
     note: 'Blueprint (npm: footprint-blueprint) is an open-source TypeScript library for apps that serve many kinds of customers. Modules and profiles are defined once. From them it derives the enabled modules, the words, the roles, the first data and the actions that each customer may use.',
   },
   {
-    id: 'smallbusiness', name: 'smallbusiness-footprint', body: 'page/library/smallbusiness.html', told: shopPicture,
-    title: 'Smallbusiness: the shop runs, the owner says yes',
-    description: 'A TypeScript library with orders, returns, refunds and stock for small shops. A refund waits for the owner, and a payment without an answer stays unknown.',
+    id: 'smallbusiness', name: 'smallbusiness-footprint', body: 'page/library/smallbusiness.html', told: stuckPicture,
+    title: 'Smallbusiness: your shop explains itself',
+    description: 'A TypeScript library for small shops: orders, returns, refunds and stock. When an order gets stuck, the shop finds the step, asks the owner, and acts once.',
     words: [
-      ['The rules come first.', `${shop.order.daysSinceDelivery} days since it was delivered. This shop allows ${shop.policy.returnWindowDays}. Now it waits.`],
-      ['Only the owner can say yes.', 'The customer tries, and is refused.'],
-      ['The bank does not answer.', 'So the refund is “unknown”. The shop does not guess.'],
-      ['Press again: it asks first.', 'The bank has paid already. It was told to pay once.'],
+      ['An order gets stuck.', 'The carrier sends no price, so the order cannot go.'],
+      ['The shop walks back.', 'From “stuck” to the cause. “Paid” had nothing to do with it.'],
+      ['It asks you.', `“${stuck.asked.says} ${stuck.asked.asks}”`],
+      ['Your yes counts once.', 'The order goes. A second tap does nothing more.'],
     ],
-    seen: `A customer asks to send a dress back. The rules say yes, because ${shop.order.daysSinceDelivery} of ${shop.policy.returnWindowDays} days are over, and the shop waits for the owner. The customer tries to say yes and is refused. The owner says yes, and the dress comes back. The money goes to the bank, but no answer comes, so the refund is unknown. The owner presses pay back again. The shop asks the bank, and the bank has paid already.`,
-    more: '<details class="says"><summary>This is a real run. How was it made?</summary><p>The steps, the refusals and the word “unknown” come from Smallbusiness 4.0.0. The storage and the bank are small stand-ins in memory, and this bank loses its first answer on purpose. <a href="https://github.com/footprintjs/footprintjs.github.io/blob/main/record/business/shop.mjs">The code of this run</a></p></details>',
-    slots: { told: happened, toldToPay: times(shop.bank.toldToPay) },
+    seen: 'A small shop with candles in the window, its owner, and two delivery vans. An order goes over the steps Order, Paid, Delivery price and Can it go. The first carrier sends no price, so the order is stuck. The owner asks why. The steps behind it light up in green: Can it go, Delivery price with 0 prices, Order. Paid stays dark. The shop asks the owner: ask the second carrier? The owner says yes, the second carrier sends a price of 6.90 dollars, and the order is sent. A second yes changes nothing: it is done already.',
+    more: `<details class="says"><summary>This is a real run. See what came out.</summary><pre tabindex="0">${esc(found)}</pre><p>footprintjs runs the order, foottrace walks back, and Smallbusiness asks and acts once. The two carriers and the words for the owner are the shop’s own, played in memory. <a href="https://github.com/footprintjs/footprintjs.github.io/blob/main/record/business/stuck.mjs">The code of this run</a></p></details>`,
+    slots: {
+      told: happened, toldToPay: times(shop.bank.toldToPay), words,
+      refund: second({
+        draws: shopPicture,
+        words: [
+          ['The rules come first.', `${shop.order.daysSinceDelivery} days since it was delivered. This shop allows ${shop.policy.returnWindowDays}. Now it waits.`],
+          ['Only the owner can say yes.', 'The customer tries, and is refused.'],
+          ['The bank does not answer.', 'So the refund is “unknown”. The shop does not guess.'],
+          ['Press again: it asks first.', 'The bank has paid already. It was told to pay once.'],
+        ],
+        seen: `A customer asks to send a dress back. The rules say yes, because ${shop.order.daysSinceDelivery} of ${shop.policy.returnWindowDays} days are over, and the shop waits for the owner. The customer tries to say yes and is refused. The owner says yes, and the dress comes back. The money goes to the bank, but no answer comes, so the refund is unknown. The owner presses pay back again. The shop asks the bank, and the bank has paid already.`,
+        more: '<details class="says"><summary>This is a real run too. How was it made?</summary><p>The steps, the refusals and the word “unknown” come from Smallbusiness 4.0.0. The storage and the bank are small stand-ins in memory, and this bank loses its first answer on purpose. <a href="https://github.com/footprintjs/footprintjs.github.io/blob/main/record/business/shop.mjs">The code of this run</a></p></details>',
+      }),
+      shops: small({ draws: shopsPicture, seen: 'Two small shops side by side. A shop for children’s clothes with its owner in an apron, and a chocolate shop with a palm tree and its owner in an abaya and a hijab. Each says its own word for the same thing: outfit and treat, color and flavor, parent and customer, shipping and delivery.' }),
+    },
     start: { run: 'start-shop', also: 'footprint-blueprint', needs: 'Play a payment that gets no answer, on your own computer. It needs Node 24, from 24.15 on. Version 4.0.0 is built on footprintjs 15.' },
     note: 'Smallbusiness (npm: smallbusiness-footprint) is an open-source TypeScript library with commerce workflows for small shops: orders, payments, stock, campaigns, cancellations, returns and refunds. It is built on footprint-blueprint. The app brings its own storage, payment provider and login.',
   },
 ];
 if (plan.first.length !== 3 || shop.bank.toldToPay !== 1 || shop.bank.paidOut !== shop.order.price) throw new Error('The words of the pages no longer say what the runs did.');
+if (stuck.answers.map(({ outcome }) => outcome).join() !== 'invalid-decision,applied,already-applied') throw new Error('The owner’s answers no longer end as the page says.');
 
 export function writeLibraries({ data, shared, logo }) {
   const shell = read('page/library/shell.html');

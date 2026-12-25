@@ -3,11 +3,13 @@
  * not answer, and a second press asks the bank before it pays. What happens and in which order comes from ../../record/business.
  */
 import { readFileSync } from 'node:fs';
-import { Scene, seen, stay, type At, type Block } from '../kit/iso.ts';
-import { CUSTOMER, OWNER, person } from '../kit/person.ts';
+import { Scene, stay, type At, type Block } from '../kit/iso.ts';
+import { CUSTOMER, person } from '../kit/person.ts';
 import { Track } from '../kit/track.ts';
 import { WORLDS } from '../worlds.ts';
+import { inApron } from './keepers.ts';
 import { box, leftSide, painted, rightSide } from './parts.ts';
+import { flight, shop } from './street.ts';
 import type { Told } from './plan.ts';
 
 interface Step { readonly who: string; readonly state?: string; readonly refused?: { readonly code: string }; readonly toldTheBankToPay: number; readonly askedTheBank: number }
@@ -17,19 +19,7 @@ const kept = JSON.parse(readFileSync(new URL('../../record/business/shop.json', 
 const HAPPENED = 'customer REQUESTED,customer AFTERSALES_UNAUTHORIZED,owner AFTERSALES_INELIGIBLE,owner APPROVED,owner RETURN_RECEIVED,owner REFUND_UNKNOWN,owner REFUNDED';
 
 const world = WORLDS.smallbusiness;
-const WALL = painted(world, ['#fff8ea', '#d9c6a5', '#f3e5c8', '#fff']);
 const STONE = painted(world, ['#eef3fb', '#aab9cf', '#d3deed', '#fff']);
-
-/** The shop: a door, two windows, a striped sun roof, and its name. */
-function shop(): string {
-  const [w, d, h] = [96, 74, 44];
-  const stripes = (wide: number) => Array.from({ length: Math.round(wide / 12) }, (_, i) => `<path d="M${i * 12} -36h12v13q-6 5 -12 0Z" fill="${i % 2 ? '#fff' : '#e2574c'}"/>`).join('');
-  return box([0, 0], { w, d, h }, WALL)
-    + leftSide([0, 0], w, d, `<rect x="10" y="-26" width="44" height="17" rx="2" fill="#bfe8f2"/><path d="M64 0V-24Q64 -27 67 -27H81Q84 -27 84 -24V0Z" fill="#7a4a2c"/><circle cx="80" cy="-12" r="1.6" fill="#ffc83a"/>${stripes(96)}`)
-    + rightSide([0, 0], w, d, `<rect x="16" y="-26" width="42" height="17" rx="2" fill="#d6f3f9"/>${stripes(72)}`)
-    + box([0, d / 2 - 6, h], { w: 78, d: 6, h: 17 }, painted(world, ['#2f7a3b', '#1f5429', '#34783c', '#c9f5c4']))
-    + leftSide([0, d / 2 - 6, h], 78, 6, '<text class="board" x="39" y="-4.500">YOUR SHOP</text>');
-}
 
 /** The bank: steps, columns and a roof. */
 function bank(): string {
@@ -41,14 +31,6 @@ function bank(): string {
     + box([0, 0, 6 + h], { w: 100, d: 80, h: 15 }, STONE)
     + leftSide([0, 0, 6 + h], 100, 80, '<text class="board dark" x="50" y="-3.500">BANK</text>');
 }
-
-/** A small thing that goes from one place to another in a bow, and is gone there. */
-const flight = (a: At, b: At, at: number, long: number, { part = 1, goes = 0.15 }: { part?: number; goes?: number } = {}): Track => {
-  const [[ax, ay], [bx, by]] = [seen(a), seen(b)];
-  const [x, y] = [ax + (bx - ax) * part, ay + (by - ay) * part];
-  const half = (long - 0.2) / 2;
-  return new Track({ o: 0, x: ax, y: ay, s: 0.6 }).to(at, 0.2, { o: 1, s: 1 }).to(at + 0.2, half, { x: (ax + x) / 2, y: Math.min(ay, y) - 18 }, 'out').to(at + 0.2 + half, half, { x, y }, 'in').to(at + long, goes, { o: 0, s: 0.7 });
-};
 
 /** The footprints stay until the end, and only the whole story tells when that is. So it is told twice. */
 export function shopPicture(): Told {
@@ -70,7 +52,7 @@ function tell(until: number): { readonly s: Scene; readonly ends: number; readon
   const back = s.block(spots.back!, 'Dress is back', { ...size, back: 17 });
   const pay = s.block(spots.pay!, 'Pay back', { ...size, back: -15 });
   const [store, vault]: [At, At] = [[-112, 4], [10, -118]];
-  s.thing(store, shop(), undefined, 'stands', 0);
+  s.thing(store, shop(world), undefined, 'stands', 0);
   s.thing(vault, bank(), undefined, 'stands', 0);
   s.room(store, { w: 96, d: 74, h: 66 });
   s.room(vault, { w: 100, d: 80, h: 61 });
@@ -93,7 +75,7 @@ function tell(until: number): { readonly s: Scene; readonly ends: number; readon
   s.sign(above(asks), 'I say yes!', tries, tries + 1.5);
   s.sign(above(asks), 'Not yours to say', tries + 1.6, tries + 3, 'no');
   const agrees = tries + 2.9;
-  s.sign(above(stands), 'Yes', agrees, agrees + 1.6, 'yes');
+  s.sign(above(stands, 60), 'Yes', agrees, agrees + 1.6, 'yes');
   const on = s.walk([rules, stay(yes, 0.5)], agrees + 0.3, { speed: 150, until });
 
   // the dress comes back, the money goes, and the answer gets lost
@@ -116,7 +98,7 @@ function tell(until: number): { readonly s: Scene; readonly ends: number; readon
   // the second press asks before it pays
   const again = lost + 3;
   const money2 = again + 0.8;
-  s.sign(above(stands), 'Pay back!', again, again + 1.5);
+  s.sign(above(stands, 60), 'Pay back!', again, again + 1.5);
   s.thing([0, 0], (follow) => `<g ${follow(flight([pay.at[0], pay.at[1], pay.top + 12], door, money2, 0.9))}><circle r="12" fill="#ffc83a"/><text class="coin" y="5">?</text></g>`);
   const ends = money2 + 5;
   s.sign(above(vault, 64), `Paid already, ${money}`, money2 + 1, ends, 'yes');
@@ -129,7 +111,7 @@ function tell(until: number): { readonly s: Scene; readonly ends: number; readon
   // the arm of each goes up when they speak
   const arm = (...times: readonly (readonly [number, number])[]) => { const track = new Track({ r: 0 }); for (const [from, to] of times) track.to(from, 0.3, { r: -120 }, 'back').to(to, 0.3, { r: 0 }); return track; };
   for (const [at, name] of [[stands, 'You'], [asks, 'Customer']] as const) s.thing(at, `<text class="who" y="17">${name}</text>`);
-  s.thing(stands, (follow) => person({ ...OWNER, arm: follow(arm([agrees, agrees + 1.5], [again, again + 1.4])) }), undefined, 'stands', 6);
+  s.thing(stands, (follow) => `<g transform="scale(1.15)">${inApron(follow(arm([agrees, agrees + 1.5], [again, again + 1.4])))}</g>`, undefined, 'stands', 6);
   s.thing(asks, (follow) => person({ ...CUSTOMER, arm: follow(arm([wants, wants + 1.8], [tries, tries + 1.4])) }), undefined, 'stands', 6);
   return { s, ends, turns: [0, waits, sends, again] };
 }

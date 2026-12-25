@@ -55,7 +55,7 @@ test('no id is used twice', () => {
 });
 
 test('the pages of Blueprint and Smallbusiness tell what was recorded', () => {
-  const [plan, shop] = ['plan', 'shop'].map((name) => JSON.parse(read(`record/business/${name}.json`)));
+  const [plan, shop, stuck, kinds] = ['plan', 'shop', 'stuck', 'words'].map((name) => JSON.parse(read(`record/business/${name}.json`)));
   const [blueprint, business] = LIBRARIES.map((page) => words(read(page)));
   for (const { saysVisit, name } of plan.first) for (const word of [name, saysVisit]) assert.ok(blueprint.includes(word), word);
   for (const { status, errorCode } of plan.asked) assert.ok(blueprint.includes(errorCode ?? status), errorCode ?? status);
@@ -64,6 +64,13 @@ test('the pages of Blueprint and Smallbusiness tell what was recorded', () => {
   assert.equal(shop.told.filter(({ what }) => /pay(s)? back/.test(what)).length, 3);
   assert.deepEqual([shop.bank.toldToPay, shop.bank.paidOut], [1, shop.order.price]);
   assert.ok(business.includes('The bank was told to pay: 1 time'));
+  // the way back leaves out what had nothing to do with it, and the yes of the owner counts once
+  assert.deepEqual(Object.values(stuck.back.nodes).map(({ stageId }) => stageId), ['stuck', 'can-go', 'price', 'order']);
+  assert.ok(stuck.ran.includes('paid'));
+  assert.equal(stuck.secondCarrierAsked, 1);
+  for (const { outcome } of stuck.answers) assert.ok(business.includes(outcome), outcome);
+  for (const text of [stuck.asked.says, stuck.asked.asks]) assert.ok(business.includes(text), text);
+  for (const { name, says } of kinds.shops) for (const word of [name, ...Object.values(says)]) assert.ok(business.includes(word), word);
 });
 
 test('the words claim no saving and use none of our inner words', () => {

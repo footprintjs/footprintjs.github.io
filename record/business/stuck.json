@@ -1,0 +1,114 @@
+{
+  "madeBy": "record/business/stuck.mjs",
+  "libraries": "footprintjs 15.0.0, foottrace 3.3.1, smallbusiness-footprint 4.0.0",
+  "ran": [
+    "order",
+    "paid",
+    "price",
+    "can-go",
+    "stuck"
+  ],
+  "prices": 0,
+  "status": "stuck",
+  "back": {
+    "key": "status",
+    "keysReadKind": "execution-tree",
+    "readsCoverage": {
+      "steps": 5,
+      "stepsWithReads": 3
+    },
+    "writerId": "stuck#4",
+    "nodes": {
+      "stuck#4": {
+        "stageId": "stuck",
+        "stageName": "Stuck",
+        "keysWritten": [
+          "status"
+        ],
+        "depth": 0
+      },
+      "can-go#3": {
+        "stageId": "can-go",
+        "stageName": "Can it go?",
+        "keysWritten": [],
+        "depth": 1
+      },
+      "price#2": {
+        "stageId": "price",
+        "stageName": "Delivery price",
+        "keysWritten": [
+          "prices"
+        ],
+        "depth": 2
+      },
+      "order#0": {
+        "stageId": "order",
+        "stageName": "Order",
+        "keysWritten": [
+          "order"
+        ],
+        "depth": 3
+      }
+    },
+    "edges": [
+      {
+        "from": "stuck#4",
+        "to": "can-go#3",
+        "kind": "control",
+        "weight": 1
+      },
+      {
+        "from": "can-go#3",
+        "to": "price#2",
+        "kind": "data",
+        "key": "prices",
+        "weight": 1
+      },
+      {
+        "from": "price#2",
+        "to": "order#0",
+        "kind": "data",
+        "key": "order",
+        "weight": 1
+      }
+    ]
+  },
+  "asked": {
+    "finding": "no-price",
+    "action": "ask-second-carrier",
+    "says": "The carrier sent no price for this address.",
+    "asks": "Ask the second carrier?"
+  },
+  "beforeYes": {
+    "status": "stuck",
+    "secondCarrierAsked": 0
+  },
+  "answers": [
+    {
+      "what": "says yes to another case",
+      "outcome": "invalid-decision",
+      "order": "stuck",
+      "carrierAsked": 0
+    },
+    {
+      "what": "says yes",
+      "outcome": "applied",
+      "order": "sent",
+      "carrierAsked": 1
+    },
+    {
+      "what": "taps yes again",
+      "outcome": "already-applied",
+      "order": "sent",
+      "carrierAsked": 0
+    }
+  ],
+  "order": {
+    "status": "sent",
+    "price": {
+      "service": "Two days",
+      "cents": 690
+    }
+  },
+  "secondCarrierAsked": 1
+}

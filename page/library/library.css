@@ -6,6 +6,18 @@
 .says pre { background: rgb(0 0 0 / 0.45); color: #fff; }
 .which { display: inline-block; margin-bottom: 0.9rem; padding: 0.2rem 0.8rem; border: 1.5px solid rgb(255 255 255 / 0.55); border-radius: 1rem; font-weight: 650; }
 
+/* the second story of a page: the same place, a smaller title */
+.again { background: radial-gradient(60rem 44rem at 74% 42%, color-mix(in srgb, var(--near) 72%, #000), transparent 75%), var(--far); border-top: 1px solid rgb(255 255 255 / 0.14); }
+.again h2 { font-size: clamp(2.1rem, 1.5rem + 2.6vw, 3.6rem); letter-spacing: -0.035em; }
+
+/* two shops, and the words of each */
+.kinds .two { align-items: center; }
+.shops .picture { overflow: hidden; border-radius: 1.2rem; }
+.own { width: 100%; margin-top: 1.5rem; border-collapse: collapse; }
+.own :is(th, td) { padding: 0.65rem 0.7rem 0.65rem 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+.own tbody th { color: var(--soft); font-weight: 500; }
+.own tbody td { font-weight: 700; }
+
 /* one part of the page after the other: light, darker, light */
 :is(.honest, .reading) { background: none; }
 .start { background: var(--band); }

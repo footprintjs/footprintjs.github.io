@@ -1,0 +1,26 @@
+{
+  "madeBy": "record/business/words.mjs",
+  "library": "smallbusiness-footprint 4.0.0",
+  "shops": [
+    {
+      "type": "kids-boutique",
+      "name": "Kids Boutique",
+      "says": {
+        "product": "Outfit",
+        "color": "Color",
+        "customer": "Parent",
+        "shipping": "Shipping"
+      }
+    },
+    {
+      "type": "chocolate-shop",
+      "name": "Chocolate Shop",
+      "says": {
+        "product": "Treat",
+        "color": "Flavor",
+        "customer": "Customer",
+        "shipping": "Delivery"
+      }
+    }
+  ]
+}
