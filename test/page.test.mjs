@@ -31,6 +31,23 @@ test('the run on the page is the recorded run', () => {
   assert.ok(words(html).includes(`${kept.state.daysAgo} days ago`));
 });
 
+test('the whiteboard, the code and the chart of the library have the same steps', () => {
+  const { boxes, ways, ran } = JSON.parse(read('record/refund.json'));
+  const code = read('record/refund.mjs');
+  const run = html.match(/<figure class="run"[\s\S]*?<\/figure>/)[0];
+  assert.equal(Object.keys(boxes).length, 6);
+  // each step has one line of code in the picture, and that line is in the code that ran
+  const calls = [...run.matchAll(/<g class="call"[\s\S]*?<text y="4">([\s\S]*?)<\/text>/g)].map(([, call]) => call.replace(/<\/?tspan>/g, ''));
+  assert.deepEqual(calls.length, 6);
+  for (const [i, name] of Object.values(boxes).entries()) assert.ok(calls[i].includes(`'${name}'`), name);
+  for (const call of calls) assert.ok(code.includes(call.replace(', …)', '')), call);
+  // an arrow for each way from one step to the next, and the run went along them
+  assert.equal(run.match(/class="ink way-ink"/g).length, ways.length * 2);
+  for (const [i, step] of ran.entries()) if (i) assert.ok(ways.some(([from, to]) => from === ran[i - 1] && to === step), `${ran[i - 1]} → ${step}`);
+  // the page does not say that a drawing becomes code by itself
+  assert.ok(words(html).includes('A whiteboard does not become code by itself.'));
+});
+
 test('every link inside the site leads somewhere', () => {
   for (const [page, own] of ['index.html', 'story/index.html', ...LIBRARIES].map((path) => [path, read(path)])) {
     for (const [, url] of own.matchAll(/(?:href|src)="([^"]+)"/g)) {

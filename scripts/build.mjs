@@ -30,14 +30,15 @@ const drawn = (sheet, picture, seen) => drawnAs(picture.at(sheet.still), picture
 /* ── the run at the top ── */
 const told = universe();
 const TURNS = [
-  ['Logs are a pile.', 'Many lines, and often nothing says which belong together.'],
-  ['A flow gives each line its place.', 'You decide the steps. The run leaves footprints on them.'],
-  ['Ask why, and walk back.', 'Only the steps behind the answer light up. The points played no part.'],
+  ['It begins on a whiteboard.', 'Boxes, arrows, a decision. That drawing is the spec.'],
+  ['Then the board is wiped.', 'The code goes its own way. Later, a pile of logs is what is left.'],
+  ['Here the drawing stays.', 'Each box becomes a step in the code, with the same name. You write it, or your AI does.'],
+  ['It runs, and you can ask why.', 'Only the steps behind the answer light up. The points played no part.'],
   ['One pattern. A family around it.', 'These libraries build on the flow, or read what it leaves.'],
 ];
 const run = figure({
   sheet: told.sheet, picture: told.picture, drawn: told.drawn, turns: told.turns, words: TURNS,
-  seen: 'Loose lines of a log become a flow of six steps. A refund is asked for. The order is 45 days old, the limit is 30, and the answer is: no refund. A person asks why. The steps behind the answer light up in green: say no, in time, find order, refund asked. Count points stays dark. Then the flow becomes small and is the middle, and the libraries go around it.',
+  seen: 'Somebody draws six steps on a whiteboard, with arrows between them: refund asked, find order, count points, in time, pay back, say no. The board is wiped, and only loose lines of a log are left. Then the drawing is back. It is laid down, and each box becomes a step of the code. It runs. A refund is asked for. The order is 45 days old, the limit is 30, and the answer is: no refund. A person asks why. The steps behind the answer light up in green: say no, in time, find order, refund asked. Count points stays dark. Then the flow becomes small and is the middle, and the libraries go around it.',
   more: `<details class="says"><summary>This is a real run. See what the library prints.</summary><pre tabindex="0">${esc(told.says)}</pre><p>The lines with ⚠ say that a step also used something from outside the record, so the way back may be incomplete there. The table with the orders is outside too, and the library does not notice that. <a href="https://github.com/footprintjs/footprintjs.github.io/blob/main/record/refund.mjs">The code of this run</a></p></details>`,
 });
 

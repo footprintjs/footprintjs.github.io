@@ -28,7 +28,7 @@ export const figure = ({ sheet, picture, drawn, turns, words, seen, more }) => {
   return `<figure class="run" data-picture style="${colours(picture)}">
             <div class="picture">${drawnAs(drawn, picture, seen)}</div>
             <button type="button" class="play" data-play-pictures hidden><i aria-hidden="true"></i><span>Pause the pictures</span></button>
-            <ol class="turns">${list}</ol>
+            <ol class="turns" style="--parts:${words.length}">${list}</ol>
             ${more}
             ${frames(sheet)}
           </figure>`;

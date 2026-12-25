@@ -22,7 +22,6 @@ const chart = flowChart('Refund asked', (scope) => {
   ], 'no'), 'rule')
   .addFunctionBranch('pay', 'Pay back', (scope) => { scope.answer = 'Refund sent'; })
   .addFunctionBranch('no', 'Say no', (scope) => { scope.answer = 'No refund'; })
-  .setDefault('no')
   .end()
   .build();
 
@@ -36,8 +35,12 @@ const step = (id) => id.split('#')[0];
 const reads = keysReadFromExecutionTree(snapshot.executionTree).lookup;
 const why = sliceForKey(snapshot.commitLog, 'answer', reads, { controlDeps: decisions.asLookup() });
 const { order, daysAgo, points, answer } = snapshot.sharedState;
+// the chart as the library draws it from the code above: its boxes, and what leads where
+const drawn = chart.toMermaid();
 const record = {
   madeBy: 'record/refund.mjs',
+  boxes: Object.fromEntries([...drawn.matchAll(/^(\w+)\["(.+)"\]$/gm)].map(([, id, name]) => [id, name])),
+  ways: [...drawn.matchAll(/^(\w+) --> (\w+)$/gm)].map(([, from, to]) => [from, to]),
   ran: snapshot.commitLog.map((commit) => step(commit.runtimeStageId)),
   state: { order, daysAgo, points, answer },
   says: formatSlice(why),
