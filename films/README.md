@@ -12,4 +12,4 @@ They are here and not beside the library, so nobody who clones or installs footp
 
 Put a film here first and wait until it is live. Then name it in `docs-site/src/by-feature/films.ts` of footprintjs. When a film changes, change the three files together.
 
-The values in a film come from a real run of the code on its page.
+The values in a film come from a real run of the code on its page. Two films need more than that: in `the-record-outlives-the-program` we killed the program while a third step was still waiting, and in `get-the-drawing-for-free` the code gets a third way, by sea.
