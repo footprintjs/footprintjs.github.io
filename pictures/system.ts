@@ -18,7 +18,7 @@ const WAYS = { inner: [97, 74], outer: [160, 158] } as const;
 interface Body { readonly name: string; readonly also?: string; readonly planet: Planet; readonly way: keyof typeof WAYS; readonly at: number; /** Its packages. */ readonly of: readonly string[] }
 export const BODIES: readonly Body[] = [
   { name: 'footprintjs', planet: PLANETS.footprintjs, way: 'inner', at: 178, of: ['footprintjs'] },
-  { name: 'foottrace', planet: PLANETS.foottrace, way: 'inner', at: 0, of: ['foottrace'] },
+  { name: 'foottrace', planet: PLANETS.foottrace, way: 'inner', at: 2, of: ['foottrace'] },
   { name: 'AgentFootprint', planet: PLANETS.agentfootprint, way: 'outer', at: 270, of: ['agentfootprint'] },
   { name: 'HACI Footprint', planet: PLANETS.hcifootprint, way: 'outer', at: 319, of: ['hcifootprint'] },
   { name: 'VizFootprint', planet: PLANETS.vizfootprint, way: 'outer', at: 47, of: ['vizfootprint'] },
@@ -78,15 +78,16 @@ export function system(): Tile {
       + around('inner', 0, 360) + around('outer', 104, 292) + `<g class="walks">${prints(-60, 76, 5.700)}</g>`;
     const all = BODIES.map(({ name, also, planet, way, at }, i) => {
       const track = new Track(spot(way, at));
-      // it goes a little on its way, the inner ones against the outer ones, and comes back, so the picture never jumps
+      // it goes a little on its way, the inner ones down and away from the names above them, and comes back, so the picture never jumps
       const [half, parts] = [seconds / 2, 6];
-      const on = (u: number) => spot(way, at + (way === 'inner' ? -1.6 : 1) * swing * u);
+      const on = (u: number) => spot(way, at + ({ footprintjs: -1.6, foottrace: 1.6 }[name] ?? 1) * swing * u);
       const wave = (u: number) => (1 - Math.cos(Math.PI * u)) / 2;
       for (let k = 1; k <= parts; k += 1) track.to(((k - 1) * half) / parts, half / parts, on(wave(k / parts)), 'even');
       for (let k = 1; k <= parts; k += 1) track.to(half + ((k - 1) * half) / parts, half / parts - (k === parts ? 0.01 : 0), on(1 - wave(k / parts)), 'even');
-      return { y: spot(way, at).y, svg: `<g class="island" ${follow(track)}>${planet(follow, i * 0.4, seconds)}<text y="39">${name}</text>${also ? `<text class="also" y="51.500">${also}</text>` : ''}</g>` };
-    }).sort((a, b) => a.y - b.y).map(({ svg }) => svg).join('');
-    return still + all;
+      return { y: spot(way, at).y, body: `<g ${follow(track)}>${planet(follow, i * 0.4, seconds)}</g>`, words: `<g class="island" ${follow(track)}><text y="39">${name}</text>${also ? `<text class="also" y="52">${also}</text>` : ''}</g>` };
+    }).sort((a, b) => a.y - b.y);
+    // the names come last, so nothing can stand in front of them
+    return still + all.map(({ body }) => body).join('') + all.map(({ words }) => words).join('');
   });
   return { picture, still: 0 };
 }

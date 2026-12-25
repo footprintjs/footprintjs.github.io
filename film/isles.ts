@@ -9,7 +9,7 @@ export type Way = 'flow' | 'trail';
 export interface Middle { readonly id: Way; readonly name: string; readonly also: string; readonly href: string; readonly wide: Spot; readonly narrow: Spot }
 export const MIDDLES: Readonly<Record<Way, Middle>> = {
   flow: { id: 'flow', name: 'The flowchart pattern', also: 'You draw the plan first.', href: '#pattern', wide: [0, 0], narrow: [0, 0] },
-  trail: { id: 'trail', name: 'The trail pattern', also: 'Nobody drew a plan.', href: '/blog/the-trail-pattern/', wide: [14.2, 0.3], narrow: [0.2, 15.2] },
+  trail: { id: 'trail', name: 'The trail pattern', also: 'Nobody drew a plan.', href: '#trail', wide: [14.2, 0.3], narrow: [0.2, 15.2] },
 };
 /** `of`: the way that a library stands for. `reads`: whose prints it reads. foottrace reads those of HACI Footprint too; VizFootprint still has a record of its own kind, so there is no road between them. */
 export interface Isle { readonly id: string; readonly name: string; readonly also?: string; readonly of: Way; readonly reads?: string; readonly href: string; readonly wide: Spot; readonly narrow: Spot; readonly color: string }

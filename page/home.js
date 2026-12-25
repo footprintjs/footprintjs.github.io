@@ -9,7 +9,19 @@ const story = document.getElementById('story');
 if (story && page.classList.contains('flies')) {
   const bar = document.querySelector('.top');
   new ResizeObserver(() => page.style.setProperty('--bar', `${bar.offsetHeight}px`)).observe(bar);
-  import('./assets/film/film.js').then(({ play }) => play(story)).catch((error) => { page.classList.remove('flies'); console.warn('The story cannot play in 3D here.', error); });
+  import('./assets/film/film.js').then(({ play }) => play(story)).catch((error) => {
+    // the drawn picture is shorter. A reader who asked for a part of the page gets there, and one who is already below the story stays where they are
+    const asked = document.getElementById(location.hash.slice(1));
+    const below = document.getElementById('pattern');
+    const before = below.getBoundingClientRect().top;
+    page.style.overflowAnchor = 'none'; // some browsers would move the page too
+    page.classList.remove('flies');
+    const goes = asked && asked !== story ? () => asked.scrollIntoView({ behavior: 'instant' }) : before < innerHeight ? () => scrollBy({ top: below.getBoundingClientRect().top - before, behavior: 'instant' }) : () => {};
+    goes();
+    // and once more when the page has its new height
+    requestAnimationFrame(() => requestAnimationFrame(() => { goes(); page.style.overflowAnchor = ''; }));
+    console.warn('The story cannot play in 3D here.', error);
+  });
 }
 // a reader who asked for less motion keeps all the words of the first picture
 if (!matchMedia('(prefers-reduced-motion: reduce)').matches) page.classList.add('moves');

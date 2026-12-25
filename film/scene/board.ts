@@ -91,7 +91,8 @@ export function board(to: Object3D, { marks }: Told): Board {
       hinge.rotation.x = (-Math.PI / 2) * lies;
       size(stand, 1 - win(T.lies - 0.02, T.lies + 0.1, t));
       shelf.scale.setScalar(Math.max(0.001, 1 - win(T.lies + 0.02, T.lies + 0.14, t)));
-      size(all, t > T.away ? lerp(1, 0.62, ease.inOut(win(T.away, T.there - 0.1, t))) : 1);
+      // it makes room for the screen, and comes back at the end
+      size(all, t > T.away ? 0.62 * ease.inOut(win(T.away, T.there - 0.1, t)) : 1 - ease.inOut(win(T.goes, T.shown, t)));
     },
   };
 }

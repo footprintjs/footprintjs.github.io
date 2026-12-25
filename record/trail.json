@@ -1,0 +1,70 @@
+{
+  "madeBy": "record/trail.mjs",
+  "buttons": {
+    "open-order": "Open order",
+    "see-photos": "See photos",
+    "write-note": "Write note",
+    "send-voucher": "Send voucher"
+  },
+  "early": {
+    "button": "send-voucher",
+    "by": "agent",
+    "ok": false,
+    "reason": "GUARD_FAILED",
+    "needs": [
+      [
+        "answer",
+        "No refund"
+      ]
+    ]
+  },
+  "presses": [
+    {
+      "button": "open-order",
+      "by": "user",
+      "wrote": {
+        "order": "A-17",
+        "answer": "No refund"
+      },
+      "allowedBy": []
+    },
+    {
+      "button": "see-photos",
+      "by": "user",
+      "wrote": {
+        "photos": 2
+      },
+      "allowedBy": []
+    },
+    {
+      "button": "write-note",
+      "by": "user",
+      "wrote": {
+        "note": "Good customer"
+      },
+      "allowedBy": []
+    },
+    {
+      "button": "send-voucher",
+      "by": "agent",
+      "wrote": {
+        "voucher": "10 euros"
+      },
+      "allowedBy": [
+        "answer"
+      ]
+    }
+  ],
+  "state": {
+    "order": "A-17",
+    "answer": "No refund",
+    "photos": 2,
+    "note": "Good customer",
+    "voucher": "10 euros"
+  },
+  "says": "SLICE for 'voucher' — reads via: custom-fn\ndesk.send-voucher (desk.send-voucher#4) [wrote: voucher]\n  desk.open-order (desk.open-order#1) ← via answer [wrote: order, answer]",
+  "behindTheVoucher": [
+    "send-voucher",
+    "open-order"
+  ]
+}

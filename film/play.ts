@@ -50,6 +50,7 @@ export function play(root: HTMLElement): void {
     cards.forEach((card, i) => { card.classList.toggle('on', i === now); card.inert = i !== now; });
     if (now >= 0) stops.forEach((stop, i) => { stop.classList.toggle('past', i <= now); if (i === now) stop.setAttribute('aria-current', 'step'); else stop.removeAttribute('aria-current'); });
     root.dataset['part'] = String(now);
+    stage.classList.toggle('ends', now === cards.length - 1);
     paper();
   };
   const tick = (now: number) => {

@@ -63,3 +63,5 @@
 .picture .face ~ .step.lit { fill: #1fb573; }
 .picture .ink.thin { stroke-width: 1.2; }
 .picture .walks { fill: #17898a; }
+.system .picture .island > text { font-size: 13.5px; }
+.system .picture .island > .also { font-size: 11.5px; }

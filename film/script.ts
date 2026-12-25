@@ -11,9 +11,12 @@ export const WORDS = [
   { title: 'You had that drawing on day one.', text: 'So keep it. Each box becomes a step in the code, with the same name. You write it, or your AI does.', from: 'code' },
   { title: 'It runs, and keeps its own record.', text: 'Each step leaves what it wrote and what it decided. For this you write no log lines.', from: 'run' },
   { title: 'Ask why, and walk back.', text: 'Only the steps behind the answer light up. The points were counted too, but they played no part.', from: 'run' },
-  { title: 'Two patterns. One family.', text: 'With a plan, each step of it leaves a print. Without one, each action does. Pick a library and look inside.', from: '' },
+  { title: 'But some work has no plan.', text: 'On a screen, people press what they like. So the code names each button, and nobody has to know the order.', from: 'code' },
+  { title: 'So the prints draw the way.', text: 'Each press leaves one: who it was, and what it changed. An agent can use the same screen, and leaves its own.', from: 'screen' },
+  { title: 'Ask why here too.', text: 'The agent sent the voucher. It could, because you had opened the order, and the answer was no.', from: 'screen' },
+  { title: 'Two patterns. One family.', text: 'With a plan or without one, work leaves a connected record. Your AI can follow it to debug and watch your app.', from: '' },
 ] as const;
-export const FROM = { drawn: 'A drawn example of how it often goes', code: 'The code of a real run', run: 'From a real run, and its code' } as const;
+export const FROM = { drawn: 'A drawn example of how it often goes', code: 'The code of a real run', run: 'From a real run, and its code', screen: 'From a recorded run of a small screen' } as const;
 
 /** When things happen. */
 export const T = {
@@ -23,13 +26,17 @@ export const T = {
   back: 3.94, lies: 4.18, down: 4.42, builds: 4.42, built: 4.8,
   runs: 4.96, answered: 5.6,
   asks: 5.78, walks: 5.98, walked: 6.5,
-  away: 6.66, there: 7.12,
-  end: 7.42,
+  goes: 6.62, shows: 6.68, shown: 6.9, names: 6.92, named: 7.3,
+  turns: 7.52, wanders: 7.64, wandered: 8.16,
+  joins: 8.28, joined: 8.68,
+  wonders: 9, follows: 9.16, followed: 9.42,
+  away: 9.66, there: 10.12,
+  end: 10.42,
 } as const;
 /** When the words of each part are there. The first pair is the heading. */
-export const SAYS: readonly (readonly [from: number, until: number])[] = [[-1, 0.42], [0.68, 1.52], [1.66, 2.56], [2.78, 3.66], [3.94, 4.84], [4.94, 5.66], [5.76, 6.58], [6.8, 9]];
+export const SAYS: readonly (readonly [from: number, until: number])[] = [[-1, 0.42], [0.68, 1.52], [1.66, 2.56], [2.78, 3.66], [3.94, 4.84], [4.94, 5.66], [5.76, 6.58], [6.74, 7.52], [7.6, 8.86], [8.94, 9.6], [9.8, 12]];
 /** Where the page goes to when somebody chooses a part. */
-export const STOPS = [0, 1.25, 2.45, 3.58, 4.8, 5.62, 6.54, 7.4] as const;
+export const STOPS = [0, 1.25, 2.45, 3.58, 4.8, 5.62, 6.54, 7.44, 8.78, 9.54, 10.4] as const;
 
 export type Place = readonly [x: number, z: number, turn: number];
 /** Where the four files stand. */
@@ -47,6 +54,15 @@ export interface Told {
   readonly behind: readonly string[];
   readonly state: { readonly order: string; readonly daysAgo: number; readonly points: number; readonly answer: string };
   readonly files: readonly { readonly name: string; readonly kind: string; readonly steps: readonly { readonly id: string; readonly name: string }[] }[];
+  /** The screen that nobody drew a plan for: its buttons, who pressed them and what that changed, what is behind the voucher, and what it needed. */
+  readonly trail: {
+    readonly buttons: Readonly<Record<string, string>>;
+    /** The line of code that names each button, and what has to be true before it can be pressed. */
+    readonly calls: readonly { readonly before: string; readonly name: string; readonly when: string }[];
+    readonly presses: readonly { readonly button: string; readonly by: 'user' | 'agent'; readonly wrote: Readonly<Record<string, string | number>> }[];
+    readonly behind: readonly string[];
+    readonly needs: { readonly button: string; readonly key: string; readonly value: string };
+  };
   /** The lines of code that make the steps. */
   readonly calls: readonly { readonly before: string; readonly name: string }[];
 }

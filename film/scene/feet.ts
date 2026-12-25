@@ -1,6 +1,7 @@
 /** Footprints: two feet that walk along a way, and the prints that they leave. */
 import { Euler, Group, InstancedMesh, Matrix4, Quaternion, Shape, Vector3, type BufferGeometry, type Object3D } from 'three';
 import { cut, flat, own, put, solid } from '../ink.ts';
+import { ease, lerp } from '../math.ts';
 import type { Spot } from '../strokes.ts';
 
 /** The sole of a shoe, seen from above. It looks along x, and it is one unit long. */
@@ -35,7 +36,7 @@ export function stepsAlong(way: readonly Spot[], stride: number, wide = 0.19): {
 /** Prints on a flat ground: z is up. Returns what sets how many of them are there, and how far the last ones have come. */
 export function prints(to: Object3D, all: readonly Step[], large: number, color: string, up = 0.02): (there: (step: Step, i: number) => number) => void {
   const material = flat(color);
-  const sides = [1, -1].flatMap((side, k) => flatSole(side, 0.012).map((shape) => ({ k, mesh: put(to, new InstancedMesh(shape, material, Math.ceil(all.length / 2))) })));
+  const sides = [1, -1].flatMap((side, k) => flatSole(side, 0.012).map((shape) => ({ k, mesh: put(to, new InstancedMesh(shape, material, Math.ceil((all.length - k) / 2))) })));
   for (const { mesh } of sides) mesh.frustumCulled = false;
   const [matrix, at, how, size, turned] = [new Matrix4(), new Vector3(), new Quaternion(), new Vector3(), new Euler()];
   return (there) => {
@@ -60,4 +61,41 @@ export function shoes(to: Object3D, large: number, color: string): readonly Grou
     one.scale.setScalar(large);
     return one;
   });
+}
+
+export interface Walk {
+  readonly long: number;
+  /** How far it is to each place of the way. */
+  readonly reached: readonly number[];
+  /** `far`: how far they have come. `left`: if the prints are there. `size`: how large the feet are, and 0 is nobody. */
+  readonly play: (far: number, left: boolean, size: number) => void;
+}
+/** Two feet that go along a way and leave prints on the ground. They step on the things that `on` tells about, which are `up` high, and leave no prints there. */
+export function walker(to: Object3D, way: readonly Spot[], { stride, on, up, color, shoe }: { readonly stride: number; readonly on: (spot: Spot) => boolean; readonly up: number; readonly color: string; readonly shoe: string }): Walk {
+  const { steps, long, reached } = stepsAlong(way, stride);
+  const ground = steps.map(({ at }) => (on(at) ? up + 0.03 : 0));
+  const leaves = prints(to, steps.filter(({ at }) => !on(at)), 0.56, color);
+  const feet = shoes(to, 0.6, shoe);
+  return {
+    long, reached,
+    play(far, left, size) {
+      const at = far / stride;
+      const k = Math.min(steps.length - 1, Math.floor(at));
+      const u = Math.min(1, at - k);
+      leaves(({ far: mine }) => (left && mine <= far ? 1 : 0));
+      feet.forEach((foot, side) => {
+        foot.visible = size > 0;
+        if (!foot.visible) return;
+        const stays = k % 2 === side;
+        const [a, b] = stays ? [k, k] : [Math.max(0, k - 1), Math.min(steps.length - 1, k + 1)];
+        const [from, end] = [steps[a]!, steps[b]!];
+        const goes = stays ? 0 : ease.inOut(u);
+        let turn = end.turn - from.turn;
+        if (turn > Math.PI) turn -= Math.PI * 2; else if (turn < -Math.PI) turn += Math.PI * 2;
+        foot.position.set(lerp(from.at[0], end.at[0], goes), lerp(from.at[1], end.at[1], goes), lerp(ground[a]!, ground[b]!, ease.inOut(Math.min(1, goes * 1.5))) + 0.03 + (stays ? 0 : Math.sin(Math.PI * goes) * 0.5));
+        foot.rotation.set(0, stays ? 0 : -Math.sin(Math.PI * goes) * 0.35, from.turn + turn * goes);
+        foot.scale.setScalar(0.6 * Math.max(0.01, size));
+      });
+    },
+  };
 }

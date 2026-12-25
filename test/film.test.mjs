@@ -28,6 +28,32 @@ test('the film shows the drawing, the code and the values of the recorded run', 
   assert.deepEqual([...new Set(told.marks.map(({ of }) => of))].sort(), [...Object.keys(kept.boxes), 'note', 'ways'].sort());
 });
 
+test('the other pattern shows the code, the presses and the way back of the recorded session', () => {
+  const session = JSON.parse(readFileSync(root + 'record/trail.json', 'utf8'));
+  const code = readFileSync(root + 'record/trail.mjs', 'utf8');
+  const { buttons, calls, presses, behind, needs } = told.trail;
+  assert.deepEqual([buttons, behind], [session.buttons, session.behindTheVoucher]);
+  assert.deepEqual(presses, session.presses.map(({ button, by, wrote }) => ({ button, by, wrote })));
+  assert.deepEqual(calls.map(({ name }) => name), Object.values(session.buttons));
+  for (const { before, name, when } of calls) assert.ok(code.includes(`${before}${name}'${when}`), name);
+  // the agent came too early once, and the page says so
+  assert.deepEqual([session.early.ok, session.early.by, [[needs.key, needs.value]]], [false, 'agent', session.early.needs]);
+  assert.ok(html.includes('The agent tried to send the voucher first, and the screen refused.'));
+  // both of them were there, and what played no part is not on the way back
+  assert.deepEqual([...new Set(presses.map(({ by }) => by))].sort(), ['agent', 'user']);
+  assert.deepEqual(session.presses.filter(({ button }) => !behind.includes(button)).map(({ button }) => button), ['see-photos', 'write-note']);
+  // the table below the film has the same rows
+  const rows = [...html.match(/<tbody>([\s\S]*?)<\/tbody>/)[1].matchAll(/<tr class="(\w+)( behind)?"><td>\d<\/td><td>\w+<\/td><td>([^<]+)<\/td>/g)];
+  assert.deepEqual(rows.map(([, by, found, name]) => [by, Boolean(found), name]), presses.map(({ button, by }) => [by, behind.includes(button), buttons[button]]));
+});
+
+test('the page says what the patterns are for, and that nobody has measured how much they help', () => {
+  const part = html.match(/<section class="made-for"[\s\S]*?<\/section>/)[0];
+  for (const word of ['Understand', 'Build', 'Debug', 'Watch']) assert.ok(part.includes(`>${word}</span>`), word);
+  assert.ok(part.includes('Both leave a connected record.'));
+  assert.ok(part.includes('How much they help an AI, we have not measured yet.'));
+});
+
 test('the words come one after the other, and each says where its picture comes from', () => {
   assert.equal(SAYS.length, WORDS.length + 1);
   SAYS.slice(1).forEach(([from], i) => assert.ok(from >= SAYS[i][1]));
@@ -38,7 +64,7 @@ test('the words come one after the other, and each says where its picture comes 
     assert.ok(card, title);
     if (from) assert.ok(card.includes(FROM[from]), title);
   }
-  assert.deepEqual(WORDS.map(({ from }) => from), ['drawn', 'drawn', 'drawn', 'code', 'run', 'run', '']);
+  assert.deepEqual(WORDS.map(({ from }) => from), ['drawn', 'drawn', 'drawn', 'code', 'run', 'run', 'code', 'screen', 'screen', '']);
 });
 
 test('every island leads to a library of the page', () => {
@@ -101,7 +127,8 @@ test('every moment can be drawn, in both directions, on a wide and on a high win
   // a page without a screen
   const pen = new Proxy({}, { get: (_, name) => (name === 'measureText' ? (text) => ({ width: text.length * 38 }) : () => {}), set: () => true });
   globalThis.document = { createElement: () => ({ width: 0, height: 0, getContext: () => pen }) };
-  const { Group, Mesh } = await import('three');
+  const { Group, Matrix4, Mesh } = await import('three');
+  const [matrix, nowhere] = [new Matrix4(), new Matrix4()];
   const { parts } = await import('../film/film.ts');
   for (const narrow of [false, true]) {
     const world = new Group();
@@ -112,11 +139,13 @@ test('every moment can be drawn, in both directions, on a wide and on a high win
       const seen = [];
       world.traverseVisible((one) => {
         assert.ok(one.matrixWorld.elements.every(Number.isFinite), `at ${t}`);
+        // a print that nobody has put anywhere would lie in the middle, as large as a table
+        if (one.isInstancedMesh) for (let i = 0; i < one.count; i += 1) { one.getMatrixAt(i, matrix); assert.ok(!matrix.equals(nowhere), `a lost print at ${t}`); }
         if (one instanceof Mesh) seen.push(one.matrixWorld.elements.map((each) => each.toFixed(4)).join());
       });
       return seen;
     };
-    const moments = Array.from({ length: 76 }, (_, i) => i / 10);
+    const moments = Array.from({ length: Math.ceil(T.end * 10) }, (_, i) => i / 10);
     const forward = moments.map(look);
     const back = [...moments].reverse().map(look).reverse();
     forward.forEach((seen, i) => assert.deepEqual(back[i], seen, `the picture at ${moments[i]} is another one on the way back`));

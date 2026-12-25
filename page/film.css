@@ -1,7 +1,7 @@
 /* The story in 3D at the top of the page. It stands still in the window while a reader scrolls through its section, and its words come and go. */
 .stage > :is(canvas, .tells, .isles, .scroll-on, .parts) { display: none; }
 .flies .stage > .run { display: none; }
-.flies .story { --beside: 0; position: relative; height: 930svh; overflow: visible; }
+.flies .story { --beside: 0; position: relative; height: 1300svh; overflow: visible; }
 .flies .stage { position: sticky; top: var(--bar, 4rem); display: block; max-width: none; height: calc(100lvh - var(--bar, 4rem)); margin: 0; padding: 0; overflow: clip; }
 .flies .stage > canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; opacity: 0; transition: opacity 0.7s; }
 .flies [data-ready] .stage > canvas { opacity: 1; }
@@ -16,7 +16,7 @@
 .film-title { position: relative; color: var(--ink); font-size: clamp(1.85rem, 1rem + 3.8vw, 2.7rem); font-weight: 700; line-height: 1.12; text-wrap: balance; }
 .film-title .hand path { stroke-dasharray: 1 2; stroke-dashoffset: 1.03; }
 .tells.on .film-title .hand path { stroke-dashoffset: 0; transition: stroke-dashoffset 0.3s linear calc(0.1s + var(--i) * 0.1s); }
-.tells > p:not(.film-title) { margin-top: 0.6rem; max-width: 34rem; color: var(--soft); font-size: 1.05rem; line-height: 1.45; }
+.tells > p:not(.film-title) { margin-top: 0.6rem; max-width: 34rem; color: var(--soft); font-size: 1.05rem; line-height: 1.45; text-wrap: pretty; }
 .tells > p.source { display: inline-block; padding: 0.1rem 0.6rem; border-radius: 0.15rem; background: #ffe07a; color: #1d2a5c; font-size: 0.85rem; font-weight: 650; rotate: -1deg; }
 
 /* the names of the libraries, at their islands */
@@ -41,9 +41,11 @@
 .scroll-on .down { width: 1.5rem; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
 @keyframes nods { 50% { translate: 0 0.45rem; } }
 
+@media (max-width: 26rem) { .flies .parts { padding: 0 0.35rem; } .parts [data-stop] { width: 1.5rem; } .parts .over { padding-inline: 0.3rem; } }
+@media (max-width: 22rem) { .parts [data-stop] { width: 1.3rem; } .parts .over { font-size: 0.8rem; } }
 @media (orientation: portrait) { .flies .scroll-on { bottom: calc(100lvh - 100svh + 3.3rem); right: 1.1rem; } .isles small { display: none; } }
 @media (orientation: portrait) and (max-width: 23.75rem), (orientation: portrait) and (max-height: 43.75rem) { .isles a { padding: 0.05rem 0.35rem 0.1rem; border-width: 1.5px; font-size: 0.7rem; } }
-@media (orientation: landscape) and (max-height: 24rem) { .flies .isles a { padding: 0 0.3rem 0.05rem; border-width: 1.5px; font-size: 0.6rem; } .flies [data-part='7'] .parts { scale: 0.62; } }
+@media (orientation: landscape) and (max-height: 24rem) { .flies .isles a { padding: 0 0.3rem 0.05rem; border-width: 1.5px; font-size: 0.6rem; } .flies .ends .parts { scale: 0.62; } }
 @media (min-width: 40rem) and (orientation: landscape) {
   .flies .story { --beside: 1; }
   .flies .stage::before { inset: 0 auto 0 0; width: min(47vw, 47rem); height: auto; background: linear-gradient(90deg, var(--paper) 62%, transparent); }
@@ -60,7 +62,7 @@
   .flies .story .go { flex-wrap: nowrap; margin-top: 0.6rem; }
   .flies .story .button { min-height: 2.5rem; padding: 0.3rem 0.75rem; font-size: 0.85rem; white-space: nowrap; }
   .flies .parts { left: auto; right: 1rem; translate: none; scale: 0.8; transform-origin: right bottom; }
-  .flies [data-part='7'] .parts { right: auto; left: 1rem; transform-origin: left bottom; }
+  .flies .ends .parts { right: auto; left: 1rem; transform-origin: left bottom; }
   .flies .scroll-on { right: 18rem; font-size: 1.1rem; }
   .isles a { padding: 0.05rem 0.45rem 0.1rem; font-size: 0.7rem; }
   .isles :is(small, .middle) { display: none; }

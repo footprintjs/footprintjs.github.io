@@ -9,12 +9,14 @@ import { floor } from './scene/floor.ts';
 import { flow } from './scene/flow.ts';
 import { logs } from './scene/logs.ts';
 import { guess } from './scene/robot.ts';
+import { trail } from './scene/trail.ts';
+import { MIDDLES } from './isles.ts';
 import type { Told } from './script.ts';
 
 /** All that stands on the floor. It needs no screen, so a test can play it. */
 export function parts(to: Object3D, told: Told, { narrow, many }: { readonly narrow: boolean; readonly many: number }): { readonly play: (t: number, clock: number, ink: number) => void; readonly names: Family['names'] } {
   const { face, play } = board(to, told);
-  const acts = [files(to, told), logs(to, told, many), guess(to, told), flow(to, face, told)];
+  const acts = [files(to, told), logs(to, told, many), guess(to, told), flow(to, face, told), trail(to, narrow ? MIDDLES.trail.narrow : MIDDLES.trail.wide, told, narrow)];
   const { play: roads, names } = family(to, narrow);
   return {
     play(t, clock, ink) {

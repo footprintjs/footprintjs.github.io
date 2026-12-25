@@ -157,6 +157,60 @@
         </div>
       </section>
 
+      <section class="trail" id="trail" aria-labelledby="trail-title">
+        <div class="wide">
+          <h2 id="trail-title" data-hand>And if nobody knows the way?</h2>
+          <p class="under">A refund goes along the same steps each time, so you can draw them first. A person on a screen goes another way each time. For that there is a second pattern.</p>
+          <div class="pair">
+            <div class="sheet-card">
+              <h3 data-hand>With a plan</h3>
+              {{planned}}
+              <p>You draw the steps, and each run follows them. That is <a href="/blog/the-flowchart-pattern/">the flowchart pattern</a>.</p>
+            </div>
+            <p class="plus" aria-hidden="true">+</p>
+            <div class="sheet-card">
+              <h3 data-hand>Without a plan</h3>
+              {{wandering}}
+              <p>You name what can be done, and people and agents do it in any order. The prints show the way. That is <a href="/blog/the-trail-pattern/">the trail pattern</a>.</p>
+            </div>
+          </div>
+          <div class="same">
+            <div>
+              <h3 data-hand>You name the buttons, not the order</h3>
+              <p>The code says what each button does and, where you need it, when it may be pressed.</p>
+              <p>The agent tried to send the voucher first, and the screen refused. Later the order was open and the answer was there. Then it worked.</p>
+            </div>
+            <pre class="lines" tabindex="0" aria-label="The four buttons in code"><code>{{named}}</code></pre>
+          </div>
+          <div class="same kept">
+            <div class="record"><table>
+              <caption data-hand>The record</caption>
+              <thead><tr><th scope="col">Print</th><th scope="col">Who</th><th scope="col">Button</th><th scope="col">Changed</th></tr></thead>
+              <tbody>{{presses}}</tbody>
+            </table></div>
+            <div>
+              <h3 data-hand>Why is there a voucher?</h3>
+              <p>{{because}}</p>
+              <p class="asked">From a recorded run with HACI Footprint: a script pressed the buttons, as a person and as an agent. <a href="https://github.com/footprintjs/footprintjs.github.io/blob/main/record/trail.mjs">The code of this run</a></p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="made-for" id="made-for" aria-labelledby="made-for-title">
+        <div class="wide">
+          <h2 id="made-for-title" data-hand>Both leave a connected record.</h2>
+          <p class="under">Lines in a log stand alone. In this record, a print points back to the ones that it used. An AI can follow that when it works on your app.</p>
+          <ul class="four">
+            <li>{{understand}}<h3 data-hand>Understand</h3><p>Each step and each button has its name in the code. The AI can read what there is before it changes anything.</p></li>
+            <li>{{better}}<h3 data-hand>Build</h3><p>It adds a step or a button under its own name, and you can see where it belongs.</p></li>
+            <li>{{debug}}<h3 data-hand>Debug</h3><p>It starts at the wrong result, and walks back through the record to what led there.</p></li>
+            <li>{{watch}}<h3 data-hand>Watch</h3><p>Runs and presses leave a record, so you can look at what people and agents did.</p></li>
+          </ul>
+          <p class="asked">This is what the patterns are made for. How much they help an AI, we have not measured yet.</p>
+        </div>
+      </section>
+
       <section class="look" id="look" aria-labelledby="look-title">
         <div class="wide">
           <h2 id="look-title" data-hand>One run. Three ways to look at it.</h2>
@@ -212,19 +266,19 @@
       <section class="family" id="family" aria-labelledby="family-title">
         <div class="wide">
           <h2 id="family-title" data-hand>What is built from what</h2>
-          <p class="under">Two parts are at the heart, and the others are made with them.</p>
+          <p class="under">Two parts are at the heart, and each library around them is made with both.</p>
           <div class="heart">
             {{system}}
             <dl>
-              <div class="is-idea"><dt data-hand>The idea</dt><dd>Work leaves prints, so you can walk back.</dd></div>
+              <div class="is-idea"><dt data-hand>The idea</dt><dd>Work leaves connected prints, so you and your AI can walk back.</dd></div>
               <div class="is-inner"><dt data-hand>The two parts</dt><dd><a href="https://footprintjs.github.io/footPrint/">footprintjs</a> is the flowchart pattern in JavaScript and TypeScript: it runs your plan. <a href="https://footprintjs.github.io/foottrace/">foottrace</a> is the record, and the way back through it. Every library on the outer ring needs both.</dd></div>
               <div class="is-plan"><dt data-hand>With a plan</dt><dd>Somebody draws the steps first, and each run follows them: an AI agent, a small shop, a film. That is <a href="/blog/the-flowchart-pattern/">the flowchart pattern</a>.</dd></div>
               <div class="is-trail"><dt data-hand>Without a plan</dt><dd>Apps and charts that people use as they like. An agent can use the same screen, and act on it. Each action leaves a print. That is <a href="/blog/the-trail-pattern/">the trail pattern</a>.</dd></div>
             </dl>
           </div>
-          <p class="asked">Drawn from what the published packages need, asked on {{asked}}. Two small helpers are not in the picture: ContextFootprint, which AgentFootprint needs, and footprint-story, which StoryReel and StoryDeck need.</p>
-          <h3 class="each" data-hand>Each of them</h3>
-          <p class="under">Separate libraries, each with its own dependencies and limits.</p>
+          <p class="asked">Drawn from what the published packages need, asked on {{asked}}. AgentFootprint also needs the small helper ContextFootprint, and StoryReel and StoryDeck also need footprint-story.</p>
+          <h3 class="each" data-hand>The whole family</h3>
+          <p class="under">All of them, with the viewers and helpers that are not in the picture. They are separate libraries, each with its own dependencies and limits.</p>
           <div class="groups">
 {{family}}
           </div>

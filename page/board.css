@@ -84,14 +84,42 @@ h1 { isolation: isolate; }
 .code-name.view { fill: light-dark(#6a41c2, #c9adff); }
 
 .same { display: grid; gap: 1.25rem 3rem; align-items: center; margin-top: 2.25rem; }
+.same > * { min-width: 0; }
 .same p { margin-top: 0.7rem; color: var(--soft); }
 .lines { margin: 0; padding: 1.1rem 1.25rem; overflow-x: auto; font: 500 0.92rem/1.95 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+.lines code { font: inherit; }
 .lines b { color: light-dark(#1f4fc4, #ffd36b); }
 .born { margin-top: 2.25rem; text-align: center; font-size: clamp(1.7rem, 1.2rem + 1.9vw, 2.5rem); color: var(--blue); }
 
 .four { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: 1.75rem 2rem; margin-top: 2rem; }
 .four .doodle { max-width: 14rem; margin: 0 0 0.8rem; }
 .four p { margin-top: 0.4rem; color: var(--soft); }
+
+/* the other pattern: prints that nobody planned, and the record that they leave */
+.feet.you { fill: var(--blue); }
+.feet.agent { fill: var(--red); }
+.feet.run { fill: light-dark(#e6a700, #ffc83a); }
+.doodle .light { stroke: none; }
+.doodle .light.red { fill: #ff8f7a; }
+.doodle .light.gold { fill: #ffc83a; }
+.doodle .light.green { fill: #7ccf9f; }
+.sheet-card p a, .asked a { color: var(--link); }
+.record { border: 2.5px solid var(--ink); border-radius: var(--drawn); background: var(--card); overflow: clip; }
+.record table { width: 100%; border-collapse: collapse; }
+.record caption { padding: 0.35rem 1.1rem 0.5rem; background: light-dark(#ffe29a, #574612); font-size: 1.75rem; font-weight: 700; text-align: left; }
+.record :is(th, td) { padding: 0.5rem 0.7rem; text-align: left; vertical-align: baseline; }
+.record th { color: var(--soft); font-size: 0.9rem; font-weight: 600; }
+.record tr > :first-child { padding-left: 1.1rem; }
+.record td:first-child { color: light-dark(#8a5700, #ffd36b); font-weight: 700; }
+.record td { border-top: 1.5px solid var(--line); }
+.record .behind td { background: light-dark(#d6f5e3, #17422f); }
+.record .user td:nth-child(2) { color: var(--blue); font-weight: 650; }
+.record .agent td:nth-child(2) { color: var(--red); font-weight: 650; }
+.same :is(p, .record) code { font: 600 0.92em 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; white-space: nowrap; }
+.record code { display: block; }
+.board :is(.under, .same p) { text-wrap: pretty; }
+@media (max-width: 30rem) { .record :is(th, td) { padding-inline: 0.4rem; font-size: 0.92rem; } .record tr > :first-child { padding-left: 0.8rem; } .record code { font-size: 0.8em !important; } }
+@media (max-width: 23rem) { .record code { white-space: normal !important; } }
 
 /* the road, and the libraries at its end */
 .road { display: block; width: 100%; height: clamp(7rem, 14vw, 11.5rem); margin-top: 1rem; }
