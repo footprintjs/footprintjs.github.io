@@ -25,8 +25,9 @@ if (story && page.classList.contains('flies')) {
     console.warn('The story cannot play in 3D here.', error);
   });
 }
-// who turns the phone stays at the line they were reading
-keepPlace(bar, story, [...document.querySelectorAll(':is(main, .end) :is(h2, h3, p, li, dt, dd, table, [role=img])')].filter((line) => !story?.contains(line)));
+// who turns the phone stays at the line they were reading. A story in 3D is one piece, and without 3D its words are lines like all others
+const stage = story?.querySelector('.stage');
+keepPlace(bar, document.querySelectorAll(':is(main, .end) :is(#story, h1, h2, h3, p, li, dt, dd, table, pre, [role=img])'), () => (page.classList.contains('flies') ? stage : null));
 // the pen draws a heading or a drawing when a reader comes to it
 const drawn = document.querySelectorAll('[data-draws]');
 if ('IntersectionObserver' in window) {
