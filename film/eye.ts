@@ -49,6 +49,9 @@ export function glide(keys: readonly (readonly number[])[], at: number, which: n
   return (2 * u3 - 3 * u2 + 1) * a[which]! + (u3 - 2 * u2 + u) * long * pace(n - 1) + (3 * u2 - 2 * u3) * b[which]! + (u3 - u2) * long * pace(n);
 }
 
+/** Whether the story is told for a high window: then the trail lies below the flow and not beside it. The eye and the things ask the same question. */
+export const isHigh = (width: number, height: number): boolean => width <= height;
+
 /** The part of the window that the words leave free, in pixels. */
 export interface Room { readonly x: number; readonly y: number; readonly wide: number; readonly tall: number }
 /** At the beginning, while the story goes on, and at the end. */
@@ -73,7 +76,7 @@ export function eye(): Eye {
       camera.aspect = w / h;
     },
     look(t, clock, [right, up]) {
-      const keys = width > height ? WIDE : NARROW;
+      const keys = isHigh(width, height) ? NARROW : WIDE;
       const value = (which: number) => glide(keys, t, which);
       const [goes, ends] = [ease.inOut(win(0.4, 0.75, t)), ease.inOut(win(T.away, T.there, t))];
       const room = (name: keyof Room) => lerp(lerp(rooms[0][name], rooms[1][name], goes), rooms[2][name], ends);

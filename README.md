@@ -58,7 +58,7 @@ These are different libraries, with different dependencies and maturity. They do
 
 Made by the build, so do not edit them by hand: `index.html`, `home.css`, `board.css`, `home.js`, `library.css`, `llms.txt`, `footprint-blueprint/`, `smallbusiness-footprint/`, `assets/pictures/`, `assets/film/`, and the library list in `story/index.html`.
 
-The page is complete without scripts: the pictures then show one still moment, as they do for readers who ask for less motion. `assets/og.png`, `og-blueprint.png` and `og-smallbusiness.png` are the tops of the three pages at 1200 × 630. `assets/logo.svg` is the source of the mark; the favicons and the copies in `blog/`, `primer/` and `storydeck/` are rendered from it.
+The page is complete without scripts: the pictures then show one still moment, as they do for readers who ask for less motion. A visitor can also stop all that moves by itself; the story in 3D then still goes with the scrolling. `assets/og.png`, `og-blueprint.png` and `og-smallbusiness.png` are the tops of the three pages at 1200 × 630. `assets/logo.svg` is the source of the mark; the favicons and the copies in `blog/`, `primer/` and `storydeck/` are rendered from it.
 
 Show missing evidence as unknown, and claim no saving without a measurement that others can repeat. Check a change in light and dark, on a narrow phone, with the keyboard, and with reduced motion.
 

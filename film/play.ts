@@ -18,8 +18,10 @@ export function play(root: HTMLElement): void {
   const names = new Map([...root.querySelectorAll<HTMLAnchorElement>('[data-isle]')].map((name) => [name.dataset['isle']!, name]));
   const told = JSON.parse(one('[data-told]').textContent!) as Told;
   const page = document.documentElement;
-  const narrow = innerWidth <= innerHeight;
-  const film: Film = open(canvas, told, narrow);
+  /** Whether anything may move by itself. A visitor can stop it, here and for all pictures of the page. The story still goes with the page. */
+  const lives = () => page.classList.contains('moves');
+  const small = innerWidth <= innerHeight;
+  const film: Film = open(canvas, told, small);
 
   const dark = matchMedia('(prefers-color-scheme: dark)');
   const night = () => { film.night(page.dataset['theme'] ? page.dataset['theme'] === 'dark' : dark.matches); wake(); };
@@ -47,7 +49,7 @@ export function play(root: HTMLElement): void {
     const now = SAYS.findIndex(([from, until]) => t >= from && t < until);
     if (now === part) return;
     part = now;
-    cards.forEach((card, i) => { card.classList.toggle('on', i === now); card.inert = i !== now; });
+    cards.forEach((card, i) => card.classList.toggle('on', i === now));
     if (now >= 0) stops.forEach((stop, i) => { stop.classList.toggle('past', i <= now); if (i === now) stop.setAttribute('aria-current', 'step'); else stop.removeAttribute('aria-current'); });
     root.dataset['part'] = String(now);
     stage.classList.toggle('ends', now === cards.length - 1);
@@ -61,11 +63,13 @@ export function play(root: HTMLElement): void {
     const moves = Math.abs(want - t) > 0.0004;
     t = moves ? t + (want - t) * (1 - Math.exp(-passed * 8.5)) : want;
     quiet = moves ? 0 : quiet + passed;
-    clock += passed;
-    if (t < 0.6) ink = clamp(ink + passed / DRAWS);
+    if (lives()) {
+      clock += passed;
+      if (t < 0.6) ink = clamp(ink + passed / DRAWS);
+    }
     for (const i of [0, 1] as const) lean[i] += (mouse[i] - lean[i]) * (1 - Math.exp(-passed * 4));
     show();
-    frame = seen && !document.hidden && quiet < RESTS && fixed === undefined ? requestAnimationFrame(tick) : 0;
+    frame = seen && !document.hidden && (moves || quiet < (lives() ? RESTS : 0)) && fixed === undefined ? requestAnimationFrame(tick) : 0;
   };
   function wake() {
     quiet = 0;
@@ -87,7 +91,7 @@ export function play(root: HTMLElement): void {
     const least = later.reduce((a, b) => (b.wide * b.tall < a.wide * a.tall ? b : a));
     // at the end the names of the libraries stand under their islands, and they need room too
     const last = free(cards.at(-1)!);
-    film.resize(width, height, Math.min(devicePixelRatio, narrow ? 2 : 1.75), [free(cards[0]!), least, { ...last, tall: last.tall - NAMES }]);
+    film.resize(width, height, Math.min(devicePixelRatio, small ? 2 : 1.75), [free(cards[0]!), least, { ...last, tall: last.tall - NAMES }]);
     paper();
     if (t >= 0) show();
     wake();
@@ -95,7 +99,7 @@ export function play(root: HTMLElement): void {
   for (const each of [stage, ...cards]) sizes.observe(each);
   new IntersectionObserver((all) => { seen = all.at(-1)!.isIntersecting; wake(); }).observe(stage);
   for (const [on, name] of [[window, 'scroll'], [document, 'visibilitychange'], [canvas, 'webglcontextrestored']] as const) on.addEventListener(name, wake, { passive: true });
-  if (matchMedia('(hover: hover)').matches) root.addEventListener('pointermove', ({ clientX, clientY }) => { mouse[0] = (clientX / innerWidth) * 2 - 1; mouse[1] = (clientY / innerHeight) * 2 - 1; wake(); }, { passive: true });
+  if (matchMedia('(hover: hover)').matches) root.addEventListener('pointermove', ({ clientX, clientY }) => { if (!lives()) return; mouse[0] = (clientX / innerWidth) * 2 - 1; mouse[1] = (clientY / innerHeight) * 2 - 1; wake(); }, { passive: true });
   stops.forEach((stop, i) => stop.addEventListener('click', (event) => {
     event.preventDefault();
     const { top, height } = root.getBoundingClientRect();
@@ -103,6 +107,7 @@ export function play(root: HTMLElement): void {
   }));
   dark.addEventListener('change', night);
   new MutationObserver(night).observe(page, { attributes: true, attributeFilter: ['data-theme'] });
+  new MutationObserver(wake).observe(page, { attributes: true, attributeFilter: ['class'] });
   root.addEventListener('film:to', (event) => { const { detail } = event as CustomEvent<number | undefined>; fixed = detail; if (detail !== undefined) { t = detail; ink = 1; clock = 3 + detail; } frame = 0; show(); wake(); });
   night();
   root.dataset['ready'] = '';
