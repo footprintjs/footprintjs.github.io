@@ -8,7 +8,7 @@ import type { Line } from '../strokes.ts';
 import { pen } from './board.ts';
 
 /** What it does at a moment: how it turns its head, and how much it doubts. */
-export interface Mood { readonly turn: number; readonly nod: number; readonly doubt: number; readonly points: number }
+export interface Mood { readonly turn: number; readonly nod: number; readonly doubt: number; readonly points: number; /** How far it holds up the hand on the side of the reader's left. */ readonly holds?: number }
 export function robotOf(to: Object3D, shell = '#ffffff', band = '#dfe6f5'): (mood: Mood, clock: number) => Group {
   const one = put(to, new Group());
   const body = put(one, new Group(), [0, 1.35, 0]);
@@ -33,11 +33,11 @@ export function robotOf(to: Object3D, shell = '#ffffff', band = '#dfe6f5'): (moo
   solid(top, box(2.1, 1.24, 0.12, 0.5, 9), flat('#16224f'), [0, 0, 0.92], { line: 0, shadow: false });
   const eyes = [-0.46, 0.46].map((x) => solid(top, box(0.34, 0.52, 0.06, 0.16), flat('#8fd0ff'), [x, 0.02, 1], { line: 0, shadow: false }));
   const tip = solid(top, ball(0.19, 14), '#ffc83a', [0, 1.62, 0]);
-  return ({ turn, nod, doubt, points }, clock) => {
+  return ({ turn, nod, doubt, points, holds = 0 }, clock) => {
     body.position.y = 1.35 + Math.sin(clock * 1.7) * 0.07;
     top.position.y = 3.4 + Math.sin(clock * 1.7 - 0.5) * 0.1;
     top.rotation.set(nod, turn, doubt * Math.sin(clock * 1.2) * 0.13);
-    arms[0]!.rotation.set(0, 0, -0.24 - doubt * 1.9 + Math.sin(clock * 1.7) * 0.05);
+    arms[0]!.rotation.set(0, 0, -0.24 - doubt * 1.9 - holds * 1.75 + Math.sin(clock * 1.7) * 0.05);
     arms[1]!.rotation.set(-points * 1.3, 0, 0.24 + points * 0.55 - Math.sin(clock * 1.7) * 0.05);
     const blink = Math.abs(((clock * 0.27) % 1) - 0.5) < 0.018 ? 0.12 : 1;
     eyes.forEach((eye, i) => { eye.scale.set(1, blink * (doubt > 0.5 && i ? 0.55 : 1), 1); eye.position.x = (i ? 0.46 : -0.46) + clamp(turn, -0.5, 0.5) * 0.16; });

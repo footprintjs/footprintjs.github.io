@@ -174,7 +174,7 @@
             <div class="sheet-card">
               <h3 data-hand>Without a plan</h3>
               {{wandering}}
-              <p>How your app is used. You name what can be done, and a person or an agent picks what comes next. The prints show the way. That is <a href="/blog/the-trail-pattern/">the trail pattern</a>.</p>
+              <p>How your app is used. You name what can be done, and a person or an agent picks what comes next. The prints show the way. That is <a href="/blog/the-trail-pattern/">the interaction trail pattern</a>.</p>
             </div>
           </div>
           <p class="plus" aria-hidden="true">=</p>
@@ -184,8 +184,26 @@
               <h3 data-hand>Many apps have both</h3>
               <p>Then one sits inside the other: using the app starts its work. Here an agent sends a voucher, and a flowchart decides how much it is worth.</p>
               <p>{{joined}}</p>
-              <p class="asked">From a recorded run with HACI Footprint and footprintjs: a script pressed the buttons. The app gives each run the name of the press that started it, so the way back goes through both records. <a href="https://github.com/footprintjs/footprintjs.github.io/blob/main/record/trail.mjs">The code of this run</a></p>
+              <p class="asked">From a recorded run with HACI Footprint and footprintjs: a script pressed the buttons. The app gives each run the name of the press that started it, so the way back goes through both records. <a href="https://github.com/footprintjs/footprintjs.github.io/tree/main/record/desk">The code of this run</a></p>
             </div>
+          </div>
+          <div class="sheet-card both how-trail">
+            {{beside}}
+            <div>
+              <h3 data-hand>How do the prints get there?</h3>
+              <p>Your app stays as it is. It can be MVC, React or any other pattern: a button calls your function when somebody clicks it. What comes beside it is event registration, and the library gives you the API for that:</p>
+              <ol>
+                <li>You give the button a name.</li>
+                <li>You register your own function under that name. An agent asks for the name, and the same function runs.</li>
+                <li>Listeners take the notes: they hear the clicks of people, and what changes in the app.</li>
+              </ol>
+              <p>One screen has one trail. Whoever acts next, their print comes after the last one, as a baton goes from hand to hand. Somebody at another computer leaves a trail of their own.</p>
+            </div>
+            <div class="codes">
+              <div><h4 data-hand>Your app, as it is</h4><pre class="lines" tabindex="0" aria-label="The button in the code of the app"><code>{{was}}</code></pre></div>
+              <div><h4 data-hand>What comes beside it</h4><pre class="lines new" tabindex="0" aria-label="The three things that come beside the button"><code>{{added}}</code></pre></div>
+            </div>
+            <p class="asked">These lines ran, with HACI Footprint: <a href="https://github.com/footprintjs/footprintjs.github.io/blob/main/record/desk/app.js">the app</a> and <a href="https://github.com/footprintjs/footprintjs.github.io/blob/main/record/desk/trail.js">what comes beside it</a>, each in a file of its own.</p>
           </div>
           <div class="same">
             <div>
@@ -204,7 +222,7 @@
             <div>
               <h3 data-hand>Why is there a voucher?</h3>
               <p>{{because}}</p>
-              <p class="asked">From a recorded run with HACI Footprint: a script pressed the buttons, as a person and as an agent. <a href="https://github.com/footprintjs/footprintjs.github.io/blob/main/record/trail.mjs">The code of this run</a></p>
+              <p class="asked">From a recorded run with HACI Footprint: a script pressed the buttons, as a person and as an agent. <a href="https://github.com/footprintjs/footprintjs.github.io/tree/main/record/desk">The code of this run</a></p>
             </div>
           </div>
         </div>
@@ -286,7 +304,7 @@
               <div class="is-idea"><dt data-hand>The idea</dt><dd>Work leaves connected prints, so you and your AI can walk back.</dd></div>
               <div class="is-inner"><dt data-hand>The two parts</dt><dd><a href="https://footprintjs.github.io/footPrint/">footprintjs</a> is the flowchart pattern in JavaScript and TypeScript: it runs your plan. <a href="https://footprintjs.github.io/foottrace/">foottrace</a> is the record, and the way back through it. Every library on the outer ring needs both.</dd></div>
               <div class="is-plan"><dt data-hand>With a plan</dt><dd>How something works. Somebody draws the steps first, and each run follows them: the loop of an AI agent, a small shop, a film. That is <a href="/blog/the-flowchart-pattern/">the flowchart pattern</a>.</dd></div>
-              <div class="is-trail"><dt data-hand>Without a plan</dt><dd>How something is used. In an app or a chart, a person or an agent picks what comes next, and their actions leave prints. That is <a href="/blog/the-trail-pattern/">the trail pattern</a>.</dd></div>
+              <div class="is-trail"><dt data-hand>Without a plan</dt><dd>How something is used. In an app or a chart, a person or an agent picks what comes next, and their actions leave prints. That is <a href="/blog/the-trail-pattern/">the interaction trail pattern</a>.</dd></div>
             </dl>
           </div>
           <p class="asked">Drawn from what the published packages need, asked on {{asked}}. AgentFootprint also needs the small helper ContextFootprint, and StoryReel and StoryDeck also need footprint-story.</p>

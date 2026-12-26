@@ -70,7 +70,7 @@ export function flow(to: Object3D, face: Object3D, told: Told): Act {
   const touches = (id: string, other: string): Spot => { const [x, y] = spot(id); return Math.abs(x - spot(other)[0]) > W / 2 ? beyond([x, y], D) : id === 'rule' ? [x + 0.82, y + 0.12] : beyond([x + 0.62, y], D); };
   const arcs = behind.slice(1).map((id, i) => ({ draw: arc(face, touches(behind[i]!, id), touches(id, behind[i]!), UP), from: found[behind[i]!]! + 0.02, until: found[id]! }));
 
-  const asks = person(to, { at: [6.35, 0, 3.5], turn: -0.42, comes: T.asks - 0.14, until: T.walked - 0.04, says: [{ text: 'Why?', from: T.asks, until: T.walked }] });
+  const asks = person(to, { stays: [{ at: [6.35, 0, 3.5], turn: -0.42, comes: T.asks - 0.14, until: T.walked - 0.04 }], says: [{ text: 'Why?', from: T.asks, until: T.walked }] });
   const plays = sheet(to, told, came, found);
   const above = (id: string, text: string, from: number, until: number, color?: string) => {
     // beside its block, so that the names and the way back stay free
