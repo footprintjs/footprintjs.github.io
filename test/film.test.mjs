@@ -77,6 +77,7 @@ test('the lines of code about the buttons are lines of the two files that ran', 
 test('the app knows nothing of what comes beside it, and ends the same without it', () => {
   assert.match(said('Your app is already there.'), /a button calls your function when somebody clicks it\. That stays as it is\.$/);
   assert.doesNotMatch(app.replace(/\/\*[^]*?\*\/|\/\/.*/g, ''), /hcifootprint|session|trail|watchPage|registerActions|serveToAgent/);
+  assert.ok(html.includes('Here your app runs as it always did, and the library listens beside it.'));
   assert.deepEqual(session.withoutTrail, session.state);
 });
 
