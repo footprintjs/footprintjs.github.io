@@ -52,7 +52,7 @@ a { color: inherit; text-underline-offset: 0.2em; }
 .hero-in { display: grid; gap: 1rem clamp(1rem, 4vw, 4rem); max-width: 82rem; margin-inline: auto; padding: clamp(2rem, 5vw, 4.5rem) clamp(1.1rem, 3vw, 2.5rem) clamp(2rem, 4vw, 3.5rem); }
 h1 { font-size: clamp(2.6rem, 1.7rem + 3.9vw, 4.9rem); font-weight: 750; letter-spacing: -0.04em; line-height: 1.02; }
 .why { color: var(--gold); }
-.lead { margin-top: 1.1rem; max-width: 33rem; font-size: clamp(1.1rem, 1.03rem + 0.4vw, 1.3rem); color: #dfe6ff; }
+.lead { margin-top: 0.9rem; max-width: 33rem; font-size: clamp(1.1rem, 1.03rem + 0.4vw, 1.3rem); color: #dfe6ff; }
 .go { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.5rem; }
 .button { display: inline-flex; align-items: center; min-height: 3rem; padding: 0.55rem 1.15rem; border: 1.5px solid currentColor; border-radius: 0.65rem; font-weight: 650; text-decoration: none; }
 .button.main { border-color: var(--gold); background: var(--gold); color: #1a1400; }
@@ -67,16 +67,13 @@ h1 { font-size: clamp(2.6rem, 1.7rem + 3.9vw, 4.9rem); font-weight: 750; letter-
 .run .turns i { position: absolute; inset: 0 0 auto; height: 3px; border-radius: 2px; background: var(--gold); transform-origin: left; }
 .run .turns b { display: block; font-size: 1.06rem; letter-spacing: -0.01em; }
 .run .turns span { color: #cdd8ff; font-size: 0.97rem; }
-/* all the words stand there, unless the picture moves on a phone: then each comes with its part of the picture */
+/* all the words stand there, unless the picture moves: then each comes with its part of the picture */
 html:not(.moves) .run .say { opacity: 1 !important; }
-@media (min-width: 62rem) { .run .say { opacity: 1 !important; } }
-@media (max-width: 61.99rem) {
-  .moves .run .turns { grid-template-columns: repeat(4, 1fr); grid-template-rows: auto 1fr; gap: 0 0.5rem; }
-  .moves .run .turns li { display: contents; }
-  .moves .run .turns i { position: static; display: block; grid-row: 1; }
-  .moves .run .turns li::before { display: none; }
-  .moves .run .say { grid-area: 2 / 1 / 3 / -1; padding-top: 0.8rem; }
-}
+.moves .run .turns { grid-template-columns: repeat(var(--parts), 1fr); grid-template-rows: auto 1fr; gap: 0 0.5rem; }
+.moves .run .turns li { display: contents; }
+.moves .run .turns i { position: static; display: block; grid-row: 1; }
+.moves .run .turns li::before { display: none; }
+.moves .run .say { grid-area: 2 / 1 / 3 / -1; padding-top: 0.8rem; }
 .says { margin-top: 1.1rem; font-size: 0.95rem; color: #cdd8ff; }
 .says summary { display: inline-block; padding: 0.5rem 0; cursor: pointer; text-decoration: underline; text-underline-offset: 0.2em; }
 .says pre { margin: 0.5rem 0; padding: 1rem; overflow-x: auto; border-radius: 0.65rem; background: #060d24; color: #e8eeff; font: 500 0.82rem/1.6 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
@@ -173,9 +170,11 @@ main > section:not(.hero) { padding-block: clamp(3.25rem, 7.5vw, 6rem); }
 
 @media (min-width: 62rem) {
   .hero-in { grid-template-columns: minmax(0, 0.82fr) minmax(0, 1fr); align-items: center; }
-  .run .turns { grid-template-columns: repeat(4, 1fr); gap: 1.1rem; }
-  .run .turns b { font-size: 1rem; line-height: 1.3; margin-bottom: 0.2rem; }
-  .run .turns span { display: block; font-size: 0.9rem; line-height: 1.45; }
+  html:not(.moves) .run .turns { grid-template-columns: repeat(3, 1fr); gap: 1.1rem; }
+  .run .turns b { line-height: 1.3; margin-bottom: 0.2rem; }
+  .run .turns span { display: block; line-height: 1.45; }
+  .moves .run .turns b { font-size: 1.25rem; }
+  .moves .run .turns span { font-size: 1.05rem; }
 }
 @media (max-width: 52rem) {
   .top-in { grid-template-columns: 1fr auto; padding-block: 0.35rem 0; }

@@ -1,0 +1,68 @@
+{
+  "asked": "2026-12-25",
+  "packages": {
+    "foottrace": {
+      "version": "4.6.3",
+      "needs": []
+    },
+    "footprintjs": {
+      "version": "17.0.0",
+      "needs": [
+        "foottrace"
+      ]
+    },
+    "agentfootprint": {
+      "version": "22.1.3",
+      "needs": [
+        "contextfootprint",
+        "footprintjs",
+        "foottrace"
+      ]
+    },
+    "hcifootprint": {
+      "version": "5.4.1",
+      "needs": [
+        "footprintjs",
+        "foottrace"
+      ]
+    },
+    "vizfootprint": {
+      "version": "11.6.0",
+      "needs": [
+        "footprintjs",
+        "foottrace"
+      ]
+    },
+    "footprint-blueprint": {
+      "version": "4.0.0",
+      "needs": [
+        "footprintjs",
+        "foottrace"
+      ]
+    },
+    "smallbusiness-footprint": {
+      "version": "4.0.0",
+      "needs": [
+        "footprint-blueprint",
+        "footprintjs",
+        "foottrace"
+      ]
+    },
+    "footprint-storyreel": {
+      "version": "0.61.1",
+      "needs": [
+        "footprint-story",
+        "footprintjs",
+        "foottrace"
+      ]
+    },
+    "footprint-storydeck": {
+      "version": "0.45.0",
+      "needs": [
+        "footprint-story",
+        "footprintjs",
+        "foottrace"
+      ]
+    }
+  }
+}

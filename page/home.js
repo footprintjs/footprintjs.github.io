@@ -4,10 +4,35 @@ import { playPictures } from './assets/pictures/play.js';
 playPictures();
 
 const page = document.documentElement;
+/* The story in 3D. Its file is large, so it comes after everything that can be read. If it cannot play here, the drawn picture stays. */
+const story = document.getElementById('story');
+if (story && page.classList.contains('flies')) {
+  const bar = document.querySelector('.top');
+  new ResizeObserver(() => page.style.setProperty('--bar', `${bar.offsetHeight}px`)).observe(bar);
+  import('./assets/film/film.js').then(({ play }) => play(story)).catch((error) => {
+    // the drawn picture is shorter. A reader who asked for a part of the page gets there, and one who is already below the story stays where they are
+    const asked = document.getElementById(location.hash.slice(1));
+    const below = document.getElementById('pattern');
+    const before = below.getBoundingClientRect().top;
+    page.style.overflowAnchor = 'none'; // some browsers would move the page too
+    page.classList.remove('flies');
+    const goes = asked && asked !== story ? () => asked.scrollIntoView({ behavior: 'instant' }) : before < innerHeight ? () => scrollBy({ top: below.getBoundingClientRect().top - before, behavior: 'instant' }) : () => {};
+    goes();
+    // and once more when the page has its new height
+    requestAnimationFrame(() => requestAnimationFrame(() => { goes(); page.style.overflowAnchor = ''; }));
+    console.warn('The story cannot play in 3D here.', error);
+  });
+}
 // a reader who asked for less motion keeps all the words of the first picture
 if (!matchMedia('(prefers-reduced-motion: reduce)').matches) page.classList.add('moves');
 // and so does one who stops the pictures
 for (const button of document.querySelectorAll('[data-play-pictures]')) button.addEventListener('click', () => page.classList.toggle('moves', button.dataset.state === 'playing'));
+// the pen draws a heading or a drawing when a reader comes to it
+const drawn = document.querySelectorAll('[data-draws]');
+if ('IntersectionObserver' in window) {
+  const eye = new IntersectionObserver((seen) => { for (const { isIntersecting, target } of seen) if (isIntersecting) { target.classList.add('drawn'); eye.unobserve(target); } }, { rootMargin: '0px 0px -12% 0px' });
+  for (const one of drawn) eye.observe(one);
+} else for (const one of drawn) one.classList.add('drawn');
 document.getElementById('theme').addEventListener('click', () => {
   const dark = page.dataset.theme ? page.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
   page.dataset.theme = dark ? 'light' : 'dark';

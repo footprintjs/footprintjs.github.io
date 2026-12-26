@@ -2,7 +2,8 @@
 import type { World } from './kit/iso.ts';
 
 export const WORLDS = {
-  run: { near: '#1d3f8f', far: '#0a1638', top: '#3f68cf', left: '#17306f', right: '#2549a0', edge: '#a9c4ff' },
+  // the whiteboard, and on it blocks in the blue of the marker
+  run: { near: '#ffffff', far: '#ffffff', top: '#3f6bdc', left: '#1d3a8f', right: '#2b51b8', edge: '#16224f' },
   footprintjs: { near: '#a2431c', far: '#3d1109', top: '#cf6430', left: '#6b260f', right: '#96401b', edge: '#ffc7a1' },
   agentfootprint: { near: '#8c6400', far: '#2f2000', top: '#b98a12', left: '#5a3f00', right: '#7f5c05', edge: '#ffe08a' },
   hcifootprint: { near: '#0b6a67', far: '#042d33', top: '#17898a', left: '#07464a', right: '#0e6567', edge: '#83ece6' },

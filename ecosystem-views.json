@@ -1340,6 +1340,10 @@
       "a": "Build the agent with AgentFootprint. It records what the model was shown, which tools ran and what they gave back. Start at the answer and walk back, or look at the run in Why Lens. An LLM can put the findings into words, but it does not write the record."
     },
     {
+      "q": "Flowchart or trail: which one do I need?",
+      "a": "Ask who picks the next step. If your code picks it, draw a flowchart: that is for how your app works. It is also right when the code stops to ask a person, such as for an approval, and then goes on. If a person or an AI may pick what comes next, name what can be done and keep the trail: that is for how your app is used. An AI agent has both. AgentFootprint draws its loop as a flowchart: ask the model, use the tool, ask again. Inside it, the model picks the tool."
+    },
+    {
       "q": "Do I have to rewrite my app?",
       "a": "No. A new app can be built as a flow from the start, and then the record comes with it. For what is already there you connect the parts: HACI Footprint for a web app, VizFootprint for charts, Datapipeline for collectors, footprintjs-ml around your own trainer."
     },

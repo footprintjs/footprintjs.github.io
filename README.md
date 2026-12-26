@@ -21,7 +21,11 @@ The home page is built round one idea. A record is notes with edges between them
 
 Either way you get a stitched record you can walk back and replay. A side effect is an audit trail for security monitoring. Default stitching can still have gaps, and record formats and capture limits differ by library.
 
-The top of the home page ends with a solar system: the flowchart pattern is the middle, and seven of the libraries go around it. Smallbusiness is the moon of Blueprint, because it is built on it. `pictures/planets.ts` draws what stands on each planet. The last shot of the film draws all of them, and there the rings carry the two categories.
+The story at the top of the home page shows both ways, each in the same three steps: the code, the run with its record, and the way back. Before the second one it shows the work itself: two people and an agent at one screen, and each of them picks another next step. That part is drawn, and the page says so. Then one button of the screen opens, and a small flowchart stands in it. The story ends with two patterns and one family. Where somebody drew a plan, roads lead from the whiteboard to footprintjs, foottrace, AgentFootprint, Blueprint and StoryReel, and Smallbusiness stands next to Blueprint, because it is built on it. Where nobody drew one, prints lead to HACI Footprint and VizFootprint. foottrace also has a road to HACI Footprint, because it reads its record; VizFootprint keeps a record of its own kind.
+
+The flowchart pattern is for how an app works, and the trail pattern is for how it is used. To tell the two apart, ask who picks the next step. If the code picks it, there is a plan, also when the code stops to ask a person and then goes on. If a person or an AI may pick it, there is a trail. Do not sort them by build time and runtime: a flowchart has both. One app can have both patterns, one inside the other: in `record/trail.mjs` an agent presses a button of a screen, the press starts a flowchart, and the way back goes through both records. The app gives the run the name of the press; the libraries do not do that by themselves.
+
+Below it, `pictures/system.ts` draws what is built from what as a sun with its planets, and `pictures/planets.ts` draws what stands on each. The rings are the needs of the published packages, kept in `record/needs.json`: if a package needs something else, the build stops. `node record/needs.mjs > record/needs.json` asks them again.
 
 ## Libraries
 
@@ -37,21 +41,22 @@ These are different libraries, with different dependencies and maturity. They do
 
 ## Editing and previewing
 
-`npm run build` puts the finished files together (Node 24, nothing to install). `npm test` checks that they are up to date, that the links inside the site work, and that the words claim no saving. `npm start` serves the site on http://127.0.0.1:4482/.
+`npm run build` puts the finished files together (Node 24, nothing to install). `npm test` checks that they are up to date, that the links inside the site work, and that the words claim no saving. `npm run film` puts the story in 3D into one file; only this needs `npm install`. `npm start` serves the site on http://127.0.0.1:4482/.
 
 | Where | What |
 |---|---|
 | `page/` | The front page: `home.html` (words and order), `home.css`, `home.js`, `tiles.json` (the six tiles). |
 | `page/library/` | The pages of Blueprint and Smallbusiness: one shell, the words of each, and what they add to `home.css`. Their pictures are in `pictures/business/`. The people in the first part of the story of Smallbusiness come from the film “Your app explains itself”: `pictures/business/cast/` has them as paths, and the script that wrote them; `pictures/business/film/` has the scenes. `scripts/stage.mjs` and `stage.css` tell a story in one place: the picture, the words of the moment, and a card for each recorded answer. `page/library/smallbusiness.css` makes that page the light one: cream, blush and dusty rose. |
 | `ecosystem-views.json` | The libraries, their links, the family list, the questions, and all words of the film. |
-| `pictures/` | The moving pictures, drawn from code. `kit/` comes from the site of footprintjs (`docs-site/src/motion`) with two additions: a green face for a step that was found, and a walk that can end early. |
-| `record/` | The run at the top of the page. `cd record && npm install && npm run record` runs it again and writes `refund.json`. |
+| `film/` | The story in 3D at the top of the page, with three.js. It has no clock: `play(t)` draws the moment `t`, and the scrolling is the time, so it runs in both directions. `script.ts` has the words and the times, `eye.ts` the camera for a wide and for a high window, `scene/` the things, `strokes.ts` turns the marker strokes of `pictures/kit/hand.ts` into ribbons. The build puts the drawing, the code and the recorded values into the page, and the film reads them there. `page/film.css` has the layout. A reader without WebGL, without scripts, or with less motion gets the drawn picture from `pictures/universe.ts`, which tells the same story. To look at one moment: `document.querySelector('.story').dispatchEvent(new CustomEvent('film:to', { detail: 5.6 }))`. |
+| `pictures/` | The pictures, drawn from code. `doodles.ts` and `trails.ts` are the small drawings on the page, and `pen.ts` is the pen of both. `kit/` comes from the site of footprintjs (`docs-site/src/motion`) with two additions: a green face for a step that was found, and a walk that can end early. |
+| `record/` | The run at the top of the page. `cd record && npm install && npm run record` runs it again and writes `refund.json`. `trail.mjs` is the small screen of the other pattern, made with HACI Footprint: a script presses its buttons, as a person and as an agent, and one press starts a flowchart. It writes `trail.json`. |
 | `record/business/` | The runs on the pages of Blueprint and Smallbusiness, and their first lines of code, with the packages from npm. `cd record/business && npm install && npm run record` runs them again. |
 | `films/` | The films about one feature each, for the pages of footprintjs. `films/README.md` tells how to add one. |
 | `scripts/` | The build. |
 | `story/` | The film. `film.js` draws on one canvas; `draw(t, clock)` only depends on the moment, so scrolling is scrubbing. `views.js` renders the list and owns the view switch. `FootprintFilm.seek(t)` in the console jumps to any frame. |
 
-Made by the build, so do not edit them by hand: `index.html`, `home.css`, `home.js`, `library.css`, `llms.txt`, `footprint-blueprint/`, `smallbusiness-footprint/`, `assets/pictures/`, and the library list in `story/index.html`.
+Made by the build, so do not edit them by hand: `index.html`, `home.css`, `board.css`, `home.js`, `library.css`, `llms.txt`, `footprint-blueprint/`, `smallbusiness-footprint/`, `assets/pictures/`, `assets/film/`, and the library list in `story/index.html`.
 
 The page is complete without scripts: the pictures then show one still moment, as they do for readers who ask for less motion. `assets/og.png`, `og-blueprint.png` and `og-smallbusiness.png` are the tops of the three pages at 1200 × 630. `assets/logo.svg` is the source of the mark; the favicons and the copies in `blog/`, `primer/` and `storydeck/` are rendered from it.
 

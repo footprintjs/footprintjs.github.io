@@ -2,10 +2,19 @@
   "name": "footprintjs-front-page",
   "private": true,
   "type": "module",
-  "engines": { "node": ">=24" },
+  "engines": {
+    "node": ">=24"
+  },
   "scripts": {
     "build": "node --no-warnings scripts/build.mjs",
+    "film": "node --no-warnings scripts/film.mjs",
     "test": "node --test",
     "start": "python3 -m http.server 4482 --bind 127.0.0.1"
+  },
+  "devDependencies": {
+    "@types/three": "^0.187.0",
+    "esbuild": "^0.28.2",
+    "three": "^0.187.0",
+    "typescript": "^5.9.0"
   }
 }

@@ -331,4 +331,4 @@ function foot(side: 1 | -1, ux: number, uy: number): string {
   return path;
 }
 /** What all pictures of a page share. The page has it once. */
-export const SHARED = `<pattern id="lines" width="33" height="33" patternUnits="userSpaceOnUse"><path d="M0 0H33M0 0V33" fill="none" stroke="#fff" stroke-opacity=".08"/></pattern><radialGradient id="light"><stop offset="0" stop-color="#ffc83a" stop-opacity=".55"/><stop offset="1" stop-color="#ffc83a" stop-opacity="0"/></radialGradient>`;
+export const SHARED = `<pattern id="lines" width="33" height="33" patternUnits="userSpaceOnUse"><path d="M0 0H33M0 0V33" fill="none" stroke="#fff" stroke-opacity=".08"/></pattern><pattern id="ink-lines" width="33" height="33" patternUnits="userSpaceOnUse"><path d="M0 0H33M0 0V33" fill="none" stroke="#2d66d8" stroke-opacity=".13"/></pattern><radialGradient id="light"><stop offset="0" stop-color="#ffc83a" stop-opacity=".55"/><stop offset="1" stop-color="#ffc83a" stop-opacity="0"/></radialGradient>`;

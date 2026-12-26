@@ -8,30 +8,36 @@ import { OWNER, person } from './kit/person.ts';
 import { Track } from './kit/track.ts';
 import { WORLDS } from './worlds.ts';
 
-interface Kept { readonly ran: readonly string[]; readonly state: { readonly daysAgo: number; readonly points: number; readonly answer: string }; readonly behindTheAnswer: readonly string[]; readonly says: string }
+interface Kept { readonly boxes: Readonly<Record<string, string>>; readonly ways: readonly (readonly [from: string, to: string])[]; readonly ran: readonly string[]; readonly state: { readonly daysAgo: number; readonly points: number; readonly answer: string }; readonly behindTheAnswer: readonly string[]; readonly says: string }
 const kept = JSON.parse(readFileSync(new URL('../record/refund.json', import.meta.url), 'utf8')) as Kept;
 
+/** The boxes of the flow and what leads where, as the library draws them from the code, and where each stands on the floor. */
+export const FLOW = { boxes: kept.boxes, ways: kept.ways } as const;
+export const PLACES: Readonly<Record<string, At>> = { asked: [0, 0], find: [150, 0], points: [150, 118], rule: [300, 118], pay: [300, 6], no: [300, 236] };
+
 /** For a longer story around the run: when it begins, how much quicker it goes, and how long its last look stays without the signs. */
-export interface Around { readonly start?: number; readonly quick?: number; readonly stays?: number; /** How long the found way can be looked at. */ readonly looks?: number }
+export interface Around { readonly start?: number; /** From one block to the next, while they come down. */ readonly each?: number; readonly quick?: number; readonly stays?: number; /** How long the found way can be looked at. */ readonly looks?: number }
 
-export interface Told { readonly picture: Picture; /** Where each step is in it. */ readonly steps: Readonly<Record<string, readonly [number, number]>>; /** When the walk back is over. */ readonly walked: number; readonly still: number; /** When each of its three parts begins. */ readonly turns: readonly number[]; /** What the library prints about the answer. */ readonly says: string }
+export interface Told { readonly picture: Picture; /** Where each step is in it. */ readonly steps: Readonly<Record<string, readonly [number, number]>>; /** When each block is down, in the same order. */ readonly landed: readonly number[]; /** When the walk back is over. */ readonly walked: number; readonly still: number; /** When each of its three parts begins. */ readonly turns: readonly number[]; /** What the library prints about the answer. */ readonly says: string }
 
-export function runPicture({ start = 0, quick = 1, stays = 0, looks = 3.4 }: Around = {}): Told {
+export function runPicture({ start = 0, each = 0.16, quick = 1, stays = 0, looks = 3.4 }: Around = {}): Told {
   if (kept.ran.join() !== 'asked,find,points,rule,no' || kept.behindTheAnswer.join() !== 'no,rule,find,asked') throw new Error('The run is no longer the one that the picture shows.');
   const s = new Scene(WORLDS.run, [400, 372], { letters: 1.12 });
   const big = { w: 104, d: 62, back: 17 };
-  const places: Record<string, At> = { asked: [0, 0], find: [150, 0], points: [150, 118], rule: [300, 118], pay: [300, 6], no: [300, 236] };
-  const names: Record<string, string> = { asked: 'Refund asked', find: 'Find order', points: 'Count points', rule: 'In time?', pay: 'Pay back', no: 'Say no' };
+  if (Object.keys(FLOW.boxes).join() !== Object.keys(PLACES).join()) throw new Error('The flow has other steps than the picture.');
   s.way([[[-76, 0], [150, 0], [150, 118], [300, 118], [300, 236]], [[300, 118], [300, 6]]]);
 
   // the flow comes first
   const blocks: Record<string, Block> = {};
-  Object.entries(places).forEach(([id, at], i) => {
+  const drop = 0.5;
+  const comes = (i: number) => start + 0.1 + i * each;
+  Object.entries(PLACES).forEach(([id, at], i) => {
     // a name lies where nobody walks: in front, when they come from behind
-    blocks[id] = s.block(at, names[id]!, ['points', 'no', 'pay'].includes(id) ? { ...big, back: -15 } : big);
-    blocks[id].drops(start + 0.1 + i * 0.16, 0.5, 46);
+    blocks[id] = s.block(at, FLOW.boxes[id]!, ['points', 'no', 'pay'].includes(id) ? { ...big, back: -15 } : big);
+    blocks[id].drops(comes(i), drop, 46);
   });
-  const stands = start + 1.9 / quick;
+  const landed = Object.keys(PLACES).map((_, i) => comes(i) + drop);
+  const stands = Math.max(start + 1.9 / quick, landed.at(-1)! + 0.4);
 
   // then it runs
   const { asked, find, points, rule, no } = blocks as Record<string, Block>;
@@ -75,5 +81,5 @@ export function runPicture({ start = 0, quick = 1, stays = 0, looks = 3.4 }: Aro
   s.sign(corner(rule!), `${kept.state.daysAgo} days > 30`, back + pace + 0.2, walked);
   s.sign(corner(find!), `${kept.state.daysAgo} days ago`, back + 2 * pace + 0.2, walked);
   const picture = s.done(0.6);
-  return { picture, steps: Object.fromEntries(Object.entries(blocks).map(([id, { at }]) => [id, picture.place(at)])), walked, still: ends - 0.5, turns: [0, stands, asks], says: kept.says };
+  return { picture, steps: Object.fromEntries(Object.entries(blocks).map(([id, { at }]) => [id, picture.place(at)])), landed, walked, still: ends - 0.5, turns: [0, stands, asks], says: kept.says };
 }

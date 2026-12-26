@@ -1,0 +1,309 @@
+/* The front page is one large whiteboard: headings from the marker, cards with a line drawn by hand, and in the dark a dark board. */
+.board {
+  --paper: light-dark(#f7f9fd, #111a36);
+  --card: light-dark(#ffffff, #18244a);
+  --ink: light-dark(#1d2a5c, #eef2ff);
+  --soft: light-dark(#434e78, #bac6ea);
+  --line: light-dark(#c5cfe4, #3a4a80);
+  --band: light-dark(#eaf0fb, #1d2b57);
+  --blue: light-dark(#2d66d8, #86adff);
+  --red: light-dark(#d8452e, #ff9a83);
+  --green: light-dark(#14844f, #5fdc9f);
+  --faint: light-dark(#8a96bd, #7f8fc4);
+  /* a line that is not quite straight, for everything with an edge */
+  --drawn: 1.6rem 0.5rem 1.3rem 0.4rem / 0.5rem 1.3rem 0.4rem 1.6rem;
+  background: var(--paper) radial-gradient(circle at 1px 1px, light-dark(rgb(45 102 216 / 0.17), rgb(134 173 255 / 0.13)) 1.2px, transparent 1.6px) 0 0 / 1.6rem 1.6rem;
+}
+.board .top { background: var(--paper); border-bottom: 2.5px solid var(--ink); }
+.board .brand em { color: light-dark(#b44c12, #ffab6b); }
+.board main > section:not(.hero) { padding-block: clamp(2.6rem, 6vw, 4.75rem); }
+.board :is(.look, .honest, .reading) { background: none; }
+
+/* words from the marker. The strokes are for the eye; a program reads the words */
+.read { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+[data-draws]:has(> .hand) { position: relative; letter-spacing: 0; line-height: 1.12; }
+.hand svg { display: inline-block; vertical-align: -0.333em; overflow: visible; }
+.hand path { fill: none; stroke: currentColor; stroke-width: 1.45; stroke-linecap: round; stroke-linejoin: round; }
+h3 .hand path { stroke-width: 1.3; }
+.board h2 { font-size: clamp(2.05rem, 1.5rem + 2.3vw, 3.2rem); }
+.together { white-space: nowrap; }
+.marked { position: relative; white-space: nowrap; color: var(--red); }
+.marked::before { content: ''; position: absolute; z-index: -1; inset: 42% -0.18em -0.02em; border-radius: 0.6em 0.2em 0.5em 0.15em / 0.3em 0.5em 0.2em 0.6em; background: light-dark(#ffe07a, #6b5410); transform: rotate(-1.5deg); }
+h1 { isolation: isolate; }
+
+/* the pen draws when a reader comes to it. Without the script, everything is there from the beginning */
+.moves [data-draws] .hand path, .moves .pen-line { stroke-dasharray: 1 2; stroke-dashoffset: 1.03; }
+.moves [data-draws] .late { opacity: 0; }
+.moves .drawn .hand path { stroke-dashoffset: 0; transition: stroke-dashoffset 0.42s linear calc(var(--i) * 0.17s); }
+.moves .drawn .pen-line { stroke-dashoffset: 0; transition: stroke-dashoffset 0.34s linear calc(0.15s + var(--i) * 0.09s); }
+.moves .drawn .late { opacity: 1; transition: opacity 0.3s calc(0.15s + var(--i) * 0.09s); }
+
+/* the first look */
+.board .hero { background: none; color: var(--ink); }
+.board .hero-in { padding-block: clamp(1.6rem, 4vw, 3.5rem) clamp(1.5rem, 3vw, 2.5rem); }
+.board h1 { font-size: clamp(2.75rem, 1.7rem + 4vw, 4.9rem); }
+.board .lead { max-width: 34rem; margin-top: 1.1rem; color: var(--soft); }
+.board .button { border: 2.5px solid var(--ink); border-radius: var(--drawn); background: var(--card); color: var(--ink); }
+.board .button.main { border-color: light-dark(#1d2a5c, #ffc83a); background: var(--gold); color: #1a1400; }
+
+/* the board with the story: the frame, the shelf below it and the pens on it */
+.board .run .picture { max-width: 41rem; border: 0.55rem solid light-dark(#bfc8da, #8c97b4); border-radius: 0.9rem; background: #fff radial-gradient(circle at 1px 1px, rgb(45 102 216 / 0.12) 1px, transparent 1.4px) 0 0 / 1.35rem 1.35rem; box-shadow: 0 1.1rem 2.2rem -0.9rem rgb(20 32 80 / 0.45), inset 0 0 0 1.5px light-dark(#97a3bd, #5f6b8c); }
+.board .run .picture::after { content: ''; position: absolute; z-index: 1; left: 16%; right: 16%; bottom: -1.15rem; height: 0.62rem; border-radius: 0.2rem 0.2rem 0.5rem 0.5rem; background: linear-gradient(#d8452e, #d8452e) 12% 0 / 3.2rem 0.3rem no-repeat, linear-gradient(#14935c, #14935c) 34% 0 / 3.2rem 0.3rem no-repeat, linear-gradient(#2d66d8, #2d66d8) 56% 0 / 3.2rem 0.3rem no-repeat, linear-gradient(#33436b, #33436b) 88% 0 / 4rem 0.36rem no-repeat, light-dark(#9ba6bf, #6d7896); }
+.board .run .play { margin: 1.9rem 0 0.7rem; border-color: var(--line); background: var(--card); }
+.board .run .turns li::before { background: var(--line); }
+.board .run .turns i { background: light-dark(#e6a700, #ffc83a); }
+.board .run .turns :is(span, p), .board .says { color: var(--soft); }
+.board .run .turns b { color: var(--ink); font-size: 1.2rem; }
+.board .says pre, .lines { border: 2px solid var(--ink); border-radius: var(--drawn); background: var(--card); color: var(--ink); }
+
+/* cards on the board */
+.sheet-card, .board :is(.lens, .cards :is(a, div)) { border: 2.5px solid var(--ink); border-radius: var(--drawn); background: var(--card); }
+.pair { display: grid; gap: 0.5rem; margin-top: 2rem; }
+.sheet-card { padding: 1.1rem 1.25rem 1.3rem; }
+.sheet-card h3, .four h3, .same h3 { font-size: 1.75rem; }
+.sheet-card p { color: var(--soft); }
+.plus { justify-self: center; color: var(--red); font-size: 2.6rem; font-weight: 700; line-height: 1; }
+.plus.arrow { color: var(--blue); rotate: 90deg; }
+.doodle { display: block; width: 100%; height: auto; max-height: 21rem; margin: 0.9rem 0 1rem; overflow: visible; }
+.pen-line { fill: none; stroke: var(--ink); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.pen-line.way { stroke: var(--blue); }
+.pen-line.faint { stroke: var(--faint); }
+.pen-line.asks { stroke: var(--red); }
+.pen-line.good { stroke: var(--green); }
+.pen-line.thick { stroke-width: 5; }
+.pen-line.on-note { stroke: #1d2a5c; }
+.doodle .sheet { fill: var(--card); }
+.doodle .note { fill: #ffe07a; }
+.doodle .ground { fill: rgb(20 32 80 / 0.2); }
+.doodle .pen { fill: var(--blue); }
+.doodle .pen-label { fill: #fcfdfd; }
+.doodle .nib { fill: var(--ink); }
+.code-name { font: 700 14px 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; fill: light-dark(#a86b00, #ffd36b); }
+.code-name.model { fill: var(--green); }
+.code-name.service { fill: var(--red); }
+.code-name.view { fill: light-dark(#6a41c2, #c9adff); }
+
+.same { display: grid; gap: 1.25rem 3rem; align-items: center; margin-top: 2.25rem; }
+.same > * { min-width: 0; }
+.same p { margin-top: 0.7rem; color: var(--soft); }
+.lines { margin: 0; padding: 1.1rem 1.25rem; overflow-x: auto; font: 500 0.92rem/1.95 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+.lines code { font: inherit; }
+.lines b { color: light-dark(#1f4fc4, #ffd36b); }
+.born { margin-top: 2.25rem; text-align: center; font-size: clamp(1.7rem, 1.2rem + 1.9vw, 2.5rem); color: var(--blue); }
+
+.four { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: 1.75rem 2rem; margin-top: 2rem; }
+.four .doodle { max-width: 14rem; margin: 0 0 0.8rem; }
+.four p { margin-top: 0.4rem; color: var(--soft); }
+
+/* the other pattern: prints that nobody planned, and the record that they leave */
+.feet.you { fill: var(--blue); }
+.feet.agent { fill: var(--red); }
+.feet.run { fill: light-dark(#e6a700, #ffc83a); }
+.doodle .light { stroke: none; }
+.doodle .light.red { fill: #ff8f7a; }
+.doodle .light.gold { fill: #ffc83a; }
+.doodle .light.green { fill: #7ccf9f; }
+.sheet-card p a, .asked a { color: var(--link); }
+.record { border: 2.5px solid var(--ink); border-radius: var(--drawn); background: var(--card); overflow: clip; }
+.record table { width: 100%; border-collapse: collapse; }
+.record caption { padding: 0.35rem 1.1rem 0.5rem; background: light-dark(#ffe29a, #574612); font-size: 1.75rem; font-weight: 700; text-align: left; }
+.record :is(th, td) { padding: 0.5rem 0.7rem; text-align: left; vertical-align: baseline; }
+.record th { color: var(--soft); font-size: 0.9rem; font-weight: 600; }
+.record tr > :first-child { padding-left: 1.1rem; }
+.record td:first-child { color: light-dark(#8a5700, #ffd36b); font-weight: 700; }
+.record td { border-top: 1.5px solid var(--line); }
+.record .behind td { background: light-dark(#d6f5e3, #17422f); }
+.record .user td:nth-child(2) { color: var(--blue); font-weight: 650; }
+.record .agent td:nth-child(2) { color: var(--red); font-weight: 650; }
+.pair + .plus { margin-block: 0.9rem; text-align: center; }
+.both { display: grid; gap: 1rem clamp(1.5rem, 4vw, 3rem); align-items: center; }
+.both > * { min-width: 0; }
+.both :is(h3, p) + p { margin-top: 0.6rem; }
+.both + .same { margin-top: 3rem; }
+:is(.both p, .same p, .record) code { font: 600 0.92em 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; white-space: nowrap; }
+.record code { display: block; }
+.board :is(.under, .same p) { text-wrap: pretty; }
+@media (max-width: 30rem) { .record :is(th, td) { padding-inline: 0.4rem; font-size: 0.92rem; } .record tr > :first-child { padding-left: 0.8rem; } .record code { font-size: 0.8em !important; } }
+@media (max-width: 23rem) { .record code { white-space: normal !important; } }
+
+/* the road, and the libraries at its end */
+.road { display: block; width: 100%; height: clamp(7rem, 14vw, 11.5rem); margin-top: 1rem; }
+.road .tar { fill: none; stroke: var(--band); stroke-width: 64; }
+.road .pen-line { stroke-width: 3; }
+.road .prints { fill: light-dark(#e6a700, #ffc83a); }
+.board .libraries { padding-top: 1.5rem !important; }
+.board .tile { border: 2.5px solid light-dark(#1d2a5c, #0b1230); border-radius: var(--drawn); overflow: clip; box-shadow: 0 0.9rem 1.6rem -0.9rem rgb(20 32 80 / 0.55); }
+.board .tile .to a:first-child::after { border-radius: 0; }
+.board .you { padding: 0.3rem 0.75rem; border-radius: 0.15rem; background: #ffe07a; color: #1d2a5c; rotate: -1.2deg; }
+
+.board .limits li { border-top: 3px solid var(--red); }
+.board .groups h3 { border-bottom-color: var(--ink); }
+.board .cards i { border: 0; background: #ffe07a; color: #1d2a5c; font-weight: 600; border-radius: 0.15rem; }
+.board .lens .to, .board :is(.more a, .groups .links a) { color: var(--link); }
+.board .end { background: light-dark(#1d2a5c, #0b1230); }
+
+@media (max-width: 30rem) { .lines { padding-inline: 0.9rem; font-size: 0.79rem; } }
+@media (min-width: 52rem) {
+  .pair { grid-template-columns: 1fr auto 1fr; align-items: center; gap: 1.25rem; }
+  .pair .sheet-card { height: 100%; }
+  .plus.arrow { rotate: none; }
+  .same { grid-template-columns: 0.9fr 1fr; }
+  .both { grid-template-columns: 1fr 1fr; padding-block: 1.6rem; }
+}
+
+/* what is built from what */
+.heart { display: grid; gap: 1.5rem clamp(1.5rem, 5vw, 4rem); margin-top: 1.6rem; align-items: center; }
+.system { min-width: 0; }
+.board .system .picture { overflow: visible; border: 2.5px solid var(--ink); border-radius: var(--drawn); background: #fff radial-gradient(circle at 1px 1px, rgb(45 102 216 / 0.12) 1px, transparent 1.4px) 0 0 / 1.35rem 1.35rem; }
+.heart dl { display: grid; gap: 1.25rem; }
+.heart dt { position: relative; font-size: 1.55rem; line-height: 1.2; }
+.heart dl > div { position: relative; padding-left: 2.6rem; }
+.heart dl > div::before { content: ''; position: absolute; left: 0; top: 0.3rem; width: 1.6rem; height: 1.6rem; border-radius: 50%; }
+.heart .is-idea::before { border: 2px solid #e6a700; background: #ffd95e; }
+.heart .is-inner::before { scale: 0.72; background: linear-gradient(90deg, #cf6430 50%, #7f9fe0 0); }
+.heart .is-plan::before { border: 3px solid var(--blue); }
+.heart .is-trail::before { border: 4px dotted #17898a; }
+.heart dd { margin: 0; color: var(--soft); }
+.heart dd a { color: var(--link); }
+.asked { margin-top: 1rem; color: var(--soft); font-size: 0.95rem; }
+.board .each { margin-top: 3.2rem; font-size: 2rem; }
+@media (min-width: 60rem) { .heart { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); } }
+/* The story in 3D at the top of the page. It stands still in the window while a reader scrolls through its section, and its words come and go. */
+.stage > :is(canvas, .tells, .isles, .scroll-on, .parts) { display: none; }
+.flies .stage > .run { display: none; }
+.flies .story { --beside: 0; position: relative; height: 1558svh; overflow: visible; }
+.flies .stage { position: sticky; top: var(--bar, 4rem); display: block; max-width: none; height: calc(100lvh - var(--bar, 4rem)); margin: 0; padding: 0; overflow: clip; }
+.flies .stage > canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; opacity: 0; transition: opacity 0.7s; }
+.flies [data-ready] .stage > canvas { opacity: 1; }
+/* paper behind the words, so that they can be read over everything */
+.flies .stage::before { content: ''; position: absolute; z-index: 1; inset: 0 0 auto; height: calc(var(--words, 28%) + 3.5rem); background: linear-gradient(var(--paper) calc(100% - 3.2rem), transparent); pointer-events: none; transition: height 0.4s; }
+.flies [data-say] { position: absolute; z-index: 2; inset: clamp(0.8rem, 2.2svh, 1.4rem) clamp(1.1rem, 4vw, 2.5rem) auto; opacity: 0; translate: 0 0.7rem; visibility: hidden; transition: opacity 0.3s, translate 0.3s, visibility 0s 0.3s; }
+.flies [data-say].on, .flies .story:not([data-ready]) .hero-words { opacity: 1; translate: none; visibility: visible; transition: opacity 0.45s 0.12s, translate 0.45s 0.12s, visibility 0s; }
+.flies .story h1 { font-size: clamp(2.3rem, 1.2rem + 5vw, 3.4rem); }
+.flies .story .lead { margin-top: 0.7rem; font-size: 1.05rem; line-height: 1.45; }
+.flies .story .go { margin-top: 0.95rem; }
+.flies .tells { display: block; }
+.film-title { position: relative; color: var(--ink); font-size: clamp(1.85rem, 1rem + 3.8vw, 2.7rem); font-weight: 700; line-height: 1.12; text-wrap: balance; }
+.film-title .hand path { stroke-dasharray: 1 2; stroke-dashoffset: 1.03; }
+.tells.on .film-title .hand path { stroke-dashoffset: 0; transition: stroke-dashoffset 0.3s linear calc(0.1s + var(--i) * 0.1s); }
+.tells > p:not(.film-title) { margin-top: 0.6rem; max-width: 34rem; color: var(--soft); font-size: 1.05rem; line-height: 1.45; text-wrap: pretty; }
+.tells > p.source { display: inline-block; padding: 0.1rem 0.6rem; border-radius: 0.15rem; background: #ffe07a; color: #1d2a5c; font-size: 0.85rem; font-weight: 650; rotate: -1deg; }
+
+/* the names of the libraries, at their islands */
+.flies .isles { position: absolute; z-index: 3; inset: 0; display: block; pointer-events: none; }
+.isles a { position: absolute; left: 0; top: 0; padding: 0.2rem 0.7rem 0.25rem; border: 2px solid var(--ink); border-radius: var(--drawn); background: var(--card); color: var(--ink); font-size: clamp(0.82rem, 0.7rem + 0.5vw, 1.05rem); font-weight: 700; line-height: 1.25; text-align: center; text-decoration: none; white-space: nowrap; opacity: 0; visibility: hidden; transition: opacity 0.25s; }
+.isles a::before { content: ''; position: absolute; inset: -4.6rem -0.8rem -0.5rem; } /* the island above can be pressed too */
+.isles a.on { opacity: 1; visibility: visible; pointer-events: auto; }
+.isles .middle { border-color: #1d2a5c; background: #ffc83a; color: #1a1400; }
+.isles .middle::before { inset: 0; }
+.isles a:hover { background: #ffe07a; color: #1d2a5c; }
+.isles small { display: block; font-size: 0.76em; font-weight: 550; }
+
+/* where in the story we are */
+.flies .parts { position: absolute; z-index: 4; left: 50%; bottom: calc(100lvh - 100svh + 0.35rem); display: flex; align-items: center; width: max-content; max-width: calc(100% - 0.8rem); translate: -50%; padding: 0 0.7rem; border: 2px solid var(--line); border-radius: var(--drawn); background: var(--card); }
+/* the dots move together when the window is small */
+.parts [data-stop] { flex: 0 1 auto; display: grid; place-items: center; width: 1.75rem; min-width: 0; height: 2.5rem; }
+.parts i { width: 0.7rem; height: 0.7rem; border: 2px solid var(--faint); border-radius: 50%; transition: scale 0.2s; }
+.parts .past i { border-color: var(--blue); background: var(--blue); }
+.parts [aria-current] i { scale: 1.45; border-color: var(--red); background: var(--red); }
+.parts .over { flex: none; padding: 0.5rem 0.4rem 0.5rem 0.6rem; color: var(--soft); font-size: 0.9rem; font-weight: 600; }
+.flies .scroll-on { position: absolute; z-index: 3; right: clamp(1rem, 4vw, 3rem); bottom: calc(100lvh - 100svh + 0.7rem); display: grid; justify-items: center; gap: 0.2rem; padding: 0.35rem 0.6rem; border-radius: 0.6rem; background: color-mix(in srgb, var(--paper) 88%, transparent); color: var(--red); font-size: 1.5rem; line-height: 1; text-decoration: none; opacity: 0; transition: opacity 0.3s; animation: nods 1.7s ease-in-out infinite; }
+.flies [data-part='0'] .scroll-on { opacity: 1; }
+.scroll-on .down { width: 1.5rem; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+@keyframes nods { 50% { translate: 0 0.45rem; } }
+
+@media (max-width: 26rem) { .flies .parts { padding: 0 0.35rem; } .parts .over { padding-inline: 0.3rem; } }
+@media (max-width: 22rem) { .parts .over { font-size: 0.8rem; } }
+@media (orientation: portrait) { .flies .scroll-on { bottom: calc(100lvh - 100svh + 3.3rem); right: 1.1rem; } .isles small { display: none; } }
+@media (orientation: portrait) and (max-width: 23.75rem), (orientation: portrait) and (max-height: 43.75rem) { .isles a { padding: 0.05rem 0.35rem 0.1rem; border-width: 1.5px; font-size: 0.7rem; } }
+@media (orientation: landscape) and (max-height: 24rem) { .flies .isles a { padding: 0 0.3rem 0.05rem; border-width: 1.5px; font-size: 0.6rem; } .flies .ends .parts { scale: 0.62; } }
+@media (min-width: 40rem) and (orientation: landscape) {
+  .flies .story { --beside: 1; }
+  .flies .stage::before { inset: 0 auto 0 0; width: min(47vw, 47rem); height: auto; background: linear-gradient(90deg, var(--paper) 62%, transparent); }
+  .flies [data-say] { inset: 50% auto auto clamp(1.1rem, 4vw, 4.5rem); width: min(33vw, 32rem); translate: 0 calc(-50% + 0.7rem); }
+  .flies [data-say].on, .flies .story:not([data-ready]) .hero-words { translate: 0 -50%; }
+  .flies .story h1 { font-size: clamp(1.9rem, min(4.3vw, 9.4svh), 4.7rem); }
+  .film-title { font-size: clamp(1.6rem, min(3.4vw, 8svh), 3.6rem); }
+  .flies .story .lead, .tells > p:not(.film-title, .source) { font-size: clamp(0.95rem, min(1.35vw, 3svh), 1.25rem); }
+}
+@media (orientation: landscape) and (max-height: 30rem) {
+  .flies .story h1 { font-size: 1.85rem; }
+  .film-title { font-size: 1.7rem; }
+  .flies .story .lead, .tells > p:not(.film-title, .source) { margin-top: 0.4rem; font-size: 0.85rem; line-height: 1.4; }
+  .flies .story .go { flex-wrap: nowrap; margin-top: 0.6rem; }
+  .flies .story .button { min-height: 2.5rem; padding: 0.3rem 0.75rem; font-size: 0.85rem; white-space: nowrap; }
+  .flies .parts { left: auto; right: 1rem; translate: none; scale: 0.8; transform-origin: right bottom; }
+  .flies .ends .parts { right: auto; left: 1rem; transform-origin: left bottom; }
+  .flies .scroll-on { right: 1.2rem; bottom: calc(100lvh - 100svh + 2.7rem); font-size: 1.1rem; }
+  .flies .stage::before { background: linear-gradient(90deg, var(--paper) 76%, transparent); }
+  .isles a { padding: 0.05rem 0.45rem 0.1rem; font-size: 0.7rem; }
+  .isles :is(small, .middle) { display: none; }
+}
+.wide > .says { margin-top: 1.4rem; }
+/* The story at the top of the front page: a picture that is a whiteboard, and what is drawn and laid on it. */
+.run .picture .lines { fill: url(#ink-lines); }
+.run .picture .way { stroke: rgb(29 42 92 / 0.09); }
+.run .picture .shade { fill: rgb(29 42 92 / 0.16); }
+.run .picture .top { stroke-width: 1.4; }
+.run .picture .foot { fill: #ffb400; }
+.run .picture .found { fill: #35c98a; stroke: #0b5c3b; }
+.run .picture .thread { stroke: #14935c; }
+.run .picture .sign path { stroke: #1d2a5c; }
+.run .picture .sign rect { stroke: #1d2a5c; stroke-width: 1.3; }
+/* the pen, its lines and the note */
+.picture .ink { fill: none; stroke: #1d2a5c; stroke-width: 2.7; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; }
+.picture .way-ink { stroke: #2d66d8; }
+.picture :is(.asks-ink, .no-ink) { stroke: #d8452e; }
+.picture .yes-ink { stroke: #14844f; }
+.picture .note { fill: #ffe07a; }
+.picture .pen { fill: #1d2a5c; }
+.picture .pen-label { fill: #fcfdfd; }
+.picture .nib { fill: #0e1533; }
+.picture .chalk { fill: none; stroke: #2d66d8; stroke-opacity: 0.5; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.picture .call rect { fill: #fff; stroke: #1d2a5c; stroke-width: 1.4; }
+.picture .call text { fill: #56618f; font: 500 11px 'JetBrains Mono', ui-monospace, monospace; text-anchor: middle; }
+.picture .call tspan { fill: #1f4fc4; font-weight: 700; }
+/* how it often goes: the steps in different files, their logs with a trace, and the drawing that an AI makes from them */
+.picture .sheet-shade { fill: rgb(29 42 92 / 0.14); }
+.picture .cut rect:not(.sheet-shade), .picture .ink.filled { fill: #fff; }
+.picture .ink.lost { stroke-dasharray: none; stroke: #2d66d8; }
+.picture .cut .ink { stroke-dasharray: none; }
+.picture .file { --kind: #a86b00; --kind-soft: #ffe9ad; }
+.picture .file.model { --kind: #14844f; --kind-soft: #c4f0d7; }
+.picture .file.service { --kind: #c23a24; --kind-soft: #ffd3c6; }
+.picture .file.view { --kind: #6a41c2; --kind-soft: #e2d6ff; }
+.picture .window { fill: #fff; }
+.picture .title { fill: var(--kind-soft); stroke: #1d2a5c; stroke-width: 2; stroke-linejoin: round; }
+.picture .edge { fill: none; stroke: #1d2a5c; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.picture .other { fill: none; stroke: #dbe1ee; stroke-width: 4.5; stroke-linecap: round; }
+.picture .function { fill: var(--kind); font: 700 13px 'JetBrains Mono', ui-monospace, monospace; paint-order: stroke; stroke: #fff; stroke-width: 7px; stroke-linejoin: round; }
+.run .picture .slip rect { fill: #f1f4fa; stroke: #b9c3d9; stroke-width: 1.2; }
+.run .picture .slip path { stroke: #b3bdd6; stroke-width: 3; stroke-linecap: round; }
+.run .picture .slip text { fill: #1b2350; font: 600 11.5px 'JetBrains Mono', ui-monospace, monospace; text-anchor: middle; }
+.run .picture .slip.own rect { fill: #fff; stroke: #0c8496; stroke-width: 2; }
+.picture .tie { fill: none; stroke: #0c8496; stroke-width: 3.5; stroke-linecap: round; stroke-dasharray: 1; }
+.picture .tie-name { fill: #0c8496; }
+.picture .tie-text { fill: #fff; font: 700 12px Inter, system-ui, sans-serif; text-anchor: middle; }
+.picture .again { fill: #fbfcff; stroke: #c9d2e6; stroke-width: 1.2; }
+.picture .tape-strip { fill: #ffe07a; fill-opacity: 0.85; }
+.picture .ink.maybe { stroke: #7a86b8; stroke-width: 2.3; }
+.picture .ink.empty { stroke: #b3bdd6; stroke-width: 2.3; }
+.picture .ink.doubt { stroke: #d8452e; stroke-width: 3; stroke-dasharray: none; }
+.picture .thinks { fill: #fff; stroke: #1d2a5c; stroke-width: 1.8; stroke-linejoin: round; }
+.picture .thought { fill: #1b2350; font: 650 15px Inter, system-ui, sans-serif; text-anchor: middle; }
+/* the flow in the middle, and the libraries around it */
+.picture .orbit { fill: none; stroke: #2d66d8; stroke-opacity: 0.42; stroke-width: 1.5; stroke-dasharray: 1; }
+.picture .middle rect { fill: #ffc83a; }
+.picture .middle text { fill: #1a1400; font: 700 12.5px Inter, system-ui, sans-serif; text-anchor: middle; }
+.picture .island > text { fill: #1d2a5c; font: 700 12.5px Inter, system-ui, sans-serif; text-anchor: middle; paint-order: stroke; stroke: #fff; stroke-width: 4px; stroke-linejoin: round; }
+.picture .island > .also { font-size: 10.5px; font-weight: 600; }
+/* what is built from what: a sun with its planets */
+.picture .orbit.whole { stroke-dasharray: none; }
+.picture .sun { fill: #ffd95e; stroke: #e6a700; stroke-width: 2; }
+.picture .face { fill: #fff; stroke: #1d2a5c; stroke-width: 2; stroke-linejoin: round; }
+.picture .face ~ .step { fill: #fff; stroke: #1d2a5c; stroke-width: 1.3; }
+.picture .face ~ .step.lit { fill: #1fb573; }
+.picture .ink.thin { stroke-width: 1.2; }
+.picture .walks { fill: #17898a; }
+.system .picture .island > text { font-size: 13.5px; }
+.system .picture .island > .also { font-size: 11.5px; }
