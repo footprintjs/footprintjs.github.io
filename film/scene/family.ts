@@ -1,8 +1,11 @@
-/** The family: roads go from the flow, and from the trail beside it, to the libraries. What stands on each island shows what the library does, in its own colour. */
+/**
+ * The family: roads go from the flow, and from the trail beside it, to the libraries. What stands on each island shows what the library does, in its own colour.
+ * foottrace is the largest, and it stands in front: from both sides a road ends there, because it opens the records of both.
+ */
 import { CatmullRomCurve3, CylinderGeometry, Group, Shape, Vector3, type Object3D } from 'three';
 import { GOLD, INK, WHITE, ball, box, brick, cut, drawn, draws, paint, pop, put, size, solid, weld, words, type Drawing, type V } from '../ink.ts';
 import { ISLES, MIDDLES } from '../isles.ts';
-import { ease, lerp, win } from '../math.ts';
+import { clamp, ease, lerp, win } from '../math.ts';
 import { T } from '../script.ts';
 import type { Line, Spot } from '../strokes.ts';
 import { FLOOR } from './floor.ts';
@@ -10,6 +13,10 @@ import { prints, stepsAlong } from './feet.ts';
 import { robotOf } from './robot.ts';
 
 type Moves = (clock: number) => void;
+/** The colour of the way back, as in the parts of the story where somebody asks why. */
+const BACK = '#1fb573';
+/** How far the clock leans back, so that it looks at who comes from above. */
+const LEANS = -0.42;
 const still: Moves = () => {};
 
 /** A cube of JavaScript, with a small flow on it. */
@@ -23,21 +30,36 @@ function code(to: Object3D): Moves {
   one.rotation.y = -0.3;
   return (clock) => { one.position.y = Math.max(0, Math.sin(clock * 1.9)) * 0.18; };
 }
-/** A record, and a clock whose hands go back. */
+/** The way back in time: a large clock whose hands go back, a record behind it, and prints that walk back around both. */
 function record(to: Object3D): Moves {
   const one = put(to, new Group());
-  solid(one, box(2.2, 2.9, 0.14, 0.12), '#fffdf4', [-0.45, 1.5, -0.35]);
+  solid(one, box(1.9, 2.75, 0.14, 0.12), '#fffdf4', [-0.95, 1.42, -0.55]);
   for (let i = 0; i < 5; i += 1) {
-    solid(one, box(0.22, 0.22, 0.03, 0.05), i === 3 ? '#1fb573' : '#4b6ebd', [-1.2, 2.5 - i * 0.48, -0.26], { line: 0 });
-    solid(one, box([1.2, 0.95, 1.3, 1.1, 0.8][i]!, 0.2, 0.03, 0.09), i === 3 ? '#1fb573' : '#a9bbe6', [-0.95 + [0.6, 0.475, 0.65, 0.55, 0.4][i]!, 2.5 - i * 0.48, -0.26], { line: 0 });
+    const color = i === 3 ? BACK : '#a9bbe6';
+    const long = [1, 0.8, 1.1, 0.9, 0.7][i]!;
+    solid(one, box(0.2, 0.2, 0.03, 0.05), i === 3 ? BACK : '#4b6ebd', [-1.62, 2.4 - i * 0.46, -0.46], { line: 0 });
+    solid(one, box(long, 0.18, 0.03, 0.08), color, [-1.4 + long / 2, 2.4 - i * 0.46, -0.46], { line: 0 });
   }
-  const face = put(one, new Group(), [1.0, 0.98, 0.75]);
-  solid(face, new CylinderGeometry(0.95, 0.95, 0.26, 32).rotateX(Math.PI / 2), '#2a4688');
-  solid(face, new CylinderGeometry(0.76, 0.76, 0.03, 32).rotateX(Math.PI / 2), WHITE, [0, 0, 0.14], { line: 0 });
+  const middle: V = [0.42, 1.32, 0.1];
+  const face = put(one, new Group(), middle);
+  face.rotation.x = LEANS;
+  solid(face, new CylinderGeometry(1.24, 1.24, 0.34, 40).rotateX(Math.PI / 2), '#2a4688');
+  solid(face, new CylinderGeometry(1, 1, 0.03, 40).rotateX(Math.PI / 2), WHITE, [0, 0, 0.18], { line: 0 });
+  for (let i = 0; i < 12; i += 1) { const turn = (i / 12) * Math.PI * 2; solid(face, box(0.07, i % 3 ? 0.1 : 0.2, 0.02, 0.02), paint(INK), [Math.sin(turn) * 0.84, Math.cos(turn) * 0.84, 0.2], { line: 0 }).rotation.z = -turn; }
   weld(one);
-  const at = put(one, new Group(), [1.0, 0.98, 0.94]);
-  const [long, short] = [0.6, 0.4].map((far) => { const hand = put(at, new Group()); solid(hand, box(0.09, far, 0.03, 0.04), paint(INK), [0, far / 2, 0], { line: 0 }); return hand; });
-  return (clock) => { long!.rotation.z = clock * 1.9; short!.rotation.z = clock * 0.32; };
+  const at = put(put(one, new Group(), middle), new Group(), [0, 0, 0.24]);
+  at.parent!.rotation.x = LEANS;
+  const [long, short] = [0.72, 0.48].map((far) => { const hand = put(at, new Group()); solid(hand, box(0.1, far, 0.03, 0.04), paint(INK), [0, far / 2, 0], { line: 0 }); return hand; });
+  const ground = put(to, new Group());
+  ground.rotation.x = -Math.PI / 2;
+  const round = Array.from({ length: 49 }, (_, i): Spot => [Math.cos((i / 48) * Math.PI * 2) * 1.8, Math.sin((i / 48) * Math.PI * 2) * 1.8]);
+  const steps = stepsAlong(round, (Math.PI * 2 * 1.8) / 18, 0.14).steps.slice(0, 18);
+  const walks = prints(ground, steps, 0.5, BACK, 0.02);
+  return (clock) => {
+    long!.rotation.z = clock * 1.9;
+    short!.rotation.z = clock * 0.32;
+    walks((_, i) => clamp(1 - (((clock * 2.6 - i) % steps.length) + steps.length) % steps.length / 11));
+  };
 }
 function agent(to: Object3D): Moves {
   const one = put(to, new Group());
@@ -105,17 +127,17 @@ export interface Family {
   /** The places of the names, just in front of each island. */
   readonly names: () => readonly { readonly id: string; readonly at: V; readonly there: number }[];
 }
-/** When the family comes: first what is built on the flow, then the trail with its own, and at last the road to what foottrace reads. */
+/** When the family comes: first what is built on the flow, then the trail with its own, and at last foottrace, where the records go. */
 const COMES = { flow: 0.05, trail: 0.17, reads: 0.3 } as const;
 
-/** A road from one place to another, with footprints that go out on it. `begins`: how far from the middle. It begins below the edge of what lies there. */
-function road(to: Object3D, from: Spot, until: Spot, starts: number, bends: number, begins: number) {
+/** A road from one place to another, with footprints that go out on it. `free`: how far from the middle of the last place it ends. Both ends are below the edge of what lies there. */
+function road(to: Object3D, from: Spot, until: Spot, starts: number, bends: number, free: number) {
   const [dx, dz] = [until[0] - from[0], until[1] - from[1]];
   const far = Math.hypot(dx, dz);
   const [ux, uz] = [dx / far, dz / far];
-  const first = begins;
+  const [first, last] = [1.6, far - free];
   // it bends a little
-  const curve = new CatmullRomCurve3([[first, 0], [lerp(first, far - 1.6, 0.55), bends], [far - 1.6, 0]].map(([along, off]) => new Vector3(from[0] + ux * along! - uz * off!, 0, from[1] + uz * along! + ux * off!)));
+  const curve = new CatmullRomCurve3([[first, 0], [lerp(first, last, 0.55), bends], [last, 0]].map(([along, off]) => new Vector3(from[0] + ux * along! - uz * off!, 0, from[1] + uz * along! + ux * off!)));
   const points = curve.getSpacedPoints(26);
   const side = (off: number): Spot[] => points.map((p, k) => { const [a, b] = [points[Math.max(0, k - 1)]!, points[Math.min(points.length - 1, k + 1)]!]; const long = Math.hypot(b.x - a.x, b.z - a.z); return [p.x - ((b.z - a.z) / long) * off, p.z + ((b.x - a.x) / long) * off]; });
   const path = (spots: readonly Spot[]) => spots.map(([a, b], k) => `${k ? 'L' : 'M'}${a.toFixed(3)} ${b.toFixed(3)}`).join('');
@@ -137,16 +159,16 @@ export function family(to: Object3D, narrow: boolean): Family {
   const at = ({ wide, narrow: high }: { readonly wide: Spot; readonly narrow: Spot }) => (narrow ? high : wide);
   const isles = ISLES.map((isle, i) => {
     const [x, z] = at(isle);
-    const starts = T.away + COMES[isle.of] + (i % 4) * 0.022;
-    const roads = [road(all, at(MIDDLES[isle.of]), [x, z], starts, i % 2 ? 0.9 : -0.9, 1.6)];
-    const other = ISLES.find(({ id }) => id === isle.reads);
-    if (other) roads.push(road(all, at(other), [x, z], T.away + COMES.reads, narrow ? 0.7 : -0.7, 1.6));
+    const large = isle.large ?? 1;
+    const starts = T.away + (isle.of ? COMES[isle.of] + (i % 4) * 0.022 : COMES.reads);
+    const from = [...(isle.of ? [MIDDLES[isle.of]] : []), ...(isle.reads ?? []).map((whose) => ISLES.find(({ id }) => id === whose)!)];
+    const roads = from.map((place, k) => road(all, at(place), [x, z], starts, (i + k) % 2 ? 0.9 : -0.9, 1.6 * large));
     const island = put(all, new Group(), [x, 0, z]);
     const disc = put(island, new Group());
     solid(disc, new CylinderGeometry(2.15, 2.3, 0.4, 44), isle.color, [0, 0.2, 0], { line: 0.06 });
     weld(disc);
     const stands = put(island, new Group(), [0, 0.4, 0]);
-    return { isle, island, stands, moves: STANDS[isle.id]!(stands), roads, starts, x, z, i };
+    return { isle, island, stands, moves: STANDS[isle.id]!(stands), roads, starts, x, z, i, large };
   });
   let shown: { id: string; at: V; there: number }[] = [];
   return {
@@ -155,11 +177,11 @@ export function family(to: Object3D, narrow: boolean): Family {
       shown = [];
       if (!all.visible) return;
       for (const { id, wide, narrow: high } of Object.values(MIDDLES)) { const [x, z] = at({ wide, narrow: high }); shown.push({ id, at: [x, 0.1, z + 3], there: win(T.there - 0.02, T.there + 0.06, t) }); }
-      for (const { isle, island, stands, moves, roads, starts, x, z, i } of isles) {
+      for (const { isle, island, stands, moves, roads, starts, x, z, i, large } of isles) {
         for (const lay of roads) lay(t);
-        size(island, pop(t, starts + 0.14, Infinity, 0.13) * 1.14);
+        size(island, pop(t, starts + 0.14, Infinity, 0.13) * 1.14 * large);
         if (island.visible) { size(stands, pop(t, starts + 0.19, Infinity, 0.13)); moves(clock + i * 1.7); }
-        shown.push({ id: isle.id, at: [x, 0.1, z + 2.7], there: win(starts + 0.24, starts + 0.32, t) });
+        shown.push({ id: isle.id, at: [x, 0.1, z + 2.7 * large], there: win(starts + 0.24, starts + 0.32, t) });
       }
     },
     names: () => shown,

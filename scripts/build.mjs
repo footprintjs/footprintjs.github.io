@@ -50,7 +50,7 @@ const TURNS = [
 ];
 const run = figure({
   sheet: told.sheet, picture: told.picture, drawn: told.drawn, turns: told.turns, words: TURNS,
-  seen: 'Somebody draws six steps on a whiteboard, with arrows between them: refund asked, find order, count points, in time, pay back, say no. Then the boxes are cut out and go into four files: controller, order model, payment service and view. The arrows fall down. Each file writes lines of a log, and a trace ties the lines of one request together. A robot reads all of them and draws the board again, with question marks and an empty box, and asks: because of the points? Then the first drawing is back. It is laid down, and each box becomes a step of the code. It runs. A refund is asked for. The order is 45 days old, the limit is 30, and the answer is: no refund. A person asks why. The steps behind the answer light up in green: say no, in time, find order, refund asked. Count points stays dark. Then the flow becomes small, with footprintjs, AgentFootprint, Blueprint and StoryReel around it. Next to it is a trail that nobody planned, with HACI Footprint and VizFootprint. foottrace stands between the two.',
+  seen: 'Somebody draws six steps on a whiteboard, with arrows between them: refund asked, find order, count points, in time, pay back, say no. Then the boxes are cut out and go into four files: controller, order model, payment service and view. The arrows fall down. Each file writes lines of a log, and a trace ties the lines of one request together. A robot reads all of them and draws the board again, with question marks and an empty box, and asks: because of the points? Then the first drawing is back. It is laid down, and each box becomes a step of the code. It runs. A refund is asked for. The order is 45 days old, the limit is 30, and the answer is: no refund. A person asks why. The steps behind the answer light up in green: say no, in time, find order, refund asked. Count points stays dark. Then the flow becomes small, with footprintjs, AgentFootprint, Blueprint and StoryReel around it. Next to it is a trail that nobody planned, with HACI Footprint and VizFootprint. foottrace stands between the two, larger than the others: footprints lead to it from footprintjs and from HACI Footprint, and it goes back in time through both records.',
   more: '',
 });
 
@@ -67,7 +67,7 @@ const film = {
 };
 if (stepsOf.length !== CALLS.length) throw new Error('A step of the flow has no line of code.');
 const tells = WORDS.map(({ title, text, from }) => `<div class="tells" data-say><p class="film-title">${byHand(title)}</p><p>${esc(text)}</p>${from ? `<p class="source">${esc(FROM[from])}</p>` : ''}</div>`).join('\n          ');
-const isles = ISLES.map(({ id, name, also, href }) => `<a href="${href}" data-isle="${id}">${esc(name)}${also ? `<small>${esc(also)}</small>` : ''}</a>`).join('')
+const isles = ISLES.map(({ id, name, also, reads, href }) => `<a${reads ? ' class="opens"' : ''} href="${href}" data-isle="${id}">${esc(name)}${also ? `<small>${also.map(esc).join(' <br>')}</small>` : ''}</a>`).join('')
   + Object.values(MIDDLES).map(({ id, lines, also, href }) => `<a class="middle" href="${href}" data-isle="${id}">${lines.map(esc).join(' <br>')}<small>${esc(also)}</small></a>`).join('');
 const stops = ['Build software you can ask why', ...WORDS.map(({ title }) => title)].map((title) => `<a href="#story" data-stop aria-label="${esc(title)}"><i></i></a>`).join('');
 
