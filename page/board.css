@@ -148,6 +148,7 @@ h1 { isolation: isolate; }
   .pair .sheet-card { height: 100%; }
   .plus.arrow { rotate: none; }
   .same { grid-template-columns: 0.9fr 1fr; }
+  .kept { grid-template-columns: minmax(max-content, 0.9fr) 1fr; } /* the table gets the room that its rows need */
   .both { grid-template-columns: 1fr 1fr; padding-block: 1.6rem; }
 }
 

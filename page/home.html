@@ -88,7 +88,10 @@
           {{tells}}
           <nav class="isles" aria-label="The two patterns and their libraries">{{isles}}</nav>
           <a class="scroll-on" href="#story" data-stop-next aria-hidden="true" tabindex="-1">{{scroll}}</a>
-          <nav class="parts" aria-label="The parts of the story">{{stops}}<a class="over" href="#pattern">Skip</a></nav>
+          <div class="parts">
+            <button type="button" class="play" data-play-pictures hidden><i aria-hidden="true"></i><span class="read">Pause the pictures</span></button>
+            <nav aria-label="The parts of the story">{{stops}}<a class="over" href="#pattern">Skip</a></nav>
+          </div>
           <script type="application/json" data-told>{{told}}</script>
           {{run}}
         </div>

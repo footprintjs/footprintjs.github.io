@@ -38,7 +38,7 @@ async function worth(order, press) {
 }
 
 // what the buttons of the app really do
-let pressed; // the press that is at work
+let pressed; // the press that is at work. It holds one at a time: this script waits until a press has settled before it makes the next one
 session.registerActions('desk', {
   handlers: {
     'open-order': () => session.updateState({ order: 'A-17', answer: ORDERS['A-17'].answer }),
@@ -60,7 +60,8 @@ const press = async (id, source) => {
 
 // the agent is early, and the screen says no
 const early = await press('send-voucher', 'agent');
-await worth('B-20', 'another-desk.send-voucher#1'); // somebody else's voucher, so there are two runs to choose from
+// somebody else's voucher, so there are two runs to choose from. No other desk runs here: the name of its press is made up
+await worth('B-20', 'another-desk.send-voucher#1');
 for (const [id, source] of [['open-order', 'user'], ['see-photos', 'user'], ['write-note', 'user'], ['send-voucher', 'agent']]) await press(id, source);
 
 // the way back on the screen

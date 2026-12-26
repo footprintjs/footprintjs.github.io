@@ -1,6 +1,6 @@
 /* The story in 3D at the top of the page: its words, its lines, and whether every moment of it can be drawn. It needs `npm install`. */
 import assert from 'node:assert/strict';
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, globSync, readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { FROM, SAYS, STOPS, T, WORDS } from '../film/script.ts';
@@ -87,6 +87,18 @@ test('the card about both patterns shows what the two records hold', () => {
   assert.equal(card.match(/class="pen-line good"/g).length, behindTheVoucher.length + inside.behind.length);
 });
 
+test('a print points back to earlier ones in both records, as the page says', () => {
+  assert.ok(html.includes('Here a print points back to earlier ones: a step to the values it read, a press to what its rule needed.'));
+  assert.match(WORDS.at(-1).text, /Both leave a connected record/);
+  // a step to the values it read
+  assert.match(kept.says, /Find order \(find#1\) ← via daysAgo [\s\S]*Refund asked \(asked#0\) ← via order \[wrote: order\]/);
+  // a press to what its rule needed: the press that wrote it is the next one on the way back
+  const { presses, behindTheVoucher } = JSON.parse(readFileSync(root + 'record/trail.json', 'utf8'));
+  const needed = presses.find(({ button }) => button === 'send-voucher').allowedBy;
+  assert.ok(needed.length);
+  assert.deepEqual(behindTheVoucher, ['send-voucher', presses.find(({ wrote }) => needed.every((key) => key in wrote)).button]);
+});
+
 test('the page says what the patterns are for, and that nobody has measured how much they help', () => {
   const part = html.match(/<section class="made-for"[\s\S]*?<\/section>/)[0];
   for (const word of ['Understand', 'Build', 'Debug', 'Watch']) assert.ok(part.includes(`>${word}</span>`), word);
@@ -120,6 +132,59 @@ test('without 3D and without scripts the drawn picture is there', () => {
   const css = readFileSync(root + 'board.css', 'utf8');
   assert.match(css, /\.stage > :is\(canvas, \.tells, \.isles, \.scroll-on, \.parts\) \{ display: none; \}/);
   assert.match(css, /\.flies \.stage > \.run \{ display: none; \}/);
+});
+
+/** The rules of a style sheet: what each one is for, and what it says. */
+const rules = (path) => [...readFileSync(root + path, 'utf8').replace(/\/\*[^]*?\*\//g, '').matchAll(/([^{}]+)\{([^{}]*)\}/g)].map(([, names, says]) => [names.trim(), says]);
+
+test('the whole story can be read aloud, also the parts that are not there at this moment', () => {
+  const words = rules('page/film.css').filter(([names]) => /\[data-say\]$/.test(names) || /\[data-say\]\.on,/.test(names));
+  assert.ok(words.length > 3);
+  for (const [names, says] of words) assert.doesNotMatch(says, /visibility|display: none/, names);
+  assert.doesNotMatch(readFileSync(root + 'film/play.ts', 'utf8'), /\binert\b|aria-hidden/);
+});
+
+test('one button stops all that moves by itself, and no ornament moves without an end', () => {
+  assert.match(html, /<div class="parts">\s*<button type="button" class="play" data-play-pictures hidden>/);
+  // the page keeps the answer, and the film asks for it
+  assert.match(readFileSync(root + 'home.js', 'utf8'), /\[data-play-pictures\]'\)\) button\.addEventListener\('click', \(\) => page\.classList\.toggle\('moves'/);
+  assert.match(readFileSync(root + 'film/play.ts', 'utf8'), /page\.classList\.contains\('moves'\)/);
+  const sheets = globSync('{page,pictures}/**/*.css', { cwd: root });
+  assert.ok(sheets.length > 5);
+  for (const sheet of sheets) for (const [names, says] of rules(sheet)) assert.doesNotMatch(says, /animation[^;]*\binfinite\b/, `${sheet}: ${names}`);
+});
+
+test('without 3D the story ends with the same two patterns and the same libraries', () => {
+  const drawn = html.match(/<figure class="run" data-picture[\s\S]*?<ol class="turns"/)[0];
+  const seen = drawn.match(/role="img" aria-label="([^"]+)"/)[1];
+  for (const { name } of Object.values(MIDDLES)) assert.ok(drawn.includes(`>${name}</text>`), name);
+  for (const { name, also } of ISLES) {
+    assert.ok(drawn.includes(`>${name}</text>`) && seen.includes(name), name);
+    if (also) assert.ok(drawn.includes(`>${also}</text>`), also);
+  }
+  assert.match(seen, /Next to it is a trail that nobody planned, with HACI Footprint and VizFootprint\. foottrace stands between the two\.$/);
+});
+
+test('at the drawn end each library has come to its place, and the prints lead from HACI Footprint to foottrace', async () => {
+  const { family } = await import('../pictures/family.ts');
+  const tracks = [];
+  const [away, ends] = [10, 18.2];
+  const { below, above } = family((track) => `data-t="${tracks.push(track) - 1}"`, away, ends);
+  const late = (n, t = ends - 3) => tracks[n].look(t);
+  // all of it can be seen for three seconds, and then goes
+  const isles = new Map([...above.matchAll(/<g class="island" data-t="(\d+)">[\s\S]*?<text y="39">([^<]+)<\/text>/g)].map(([, n, name]) => [name, late(n)]));
+  assert.deepEqual([...isles.keys()].sort(), ISLES.map(({ name }) => name).sort());
+  for (const [name, { o, s }] of isles) assert.deepEqual([o, s], [1, 1], name);
+  const names = [...above.matchAll(/<g class="middle" data-t="(\d+)">/g)].map(([, n]) => late(n).o);
+  assert.deepEqual(names, Object.keys(MIDDLES).map(() => 1));
+  for (const [, n, name] of above.matchAll(/<g class="(?:island|middle)" data-t="(\d+)">[\s\S]*?<text[^>]*>([^<]+)<\/text>/g)) assert.equal(late(n, ends + 0.35).o, 0, `${name} stays`);
+  const app = above.match(/data-t="(\d+)"/)[1]; // the small screen of the trail comes first
+  for (const n of [app, ...[...below.matchAll(/data-t="(\d+)"/g)].map(([, n]) => n)]) assert.equal(late(n, ends + 0.35).o, 0, `part ${n} stays`);
+  // foottrace reads the record of HACI Footprint too
+  const prints = [...below.matchAll(/<g data-t="(\d+)"><g transform="translate\(([\d.]+) ([\d.]+)\)/g)].map(([, n, x, y]) => ({ there: late(n).o, x: Number(x), y: Number(y) }));
+  const far = ({ x, y }, name) => Math.hypot(x - isles.get(name).x, y - isles.get(name).y);
+  assert.ok(prints.length > 5 && prints.every(({ there }) => there === 1));
+  assert.ok(far(prints[0], 'HACI Footprint') < 20 && far(prints.at(-1), 'foottrace') < 20);
 });
 
 test('a path becomes points, and a ribbon is drawn from its beginning to its end', () => {
@@ -181,11 +246,11 @@ test('every moment can be drawn, in both directions, on a wide and on a high win
   const { Group, Matrix4, Mesh } = await import('three');
   const [matrix, nowhere] = [new Matrix4(), new Matrix4()];
   const { parts } = await import('../film/film.ts');
-  for (const narrow of [false, true]) {
+  const opened = () => {
     const world = new Group();
-    const { play, names } = parts(world, told, { narrow, many: 60 });
-    const look = (t) => {
-      play(t, 2 + t, 1);
+    const { play } = parts(world, told, 60);
+    return (t, high) => {
+      const names = play(t, 2 + t, 1, high);
       world.updateMatrixWorld(true);
       const seen = [];
       world.traverseVisible((one) => {
@@ -194,18 +259,26 @@ test('every moment can be drawn, in both directions, on a wide and on a high win
         if (one.isInstancedMesh) for (let i = 0; i < one.count; i += 1) { one.getMatrixAt(i, matrix); assert.ok(!matrix.equals(nowhere), `a lost print at ${t}`); }
         if (one instanceof Mesh) seen.push(one.matrixWorld.elements.map((each) => each.toFixed(4)).join());
       });
-      return seen;
+      return { seen, names };
     };
-    const moments = Array.from({ length: Math.ceil(T.end * 10) }, (_, i) => i / 10);
-    const forward = moments.map(look);
-    const back = [...moments].reverse().map(look).reverse();
-    forward.forEach((seen, i) => assert.deepEqual(back[i], seen, `the picture at ${moments[i]} is another one on the way back`));
-    for (const seen of forward) assert.ok(seen.length > 5);
-    look(T.end);
-    assert.deepEqual(names().map(({ id }) => id).sort(), [...Object.keys(MIDDLES), ...ISLES.map(({ id }) => id)].sort());
-    assert.ok(names().every(({ there }) => there === 1));
-    look(T.away - 0.1);
-    assert.equal(names().length, 0);
+  };
+  const moments = Array.from({ length: Math.ceil(T.end * 10) }, (_, i) => i / 10);
+  const turned = opened();
+  for (const high of [false, true]) {
+    const look = opened();
+    const forward = moments.map((t) => look(t, high));
+    const back = [...moments].reverse().map((t) => look(t, high)).reverse();
+    forward.forEach((here, i) => assert.deepEqual(back[i], here, `the picture at ${moments[i]} is another one on the way back`));
+    for (const { seen } of forward) assert.ok(seen.length > 5);
+    // somebody turns the phone, and it is as if the page had been opened like this
+    for (let i = 0; i < moments.length; i += 4) {
+      turned(moments[i], !high);
+      assert.deepEqual(turned(moments[i], high), forward[i], `the picture at ${moments[i]} is another one after a turn`);
+    }
+    const { names } = look(T.end, high);
+    assert.deepEqual(names.map(({ id }) => id).sort(), [...Object.keys(MIDDLES), ...ISLES.map(({ id }) => id)].sort());
+    assert.ok(names.every(({ there }) => there === 1));
+    assert.equal(look(T.away - 0.1, high).names.length, 0);
   }
 });
 
