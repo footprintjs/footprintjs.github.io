@@ -20,9 +20,9 @@ export const MIDDLES: Readonly<Record<Way, Middle>> = {
 export interface Isle { readonly id: string; readonly name: string; readonly also?: readonly string[]; readonly of?: Way; readonly reads?: readonly string[]; readonly large?: number; readonly href: string; readonly wide: Spot; readonly narrow: Spot; readonly color: string }
 export const ISLES: readonly Isle[] = [
   { id: 'footprintjs', name: 'footprintjs', of: 'flow', href: 'https://footprintjs.github.io/footPrint/', wide: [-1.9, 10], narrow: [-8.3, 7], color: WORLDS.footprintjs.top },
-  { id: 'agentfootprint', name: 'AgentFootprint', of: 'flow', href: 'https://agentfootprint.dev/', wide: [-9.9, -4.4], narrow: [-6, -9], color: '#e6b02a' },
+  { id: 'agentfootprint', name: 'AgentFootprint', of: 'flow', href: 'https://agentfootprint.dev/', wide: [-9.9, -4.4], narrow: [-6.5, -9], color: '#e6b02a' },
   { id: 'blueprint', name: 'Blueprint', also: ['with Smallbusiness'], of: 'flow', href: 'https://footprintjs.github.io/footprint-blueprint/', wide: [-9.9, 5], narrow: [9.8, -3.3], color: WORLDS.blueprint.top },
-  { id: 'storyreel', name: 'StoryReel', of: 'flow', href: 'https://github.com/footprintjs/storyreel', wide: [-1.4, -10.4], narrow: [4.9, -9.7], color: WORLDS.stories.top },
+  { id: 'storyreel', name: 'StoryReel', of: 'flow', href: 'https://github.com/footprintjs/storyreel', wide: [-1.4, -10.4], narrow: [5, -9.9], color: WORLDS.stories.top },
   { id: 'hcifootprint', name: 'HACI Footprint', of: 'trail', href: 'https://footprintjs.github.io/hcifootprint/', wide: [15.9, 10], narrow: [9, 9.8], color: WORLDS.hcifootprint.top },
   { id: 'vizfootprint', name: 'VizFootprint', of: 'trail', href: 'https://footprintjs.github.io/vizfootprint/', wide: [16.2, -9.8], narrow: [-8.6, 18.8], color: WORLDS.vizfootprint.top },
   { id: 'foottrace', name: 'foottrace', also: ['Go back in time.', 'Walk back to why.'], reads: ['footprintjs', 'hcifootprint'], large: 1.6, href: 'https://footprintjs.github.io/foottrace/', wide: [7, 10.8], narrow: [0, 10.8], color: WORLDS.foottrace.top },

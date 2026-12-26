@@ -6,6 +6,7 @@ import { fileURLToPath } from 'node:url';
 import { FROM, SAYS, STOPS, T, WORDS } from '../film/script.ts';
 import { along, ribbons } from '../film/strokes.ts';
 import { ISLES, MIDDLES } from '../film/isles.ts';
+import { inside } from '../film/press.ts';
 import { written } from '../pictures/kit/hand.ts';
 import { BODIES, holds, SMALL } from '../pictures/system.ts';
 import { sourcesOf } from '../scripts/film-sources.mjs';
@@ -22,6 +23,13 @@ const said = (title) => WORDS.find((each) => each.title === title).text;
 const isIn = (file, shown) => file.split('\n').some((line) => { let from = 0; return shown.split('…').every((part) => { const at = line.indexOf(part.trim(), from); from = at + part.trim().length; return at >= 0; }); });
 /** The lines in a box of code on the page, without its comments. A line that goes on below is one line. */
 const boxOf = (label) => html.match(new RegExp(`<pre[^>]* aria-label="${label}"><code>([^]*?)</code>`))[1].replace(/<[^>]+>/g, '').replace(/\n(?=  |\})/g, ' ').replace(/ {2,}/g, ' ').replaceAll('&gt;', '>').replaceAll('&lt;', '<').replaceAll('&amp;', '&').split('\n').filter((line) => line && !line.startsWith('//'));
+
+test('a name that would leave the window moves in, but it stays near its island', () => {
+  const at = (x) => inside({ x, y: 0, wide: 100, tall: 30 }, 400);
+  assert.deepEqual([200, 54, 346].map(at), [200, 54, 346]); // all of it is in the window
+  assert.deepEqual([40, 360].map(at), [54, 346]); // some of it is not
+  assert.deepEqual([-300, 700].map(at), [-272, 672]); // its island is far outside, and so is the name
+});
 
 test('the film on the page is made from the sources', () => {
   const made = readFileSync(root + 'assets/film/film.js', 'utf8').slice(0, 300).match(/Sources: (\w+)/)?.[1];

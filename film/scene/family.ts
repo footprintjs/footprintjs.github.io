@@ -15,6 +15,8 @@ import { robotOf } from './robot.ts';
 type Moves = (clock: number) => void;
 /** The colour of the way back, as in the parts of the story where somebody asks why. */
 const BACK = '#1fb573';
+/** The same on the blue ground of foottrace: darker, so that who sees few colours can see it too. */
+const BACK_ON_BLUE = '#0b6640';
 /** How far the clock leans back, so that it looks at who comes from above. */
 const LEANS = -0.42;
 const still: Moves = () => {};
@@ -54,7 +56,7 @@ function record(to: Object3D): Moves {
   ground.rotation.x = -Math.PI / 2;
   const round = Array.from({ length: 49 }, (_, i): Spot => [Math.cos((i / 48) * Math.PI * 2) * 1.8, Math.sin((i / 48) * Math.PI * 2) * 1.8]);
   const steps = stepsAlong(round, (Math.PI * 2 * 1.8) / 18, 0.14).steps.slice(0, 18);
-  const walks = prints(ground, steps, 0.5, BACK, 0.02);
+  const walks = prints(ground, steps, 0.5, BACK_ON_BLUE, 0.02);
   return (clock) => {
     long!.rotation.z = clock * 1.9;
     short!.rotation.z = clock * 0.32;
