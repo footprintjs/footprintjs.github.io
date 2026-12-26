@@ -87,6 +87,18 @@ test('the card about both patterns shows what the two records hold', () => {
   assert.equal(card.match(/class="pen-line good"/g).length, behindTheVoucher.length + inside.behind.length);
 });
 
+test('a print points back to earlier ones in both records, as the page says', () => {
+  assert.ok(html.includes('Here a print points back to earlier ones: a step to the values it read, a press to what its rule needed.'));
+  assert.match(WORDS.at(-1).text, /Both leave a connected record/);
+  // a step to the values it read
+  assert.match(kept.says, /Find order \(find#1\) ← via daysAgo [\s\S]*Refund asked \(asked#0\) ← via order \[wrote: order\]/);
+  // a press to what its rule needed: the press that wrote it is the next one on the way back
+  const { presses, behindTheVoucher } = JSON.parse(readFileSync(root + 'record/trail.json', 'utf8'));
+  const needed = presses.find(({ button }) => button === 'send-voucher').allowedBy;
+  assert.ok(needed.length);
+  assert.deepEqual(behindTheVoucher, ['send-voucher', presses.find(({ wrote }) => needed.every((key) => key in wrote)).button]);
+});
+
 test('the page says what the patterns are for, and that nobody has measured how much they help', () => {
   const part = html.match(/<section class="made-for"[\s\S]*?<\/section>/)[0];
   for (const word of ['Understand', 'Build', 'Debug', 'Watch']) assert.ok(part.includes(`>${word}</span>`), word);
@@ -120,6 +132,17 @@ test('without 3D and without scripts the drawn picture is there', () => {
   const css = readFileSync(root + 'board.css', 'utf8');
   assert.match(css, /\.stage > :is\(canvas, \.tells, \.isles, \.scroll-on, \.parts\) \{ display: none; \}/);
   assert.match(css, /\.flies \.stage > \.run \{ display: none; \}/);
+});
+
+test('without 3D the story ends with the same two patterns and the same libraries', () => {
+  const drawn = html.match(/<figure class="run" data-picture[\s\S]*?<ol class="turns"/)[0];
+  const seen = drawn.match(/role="img" aria-label="([^"]+)"/)[1];
+  for (const { name } of Object.values(MIDDLES)) assert.ok(drawn.includes(`>${name}</text>`), name);
+  for (const { name, also } of ISLES) {
+    assert.ok(drawn.includes(`>${name}</text>`) && seen.includes(name), name);
+    if (also) assert.ok(drawn.includes(`>${also}</text>`), also);
+  }
+  assert.match(seen, /Next to it is a trail that nobody planned, with HACI Footprint and VizFootprint\. foottrace stands between the two\.$/);
 });
 
 test('a path becomes points, and a ribbon is drawn from its beginning to its end', () => {

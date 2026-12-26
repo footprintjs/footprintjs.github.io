@@ -69,4 +69,9 @@
   .isles a { padding: 0.05rem 0.45rem 0.1rem; font-size: 0.7rem; }
   .isles :is(small, .middle) { display: none; }
 }
+/* a small phone on its side: more room for the words, and less for the dots beside them */
+@media (min-width: 40rem) and (orientation: landscape) and (max-height: 24rem) {
+  .flies [data-say] { width: max(33vw, 17rem); }
+  .flies .parts { scale: 0.74; }
+}
 .wide > .says { margin-top: 1.4rem; }

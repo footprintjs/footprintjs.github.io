@@ -24,21 +24,26 @@ export const robot = (at: Spot, scale = 2) => moved(at, `<ellipse cy="21" rx="14
 
 /** The print of one foot. It looks up. */
 export const FOOT = '<path d="M-3 7C-5 2 -4 -3 -1 -7C3 -8 5 -4 4 0C3 3 4 7 1 9C-1 9 -2 9 -3 7Z"/><circle cx="-3" cy="-9" r="1.300"/><circle cx="0" cy="-10.500" r="1.400"/><circle cx="3.500" cy="-10" r="1.500"/>';
-/** Prints along a way, left and right in turns. They come when the pen is at `from`, one after the other. */
-export function prints(way: string, { kind, from, gap = 17, large = 0.86, every = 1 }: { readonly kind: 'you' | 'agent' | 'run'; readonly from: number; readonly gap?: number; readonly large?: number; readonly every?: number }): string {
+/** Where the prints along a way are, left and right in turns, and how far each foot is turned. */
+export function stepsOn(way: string, gap: number): { readonly at: Spot; readonly turn: number; readonly left: boolean }[] {
   const points = along(way, 24).flat();
-  const feet: string[] = [];
+  const steps: { at: Spot; turn: number; left: boolean }[] = [];
   let walked = gap / 2;
   points.slice(1).forEach(([x, y], i) => {
     const [a, b] = points[i]!;
     const long = Math.hypot(x - a, y - b);
     for (; walked < long; walked += gap) {
       const turn = Math.atan2(y - b, x - a);
-      const side = feet.length % 2 ? 4.5 : -4.5;
-      const at = [a + ((x - a) * walked) / long - Math.sin(turn) * side, b + ((y - b) * walked) / long + Math.cos(turn) * side];
-      feet.push(`<g class="late" style="--i:${(from + feet.length * every).toFixed(1)}"><g transform="translate(${at.map((n) => n.toFixed(1)).join(' ')}) rotate(${Math.round((turn * 180) / Math.PI + 90)}) scale(${feet.length % 2 ? large : -large} ${large})">${FOOT}</g></g>`);
+      const left = steps.length % 2 === 0;
+      const side = left ? -4.5 : 4.5;
+      steps.push({ at: [a + ((x - a) * walked) / long - Math.sin(turn) * side, b + ((y - b) * walked) / long + Math.cos(turn) * side], turn: Math.round((turn * 180) / Math.PI + 90), left });
     }
     walked -= long;
   });
+  return steps;
+}
+/** Prints along a way. They come when the pen is at `from`, one after the other. */
+export function prints(way: string, { kind, from, gap = 17, large = 0.86, every = 1 }: { readonly kind: 'you' | 'agent' | 'run'; readonly from: number; readonly gap?: number; readonly large?: number; readonly every?: number }): string {
+  const feet = stepsOn(way, gap).map(({ at, turn, left }, i) => `<g class="late" style="--i:${(from + i * every).toFixed(1)}"><g transform="translate(${at.map((n) => n.toFixed(1)).join(' ')}) rotate(${turn}) scale(${left ? -large : large} ${large})">${FOOT}</g></g>`);
   return `<g class="feet ${kind}">${feet.join('')}</g>`;
 }

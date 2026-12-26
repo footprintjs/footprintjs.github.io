@@ -148,6 +148,7 @@ h1 { isolation: isolate; }
   .pair .sheet-card { height: 100%; }
   .plus.arrow { rotate: none; }
   .same { grid-template-columns: 0.9fr 1fr; }
+  .kept { grid-template-columns: minmax(max-content, 0.9fr) 1fr; } /* the table gets the room that its rows need */
   .both { grid-template-columns: 1fr 1fr; padding-block: 1.6rem; }
 }
 
@@ -238,6 +239,11 @@ h1 { isolation: isolate; }
   .flies .stage::before { background: linear-gradient(90deg, var(--paper) 76%, transparent); }
   .isles a { padding: 0.05rem 0.45rem 0.1rem; font-size: 0.7rem; }
   .isles :is(small, .middle) { display: none; }
+}
+/* a small phone on its side: more room for the words, and less for the dots beside them */
+@media (min-width: 40rem) and (orientation: landscape) and (max-height: 24rem) {
+  .flies [data-say] { width: max(33vw, 17rem); }
+  .flies .parts { scale: 0.74; }
 }
 .wide > .says { margin-top: 1.4rem; }
 /* The story at the top of the front page: a picture that is a whiteboard, and what is drawn and laid on it. */
