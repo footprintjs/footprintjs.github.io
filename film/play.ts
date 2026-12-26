@@ -2,6 +2,7 @@
 import { open, type Film } from './film.ts';
 import type { Room } from './eye.ts';
 import { clamp, win } from './math.ts';
+import { areaOf, type Label } from './press.ts';
 import { STOPS, T, partOf, type Told } from './script.ts';
 
 /** How long the pen draws at the beginning, and after how long without a visitor's hand everything comes to rest, in seconds. */
@@ -35,13 +36,19 @@ export function play(root: HTMLElement, opens = open): void {
     const { top, height } = root.getBoundingClientRect();
     return clamp((parseFloat(getComputedStyle(stage).top) - top) / (height - stage.offsetHeight)) * T.end;
   };
+  /** How large a name is. It is measured once for each size of the window. */
+  const large = new Map<HTMLElement, Pick<Label, 'wide' | 'tall'>>();
+  const labelOf = (name: HTMLElement) => { if (!large.has(name)) large.set(name, { wide: name.offsetWidth, tall: name.offsetHeight }); return large.get(name)!; };
   let [part, mark] = [-1, -1]; // whose words are there, and at which mark we are
   /** Paper behind the words, so that they can be read over everything: as much as these words need. */
   const paper = () => { const card = cards[part]; if (card) stage.style.setProperty('--words', `${card.offsetTop + card.offsetHeight}px`); };
   const show = () => {
     const spots = film.draw(t, clock, Math.max(ink, win(0.02, 0.4, t)), lean);
-    for (const { id, x, y, there } of spots) {
-      const name = names.get(id)!;
+    const labels = spots.map(({ id, x, y }) => ({ x, y, ...labelOf(names.get(id)!) }));
+    for (const [i, { id, x, y, there }] of spots.entries()) {
+      const [name, { up, side }] = [names.get(id)!, areaOf(labels[i]!, labels)];
+      name.style.setProperty('--up', `${Math.round(up)}px`);
+      name.style.setProperty('--side', `${Math.round(side)}px`);
       name.style.transform = `translate(-50%, 0) translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)`;
       name.classList.toggle('on', there > 0.5);
     }
@@ -89,6 +96,7 @@ export function play(root: HTMLElement, opens = open): void {
   const sizes = new ResizeObserver(() => {
     const [width, height] = [stage.clientWidth, stage.clientHeight];
     if (!width || !height) return;
+    large.clear();
     const later = cards.slice(1, -1).map(free);
     const least = later.reduce((a, b) => (b.wide * b.tall < a.wide * a.tall ? b : a));
     // at the end the names of the libraries stand under their islands, and they need room too
@@ -102,11 +110,13 @@ export function play(root: HTMLElement, opens = open): void {
   new IntersectionObserver((all) => { seen = all.at(-1)!.isIntersecting; wake(); }).observe(stage);
   for (const [on, name] of [[window, 'scroll'], [document, 'visibilitychange'], [canvas, 'webglcontextrestored']] as const) on.addEventListener(name, wake, { passive: true });
   if (matchMedia('(hover: hover)').matches) root.addEventListener('pointermove', ({ clientX, clientY }) => { if (!lives()) return; mouse[0] = (clientX / innerWidth) * 2 - 1; mouse[1] = (clientY / innerHeight) * 2 - 1; wake(); }, { passive: true });
-  stops.forEach((stop, i) => stop.addEventListener('click', (event) => {
+  const goes = (event: Event, to: number) => {
     event.preventDefault();
     const { top, height } = root.getBoundingClientRect();
-    scrollTo({ top: scrollY + top - parseFloat(getComputedStyle(stage).top) + ((height - stage.offsetHeight) * STOPS[i]!) / T.end });
-  }));
+    scrollTo({ top: scrollY + top - parseFloat(getComputedStyle(stage).top) + ((height - stage.offsetHeight) * STOPS[to]!) / T.end });
+  };
+  stops.forEach((stop, i) => stop.addEventListener('click', (event) => goes(event, i)));
+  one('[data-stop-next]').addEventListener('click', (event) => goes(event, Math.min(mark + 1, STOPS.length - 1)));
   dark.addEventListener('change', night);
   new MutationObserver(night).observe(page, { attributes: true, attributeFilter: ['data-theme'] });
   new MutationObserver(wake).observe(page, { attributes: true, attributeFilter: ['class'] });
