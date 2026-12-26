@@ -42,7 +42,7 @@ test('one button stops all that moves by itself, and so does a computer that ask
   const one = { '.top': thing({ getBoundingClientRect: () => ({ bottom: 60 }) }) };
   const window = thing();
   standIn(t, {
-    window, matchMedia, addEventListener: () => {}, scrollY: 0, innerHeight: 844, location: {}, navigator: {}, IntersectionObserver: class { observe() {} },
+    window, matchMedia, addEventListener: () => {}, scrollY: 0, innerHeight: 844, location: {}, navigator: {}, IntersectionObserver: class { observe() {} }, ResizeObserver: class { observe() {} },
     document: { documentElement: page, body: { appendChild: (one) => one }, createElement: () => thing(), querySelector: (name) => one[name], querySelectorAll: (name) => (name === '[data-play-pictures]' ? [button] : []), getElementById: (id) => (['theme', 'share-agent'].includes(id) ? thing() : null) },
   });
   await import('../home.js');
@@ -72,7 +72,7 @@ async function filmPage(t, starts) {
   const page = thing();
   page.classList.add('moves');
   const [cards, stops] = [[thing(), ...WORDS.map(() => thing())], STOPS.map(() => thing())];
-  const one = { canvas: thing(), '.stage': thing({ offsetHeight: 780 }), '.parts': thing({ offsetTop: 700 }), '[data-told]': { textContent: '{}' } };
+  const one = { canvas: thing(), '.stage': thing({ offsetHeight: 780 }), '.parts': thing({ offsetTop: 700 }), '[data-stop-next]': thing(), '[data-told]': { textContent: '{}' } };
   const all = { '[data-say]': cards, '[data-stop]': stops, '[data-isle]': [] };
   const story = thing({ querySelector: (name) => one[name], querySelectorAll: (name) => all[name], getBoundingClientRect: () => ({ top: 60 - (at / T.end) * long, height: long + 780 }) });
   const window = thing();
@@ -83,9 +83,16 @@ async function filmPage(t, starts) {
   });
   play(story, () => ({ draw: (moment, clock, ink) => { drawn = { at: moment, clock, ink }; return []; }, resize() {}, night() {} }));
   const rest = (pictures = 3000) => { for (let i = 0; i < pictures && next; i++) { const act = next; next = undefined; now += 16; act(performance.now() + now); } return next === undefined; };
+  /** The moment of the story to which a press leads. */
+  const after = (pressed) => {
+    let to;
+    standIn(t, { scrollY: 0, scrollTo: ({ top }) => { to = top; } });
+    pressed.on.click({ preventDefault() {} });
+    return at + (to / long) * T.end;
+  };
   const those = (list, is) => list.flatMap((one, i) => (is(one) ? [i] : []));
   return {
-    rest, drawn: () => drawn, scroll: (to) => { at = to; window.on.scroll(); },
+    rest, drawn: () => drawn, goesOn: () => after(one['[data-stop-next]']), goesTo: (i) => after(stops[i]), scroll: (to) => { at = to; window.on.scroll(); },
     moves: (on) => { page.classList.toggle('moves', on); for (const act of changes) act(); },
     marks: () => those(stops, ({ says }) => says.has('aria-current')), past: () => those(stops, ({ classList }) => classList.contains('past')), words: () => those(cards, ({ classList }) => classList.contains('on')),
   };
@@ -120,6 +127,40 @@ test('also between two parts, and after a jump, one mark says where we are', nee
   assert.deepEqual([marks(), past(), words()], [[0], [0], [0]]);
 });
 
+test('a stop leads to its own part of the story', needsThree, async (t) => {
+  const { goesTo, rest, scroll } = await filmPage(t, 0);
+  scroll(STOPS[2]);
+  rest(3);
+  STOPS.forEach((moment, i) => near(goesTo(i), moment, `stop ${i + 1}`));
+});
+
+test('the sign “Scroll” leads to the next part of the story', needsThree, async (t) => {
+  const { goesOn, rest, scroll } = await filmPage(t, 0);
+  rest(3);
+  near(goesOn(), STOPS[1], 'from the beginning');
+  scroll(STOPS[4]);
+  rest(3);
+  near(goesOn(), STOPS[5], 'from the middle');
+  scroll(T.end);
+  rest(3);
+  near(goesOn(), STOPS.at(-1), 'and not past the end');
+});
+
+test('an island can be pressed above its name, but never over the name of another one', async () => {
+  const { areaOf } = await import('../film/press.ts');
+  const label = (x, y) => ({ x, y, wide: 100, tall: 24 });
+  const me = label(200, 300);
+  for (const [others, up, side, says] of [
+    [[], 74, 0, 'nobody near'],
+    [[label(200, 250)], 25, 0, 'a name right above it: to be narrower does not help'],
+    [[label(200, 250), label(200, 180)], 25, 0, 'the nearest one counts'],
+    [[label(290, 250)], 74, 25, 'a name above it, but at the side: the area is narrower and goes past it'],
+    [[label(290, 230)], 45, 0, 'enough of the island is free'],
+    [[label(200, 290)], 0, 0, 'the names lie over each other'],
+    [[label(330, 250), label(200, 340), label(200, 100)], 74, 0, 'beside, below and far above'],
+  ]) assert.deepEqual(areaOf(me, [me, ...others]), { up, side }, says);
+});
+
 test('in an almost square window the things of the story stand where the eye looks', needsThree, async () => {
   const { eye, glide, NARROW, WIDE } = await import('../film/eye.ts');
   const { look, resize } = eye();
@@ -147,6 +188,8 @@ async function longPage(t, { flies = true, starts = 0 } = {}) {
   const [upright, across, low, narrow] = [[390, 740, 844, 96], [844, 340, 390, 52], [844, 240, 240, 52], [620, 240, 240, 52]];
   let [window, y, answer, drawing] = [upright, starts, 0, 300];
   let room = upright[3]; // what the picture leaves for the header. It hears of a turn a little later
+  let [address, slider] = [true, 0]; // the address bar of a phone is there, and how wide the scroll bar of a computer is
+  let hangs = 0; // how far below its place the header is said to be
   const on = {};
   /** Where everything stands in the page, and how high it is. A text needs more room in a narrow window. */
   const places = () => {
@@ -169,10 +212,20 @@ async function longPage(t, { flies = true, starts = 0 } = {}) {
   });
   const lines = Object.fromEntries(['story', 'words', 'title', 'first', 'hidden', 'card', 'other', 'inside'].map((name) => [name, line(name)]));
   const stage = { parentElement: lines.story, get offsetHeight() { return window[2] - room; } };
-  const header = () => ({ bottom: window === low || window === narrow ? 52 - y : window[3] });
-  const edge = () => Math.max(0, header().bottom);
+  const header = () => ({ bottom: hangs + (window === low || window === narrow ? 52 - y : window[3]), height: window[3] });
+  const edge = () => Math.max(0, header().bottom - hangs);
+  /** What the rule puts into the page: as wide and as high as its style says, in the units of a browser. */
+  const pane = {
+    style: {},
+    is(side) {
+      const units = { '100%': window[0] - slider, '100vw': window[0], '100svh': window[1], '100vh': window[2], '100lvh': window[2], '100dvh': window[address ? 1 : 2] };
+      return units[this.style.cssText.split(';').map((one) => one.split(':').map((part) => part.trim())).findLast(([name]) => name === side)?.[1]] ?? 0;
+    },
+    get offsetWidth() { return this.is('width'); }, get offsetHeight() { return this.is('height'); },
+  };
   standIn(t, {
-    document: { documentElement: { get clientWidth() { return window[0]; } }, body: { appendChild: (one) => one }, createElement: () => ({ style: {}, get offsetHeight() { return window[1]; } }) },
+    document: { documentElement: { get clientWidth() { return window[0] - slider; } }, body: { appendChild: (one) => one }, createElement: () => pane },
+    ResizeObserver: class { constructor(act) { this.act = act; } observe(one) { if (one === pane) on.sized = this.act; } },
     getComputedStyle: () => ({ top: `${room}px` }), addEventListener: (name, act) => { on[name] = act; }, get scrollY() { return y; },
     scrollBy({ top, behavior }) { assert.equal(behavior, 'instant'); y = Math.max(0, y + top); },
   });
@@ -193,7 +246,15 @@ async function longPage(t, { flies = true, starts = 0 } = {}) {
     turn(goesFirst) { const next = window === upright ? across : upright; if (goesFirst) { window = next; scroll(y / 2); } gets(next); },
     getsLow() { gets(low); },
     getsNarrow() { gets(narrow); },
-    hidesItsBar() { on.resize(); on.scroll(); },
+    /** Safari can be wide already and not low yet. It says nothing when it is. */
+    turnsInTwoSteps() { const next = window === upright ? across : upright; gets([next[0], ...window.slice(1)]); window = next; room = next[3]; on.sized?.(); },
+    /** The page can be too short now for where the reader was. Safari then goes up, and says for a moment that the header is as far below the window. */
+    turnsAtTheEnd() { const to = 9000; hangs = y - to; y = to; window = window === upright ? across : upright; on.resize(); hangs = 0; on.scroll(); room = window[3]; },
+    /** A finger moves the page, and the address bar goes or comes. The browser tells of the bar first. */
+    hidesItsBar(by) { y += by; address = !address; on.resize(); on.scroll(); },
+    /** A computer: the scroll bar goes while the search is open, and nobody tells. Then a result leads to a line. */
+    finds(name) { slider = 0; y = places()[name][0] - edge() - 24; on.scroll(); slider = 15; on.scroll(); },
+    hasScrollBar() { slider = 15; assert.match(pane.style.cssText, /position: fixed;/, 'it is as wide as the page and its scroll bar, so it must not make the page wider'); },
     opens(high) { answer = high; },
     stops() { drawing = 900; }, // without 3D all words of the drawn story are there then
   };
@@ -253,6 +314,49 @@ test('a window that only gets lower or narrower keeps the place too, and so does
   near(gone('first'), before, 'narrower');
 });
 
+test('who reads on a little after a turn stays at the new line, and not at the one before', async (t) => {
+  const { gone, read, scroll, turn, y } = await longPage(t);
+  read('first', 0.2);
+  turn();
+  scroll(y() + 3);
+  const part = gone('first');
+  turn();
+  near(gone('first'), part, 'the new line');
+});
+
+test('a browser that turns in two steps ends at the same line', async (t) => {
+  const { gone, read, turnsInTwoSteps, y } = await longPage(t);
+  for (const [name, part] of [['story', 0.4], ['first', 0.7], ['card', 0.2]]) {
+    read(name, part);
+    const before = y();
+    turnsInTwoSteps();
+    near(gone(name), part, name);
+    turnsInTwoSteps();
+    near(y(), before, `${name}, and back`);
+  }
+});
+
+test('a browser that says for a moment that the header is far down goes to the same line', async (t) => {
+  const { gone, read, turn, turnsAtTheEnd, y } = await longPage(t);
+  read('card', 0.6);
+  const before = y();
+  assert.ok(before > 9500, 'the page goes up a lot');
+  turnsAtTheEnd();
+  near(gone('card'), 0.6, 'the card');
+  turn();
+  near(y(), before, 'and back');
+});
+
+test('a result of the search leads to its line, also when the scroll bar goes while the search is open', async (t) => {
+  const { above, finds, hasScrollBar, read } = await longPage(t);
+  hasScrollBar();
+  for (const name of ['title', 'card', 'inside']) {
+    read('other', 0.9);
+    finds(name);
+    near(above(name), -24, name);
+  }
+});
+
 test('at the top of the page nothing moves, whatever the first line does', async (t) => {
   for (const flies of [true, false]) {
     const { scroll, turn, y } = await longPage(t, { flies });
@@ -266,16 +370,15 @@ test('at the top of the page nothing moves, whatever the first line does', async
 
 test('the page never moves by itself when nobody has turned the phone', async (t) => {
   for (const flies of [true, false]) {
-    const { hidesItsBar, opens, read, scroll, stops, y } = await longPage(t, { flies });
+    const { hidesItsBar, opens, read, stops, y } = await longPage(t, { flies });
     for (const [name, part] of [['story', 0.3], ['card', 0.8]]) {
       read(name, part);
       for (const does of [() => opens(300), stops, () => opens(0)]) { // an answer opens, the pictures stop: everything below goes somewhere else
         does();
         for (const by of [120, 40, 0]) {
-          scroll(y() + by);
-          const before = y();
-          hidesItsBar();
-          assert.equal(y(), before, name);
+          const to = y() + by;
+          hidesItsBar(by);
+          assert.equal(y(), to, name);
         }
       }
     }
@@ -283,10 +386,10 @@ test('the page never moves by itself when nobody has turned the phone', async (t
 });
 
 test('the page gives all its lines, and its story as one piece only while it is told in 3D', async (t) => {
-  const page = thing();
+  const [page, pane] = [thing(), thing()]; // the second one measures the window
   const [went, on] = [[], {}];
   let [turned, y] = [false, 600];
-  const turns = (to) => { turned = to; page.clientWidth = to ? 844 : 390; on.resize(); };
+  const turns = (to) => { turned = to; pane.offsetWidth = to ? 844 : 390; on.resize(); };
   /** What stands on the page, by the names that home.js asks for: where it is, and where it is after a turn. */
   const at = (is, before, after, more = {}) => ({ is, contains(other) { return other === this || other.in === this; }, getBoundingClientRect() { const [top, height] = turned ? after : before; return { top, height, bottom: top + height }; }, ...more });
   const stage = { offsetHeight: 780 };
@@ -297,10 +400,10 @@ test('the page gives all its lines, and its story as one piece only while it is 
   const asked = ([, names] = []) => [story, ...words, ...below].filter(({ is }) => names?.split(', ').includes(is));
   let lines;
   standIn(t, {
-    window: thing(), matchMedia: motion(false).matchMedia, addEventListener: (name, act) => { on[name] = act; }, innerHeight: 844, location: {}, navigator: {}, IntersectionObserver: class { observe() {} },
+    window: thing(), matchMedia: motion(false).matchMedia, addEventListener: (name, act) => { on[name] = act; }, innerHeight: 844, location: {}, navigator: {}, IntersectionObserver: class { observe() {} }, ResizeObserver: class { observe() {} },
     getComputedStyle: () => ({ top: '60px' }), get scrollY() { return y; }, scrollBy: ({ top }) => went.push(Math.round(top)),
     document: {
-      documentElement: page, body: { appendChild: (one) => one }, createElement: () => thing(),
+      documentElement: page, body: { appendChild: (one) => one }, createElement: () => pane,
       querySelector: (name) => (name === '.top' ? at('.top', [0, 60], [0, 60]) : null), getElementById: (id) => (id === 'story' ? story : ['theme', 'share-agent'].includes(id) ? thing() : null),
       querySelectorAll: (names) => { const found = asked(/^:is\(main, \.end\) :is\((.+)\)$/.exec(names) ?? []); if (found.length) lines = found; return found; },
     },
