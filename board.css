@@ -222,8 +222,9 @@ h1 { isolation: isolate; }
 .isles a.on { opacity: 1; visibility: visible; pointer-events: auto; }
 .isles .middle { border-color: #1d2a5c; background: #ffc83a; color: #1a1400; }
 .isles .middle::before { inset: 0; }
+.isles .opens { border-color: #1d2a5c; background: #2a4688; color: #fff; }
 .isles a:hover { background: #ffe07a; color: #1d2a5c; }
-.isles small { display: block; font-size: 0.76em; font-weight: 550; }
+.isles small { display: block; font-size: max(0.76em, 0.64rem); font-weight: 550; }
 
 /* where in the story we are */
 .flies .parts { position: absolute; z-index: 4; left: 50%; bottom: calc(100lvh - 100svh + 0.35rem); display: flex; align-items: center; width: max-content; max-width: calc(100% - 0.8rem); translate: -50%; padding: 0 0.7rem; border: 2px solid var(--line); border-radius: var(--drawn); background: var(--card); }
@@ -244,8 +245,10 @@ h1 { isolation: isolate; }
 @media (max-width: 26rem) { .flies .parts { padding: 0 0.35rem; } .parts .over { padding-inline: 0.3rem; } }
 @media (max-width: 22rem) { .parts .over { font-size: 0.8rem; } }
 @media (orientation: landscape) { .isles br { display: none; } }
-@media (orientation: portrait) { .flies .scroll-on { bottom: calc(100lvh - 100svh + 3.3rem); right: 1.1rem; } .isles small { display: none; } }
-@media (orientation: portrait) and (max-width: 23.75rem), (orientation: portrait) and (max-height: 43.75rem) { .isles a { padding: 0.05rem 0.35rem 0.1rem; border-width: 1.5px; font-size: 0.7rem; } }
+@media (orientation: portrait) { .flies .scroll-on { bottom: calc(100lvh - 100svh + 3.3rem); right: 1.1rem; } .isles a:not(.opens) small { display: none; } }
+@media (orientation: portrait) and (max-width: 23.75rem), (orientation: portrait) and (max-height: 43.75rem) { .isles a { padding: 0.05rem 0.35rem 0.1rem; border-width: 1.5px; font-size: 0.7rem; } .isles small { line-height: 1.12; } }
+/* a window with almost no room below the words: three names that can be read, and not nine that lie on each other. All links are in the list of the libraries too */
+@media (orientation: portrait) and (max-height: 39rem) { .isles :is(a:not(.middle, .opens), small) { display: none; } }
 @media (orientation: landscape) and (max-height: 24rem) { .flies .isles a { padding: 0 0.3rem 0.05rem; border-width: 1.5px; font-size: 0.6rem; } .flies .ends .parts { scale: 0.62; } }
 @media (min-width: 40rem) and (orientation: landscape) {
   .flies .story { --beside: 1; }

@@ -18,7 +18,7 @@ export const WORDS = [
   { title: 'The prints draw the way.', text: 'Each press that works leaves one: who it was, and what it changed. This is the interaction trail pattern.', from: 'screen' },
   { title: 'Ask why here too.', text: 'The agent sent the voucher. It could, because you had opened the order, and the answer was no.', from: 'screen' },
   { title: 'And both fit together.', text: 'The agent’s press starts a small flowchart, and that decides how much. The way back goes through both.', from: 'screen' },
-  { title: 'Two patterns. One family.', text: 'One is how your app works, the other is how it is used. Both leave a connected record that your AI can follow.', from: '' },
+  { title: 'Two patterns. One family.', text: 'One is how your app works, the other is how it is used. Both leave a connected record, and foottrace can take you back through it.', from: '' },
 ] as const;
 export const FROM = { drawn: 'A drawn example of how it often goes', code: 'The code of a real run', run: 'From a real run, and its code', screen: 'From a recorded run of a small screen' } as const;
 

@@ -2,13 +2,13 @@
 import { open, type Film } from './film.ts';
 import type { Room } from './eye.ts';
 import { clamp, win } from './math.ts';
-import { areaOf, type Label } from './press.ts';
+import { areaOf, inside, type Label } from './press.ts';
 import { STOPS, T, partOf, type Told } from './script.ts';
 
 /** How long the pen draws at the beginning, and after how long without a visitor's hand everything comes to rest, in seconds. */
 const [DRAWS, RESTS] = [6.2, 40] as const;
-/** How high a name is, in pixels. */
-const NAMES = 44;
+/** What stays free between the lowest name and the bar with the dots, in pixels. Beside the words the picture leans with the mouse, and so it needs more. */
+const BELOW = { beside: 22, under: 2 } as const;
 
 export function play(root: HTMLElement, opens = open): void {
   const one = <E extends Element>(name: string) => root.querySelector<E>(name)!;
@@ -44,12 +44,12 @@ export function play(root: HTMLElement, opens = open): void {
   const paper = () => { const card = cards[part]; if (card) stage.style.setProperty('--words', `${card.offsetTop + card.offsetHeight}px`); };
   const show = () => {
     const spots = film.draw(t, clock, Math.max(ink, win(0.02, 0.4, t)), lean);
-    const labels = spots.map(({ id, x, y }) => ({ x, y, ...labelOf(names.get(id)!) }));
-    for (const [i, { id, x, y, there }] of spots.entries()) {
+    const labels = spots.map(({ id, x, y }) => { const label = { x, y, ...labelOf(names.get(id)!) }; return { ...label, x: inside(label, stage.clientWidth) }; });
+    for (const [i, { id, y, there }] of spots.entries()) {
       const [name, { up, side }] = [names.get(id)!, areaOf(labels[i]!, labels)];
       name.style.setProperty('--up', `${Math.round(up)}px`);
       name.style.setProperty('--side', `${Math.round(side)}px`);
-      name.style.transform = `translate(-50%, 0) translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)`;
+      name.style.transform = `translate(-50%, 0) translate(${labels[i]!.x.toFixed(1)}px, ${y.toFixed(1)}px)`;
       name.classList.toggle('on', there > 0.5);
     }
     if (!spots.length) for (const name of names.values()) name.classList.remove('on');
@@ -85,11 +85,12 @@ export function play(root: HTMLElement, opens = open): void {
     if (!frame && seen && !document.hidden) { before = performance.now(); frame = requestAnimationFrame(tick); }
   }
 
-  /** The part of the stage that the words leave free. The style sheet says on which side they stand. */
+  /** Whether the words stand beside the picture, and not above it. The style sheet says so. */
+  const beside = () => getComputedStyle(root).getPropertyValue('--beside').trim() === '1';
+  /** The part of the stage that the words leave free. */
   const free = (card: HTMLElement): Room => {
     const [width, height] = [stage.clientWidth, stage.clientHeight];
-    const beside = getComputedStyle(root).getPropertyValue('--beside').trim() === '1';
-    if (beside) { const x = card.offsetLeft + card.offsetWidth; return { x: x + 12, y: 14, wide: width - x - 36, tall: rail.offsetTop + 6 }; }
+    if (beside()) { const x = card.offsetLeft + card.offsetWidth; return { x: x + 12, y: 14, wide: width - x - 36, tall: rail.offsetTop + 6 }; }
     const y = card.offsetTop + card.offsetHeight;
     return { x: 10, y: y + 4, wide: width - 20, tall: Math.max(180, rail.offsetTop - y - 14) };
   };
@@ -99,9 +100,10 @@ export function play(root: HTMLElement, opens = open): void {
     large.clear();
     const later = cards.slice(1, -1).map(free);
     const least = later.reduce((a, b) => (b.wide * b.tall < a.wide * a.tall ? b : a));
-    // at the end the names of the libraries stand under their islands, and they need room too
+    // at the end every name stands under its island, and the lowest one needs room too
     const last = free(cards.at(-1)!);
-    film.resize(width, height, Math.min(devicePixelRatio, small ? 2 : 1.75), [free(cards[0]!), least, { ...last, tall: last.tall - NAMES }]);
+    const lowest = beside() ? labelOf(names.get('foottrace')!).tall + BELOW.beside : labelOf(names.get('trail')!).tall + BELOW.under;
+    film.resize(width, height, Math.min(devicePixelRatio, small ? 2 : 1.75), [free(cards[0]!), least, { ...last, tall: last.tall - lowest }]);
     paper();
     if (t >= 0) show();
     wake();

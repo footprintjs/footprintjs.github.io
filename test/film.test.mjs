@@ -6,6 +6,7 @@ import { fileURLToPath } from 'node:url';
 import { FROM, SAYS, STOPS, T, WORDS } from '../film/script.ts';
 import { along, ribbons } from '../film/strokes.ts';
 import { ISLES, MIDDLES } from '../film/isles.ts';
+import { inside } from '../film/press.ts';
 import { written } from '../pictures/kit/hand.ts';
 import { BODIES, holds, SMALL } from '../pictures/system.ts';
 import { sourcesOf } from '../scripts/film-sources.mjs';
@@ -22,6 +23,13 @@ const said = (title) => WORDS.find((each) => each.title === title).text;
 const isIn = (file, shown) => file.split('\n').some((line) => { let from = 0; return shown.split('…').every((part) => { const at = line.indexOf(part.trim(), from); from = at + part.trim().length; return at >= 0; }); });
 /** The lines in a box of code on the page, without its comments. A line that goes on below is one line. */
 const boxOf = (label) => html.match(new RegExp(`<pre[^>]* aria-label="${label}"><code>([^]*?)</code>`))[1].replace(/<[^>]+>/g, '').replace(/\n(?=  |\})/g, ' ').replace(/ {2,}/g, ' ').replaceAll('&gt;', '>').replaceAll('&lt;', '<').replaceAll('&amp;', '&').split('\n').filter((line) => line && !line.startsWith('//'));
+
+test('a name that would leave the window moves in, but it stays near its island', () => {
+  const at = (x) => inside({ x, y: 0, wide: 100, tall: 30 }, 400);
+  assert.deepEqual([200, 54, 346].map(at), [200, 54, 346]); // all of it is in the window
+  assert.deepEqual([40, 360].map(at), [54, 346]); // some of it is not
+  assert.deepEqual([-300, 700].map(at), [-272, 672]); // its island is far outside, and so is the name
+});
 
 test('the film on the page is made from the sources', () => {
   const made = readFileSync(root + 'assets/film/film.js', 'utf8').slice(0, 300).match(/Sources: (\w+)/)?.[1];
@@ -200,19 +208,19 @@ test('without 3D the story ends with the same two patterns and the same librarie
   for (const [left, right] of pills) assert.ok(left > 5 && right < 395, `${left}…${right}`);
   for (const { name, also } of ISLES) {
     assert.ok(drawn.includes(`>${name}</text>`) && seen.includes(name), name);
-    if (also) assert.ok(drawn.includes(`>${also}</text>`), also);
+    for (const line of also ?? []) assert.ok(drawn.includes(`>${line}</text>`), line);
   }
-  assert.match(seen, /Next to it is a trail that nobody planned, with HACI Footprint and VizFootprint\. foottrace stands between the two\.$/);
+  assert.match(seen, /Next to it is a trail that nobody planned, with HACI Footprint and VizFootprint\. foottrace stands between the two, larger than the others: footprints lead to it from footprintjs and from HACI Footprint, and it goes back in time through both records\.$/);
 });
 
-test('at the drawn end each library has come to its place, and the prints lead from HACI Footprint to foottrace', async () => {
+test('at the drawn end each library has come to its place, and prints lead to foottrace from both sides', async () => {
   const { family } = await import('../pictures/family.ts');
   const tracks = [];
   const [away, ends] = [10, 18.2];
   const { below, above } = family((track) => `data-t="${tracks.push(track) - 1}"`, away, ends);
   const late = (n, t = ends - 3) => tracks[n].look(t);
   // all of it can be seen for three seconds, and then goes
-  const isles = new Map([...above.matchAll(/<g class="island" data-t="(\d+)">[\s\S]*?<text y="39">([^<]+)<\/text>/g)].map(([, n, name]) => [name, late(n)]));
+  const isles = new Map([...above.matchAll(/<g class="island" data-t="(\d+)">[\s\S]*?<text y="(?:39|46)">([^<]+)<\/text>/g)].map(([, n, name]) => [name, late(n)]));
   assert.deepEqual([...isles.keys()].sort(), ISLES.map(({ name }) => name).sort());
   for (const [name, { o, s }] of isles) assert.deepEqual([o, s], [1, 1], name);
   const names = [...above.matchAll(/<g class="middle" data-t="(\d+)">/g)].map(([, n]) => late(n).o);
@@ -220,11 +228,12 @@ test('at the drawn end each library has come to its place, and the prints lead f
   for (const [, n, name] of above.matchAll(/<g class="(?:island|middle)" data-t="(\d+)">[\s\S]*?<text[^>]*>([^<]+)<\/text>/g)) assert.equal(late(n, ends + 0.35).o, 0, `${name} stays`);
   const app = above.match(/data-t="(\d+)"/)[1]; // the small screen of the trail comes first
   for (const n of [app, ...[...below.matchAll(/data-t="(\d+)"/g)].map(([, n]) => n)]) assert.equal(late(n, ends + 0.35).o, 0, `part ${n} stays`);
-  // foottrace reads the record of HACI Footprint too
+  // foottrace opens the records of both sides
   const prints = [...below.matchAll(/<g data-t="(\d+)"><g transform="translate\(([\d.]+) ([\d.]+)\)/g)].map(([, n, x, y]) => ({ there: late(n).o, x: Number(x), y: Number(y) }));
   const far = ({ x, y }, name) => Math.hypot(x - isles.get(name).x, y - isles.get(name).y);
   assert.ok(prints.length > 5 && prints.every(({ there }) => there === 1));
-  assert.ok(far(prints[0], 'HACI Footprint') < 20 && far(prints.at(-1), 'foottrace') < 20);
+  const second = prints.findIndex((one) => far(one, 'HACI Footprint') < 20);
+  for (const [from, way] of [['footprintjs', prints.slice(0, second)], ['HACI Footprint', prints.slice(second)]]) assert.ok(way.length > 5 && far(way[0], from) < 20 && far(way.at(-1), 'foottrace') < 20, from);
 });
 
 test('a path becomes points, and a ribbon is drawn from its beginning to its end', () => {
@@ -245,12 +254,22 @@ test('a path becomes points, and a ribbon is drawn from its beginning to its end
   assert.ok(Math.hypot(x - last[0], y - last[1]) < 1e-6);
 });
 
-test('each library is on its own side, and only foottrace has a road to the other one', () => {
+test('each library is on its own side, and foottrace is there for both', () => {
   const side = (way) => ISLES.filter(({ of }) => of === way).map(({ id }) => id).sort();
   assert.deepEqual(side('trail'), ['hcifootprint', 'vizfootprint']);
-  assert.deepEqual(side('flow'), ['agentfootprint', 'blueprint', 'footprintjs', 'foottrace', 'storyreel']);
-  // Viz writes a record of its own kind, and foottrace does not read it: https://github.com/footprintjs/vizfootprint (README, limits)
-  assert.deepEqual(ISLES.filter(({ reads }) => reads).map(({ id, reads }) => [id, reads]), [['foottrace', 'hcifootprint']]);
+  assert.deepEqual(side('flow'), ['agentfootprint', 'blueprint', 'footprintjs', 'storyreel']);
+  // it belongs to no side: one road comes from each. Viz writes a record of its own kind, and foottrace does not read it: https://github.com/footprintjs/vizfootprint (README, limits)
+  assert.deepEqual(side(undefined), ['foottrace']);
+  assert.deepEqual(ISLES.filter(({ reads }) => reads).map(({ id, reads }) => [id, reads]), [['foottrace', ['footprintjs', 'hcifootprint']]]);
+  const [foottrace] = ISLES.filter(({ large }) => large);
+  assert.deepEqual([foottrace.id, foottrace.large > 1, foottrace.also], ['foottrace', true, ['Go back in time.', 'Walk back to why.']]);
+  // and in a wide window as in a high one it lies between the two that it reads, and between the two patterns
+  for (const [view, along] of [['wide', 0], ['narrow', 1]]) {
+    const at = foottrace[view][along];
+    assert.ok(at > MIDDLES.flow[view][along] && at < MIDDLES.trail[view][along], view);
+    const [one, other] = foottrace.reads.map((name) => ISLES.find(({ id }) => id === name)[view][0]);
+    assert.ok(one < foottrace[view][0] && foottrace[view][0] < other, view);
+  }
 });
 
 test('the rings are what the packages need', () => {

@@ -1,7 +1,7 @@
 /**
  * The end of the drawn story: both patterns, and the libraries of each, as at the end of the story in 3D (../film/isles.ts has their names).
- * On the one side is the flow that just ran, on the other a screen that nobody drew a plan for. foottrace stands between them: a road goes to
- * it from the flow, and prints go to it from HACI Footprint, because it reads that record too.
+ * On the one side is the flow that just ran, on the other a screen that nobody drew a plan for. foottrace stands between them, and it is the
+ * largest: prints go to it from footprintjs and from HACI Footprint, because it opens the records of both.
  */
 import { ISLES, MIDDLES, type Way } from '../film/isles.ts';
 import { closed, line, type Spot } from './kit/hand.ts';
@@ -17,7 +17,7 @@ const STANDS: Readonly<Record<string, readonly [at: Spot, planet: Planet]>> = {
   agentfootprint: [[62, 68], PLANETS.agentfootprint],
   blueprint: [[172, 302], PLANETS.blueprint],
   storyreel: [[60, 298], PLANETS.stories],
-  foottrace: [[219, 178], PLANETS.foottrace],
+  foottrace: [[219, 148], PLANETS.foottrace],
   hcifootprint: [[327, 68], PLANETS.hcifootprint],
   vizfootprint: [[327, 298], PLANETS.vizfootprint],
 };
@@ -40,9 +40,10 @@ export function family(follow: Moves, away: number, ends: number): { readonly be
     return `<g transform="translate(${x} ${y})"><circle class="light" r="82" ${follow(new Track({ o: 0, s: 0.4 }).to(away + COMES[way] - 0.8, 1.1, { o: 1, s: 1 }).to(ends, 0.35, gone))}/></g>`;
   }).join('');
 
-  const born = (id: string, way: Way) => away + COMES[way] + 0.1 + ISLES.filter(({ of }) => of === way).findIndex((isle) => isle.id === id) * 0.2;
+  const born = (id: string, way?: Way) => (way ? away + COMES[way] + 0.1 + ISLES.filter(({ of }) => of === way).findIndex((isle) => isle.id === id) * 0.2 : away + READS);
   // each road is drawn twice with the marker, and the two lines are not quite the same. It begins beside its pattern, and a library stands on its end
-  const roads = ISLES.flatMap(({ id, of }) => [0, 1].map((k) => {
+  const roads = ISLES.flatMap(({ id, of }) => (of ? [0, 1] : []).map((k) => {
+    if (!of) return '';
     const [[x, y], [bx, by]] = [MIDDLE[of], STANDS[id]![0]];
     const out = 1 / Math.hypot((bx - x) / BESIDE[of][0], (by - y) / BESIDE[of][1]);
     const [ax, ay] = [x + (bx - x) * out, y + (by - y) * out];
@@ -50,7 +51,7 @@ export function family(follow: Moves, away: number, ends: number): { readonly be
     return `<path class="orbit" pathLength="1" d="${line([[ax + k, ay - k], [bx - k, by + k]], ax + by + k, 4)}" ${follow(new Track({ o: 0, line: 0 }).to(at, 0.05, { o: 1 }).to(at, 0.7, { line: 1 }).to(ends, 0.35, gone))}/>`;
   })).join('');
   const feet = (way: string, gap: number, large: number, from: number, each: number) => stepsOn(way, gap).map(({ at: [x, y], turn, left }, i) => `<g ${follow(new Track({ o: 0 }).to(from + i * each, 0.12, { o: 1 }).to(ends, 0.35, gone))}><g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${turn}) scale(${left ? -large : large} ${large})">${FOOT}</g></g>`).join('');
-  const reads = ISLES.flatMap(({ id, reads: whose }) => (whose ? [feet(line([STANDS[whose]![0], STANDS[id]![0]], 3, 4), 13, 0.62, away + READS, 0.07)] : [])).join('');
+  const reads = ISLES.flatMap(({ id, reads: all = [] }) => all.map((whose) => feet(line([STANDS[whose]![0], STANDS[id]![0]], 3, 4), 13, 0.62, away + READS, 0.07))).join('');
 
   // the screen that nobody drew a plan for
   const [x, y] = MIDDLE.trail;
@@ -64,12 +65,14 @@ export function family(follow: Moves, away: number, ends: number): { readonly be
     return `<g transform="translate(${a} ${b + 56})"><g class="middle" ${follow(new Track({ o: 0, y: -6 }).to(away + COMES[id], 0.5, { o: 1, y: 0 }).to(ends, 0.35, gone))}><rect x="${-half}" y="${-high}" width="${2 * half}" height="${2 * high}" rx="11"/>${lines.map((one, i) => `<text y="${4.5 + (i - (lines.length - 1) / 2) * 15}">${one}</text>`).join('')}</g></g>`;
   }).join('');
 
-  // the libraries come out of their pattern
-  const isles = ISLES.map(({ id, name, also, of }) => {
+  // the libraries come out of their pattern, and foottrace grows where the prints lead
+  const isles = ISLES.map(({ id, name, also = [], of, large = 1 }) => {
     const [[a, b], planet] = STANDS[id]!;
-    const [from, at] = [MIDDLE[of], born(id, of)];
-    const track = new Track({ o: 0, x: from[0], y: from[1], s: 0.2 }).to(at, 0.15, { o: 1 }).to(at, 0.9, { x: a, y: b, s: 1 }, 'out').to(ends, 0.35, gone);
-    return { y: b, svg: `<g class="island" ${follow(track)}>${planet(follow, at + 0.9, ends)}<text y="39">${name}</text>${also ? `<text class="also" y="51.500">${also}</text>` : ''}</g>` };
+    const [from, at] = [of ? MIDDLE[of] : [a, b], born(id, of)];
+    const track = new Track({ o: 0, x: from[0]!, y: from[1]!, s: 0.2 }).to(at, 0.15, { o: 1 }).to(at, 0.9, { x: a, y: b, s: 1 }, 'out').to(ends, 0.35, gone);
+    const drawn = planet(follow, at + 0.9, ends);
+    const under = large > 1 ? 46 : 39;
+    return { y: b, svg: `<g class="island" ${follow(track)}>${large > 1 ? `<g transform="scale(1.28)">${drawn}</g>` : drawn}<text y="${under}">${name}</text>${also.map((line, i) => `<text class="also" y="${under + 12.5 + i * 11}">${line}</text>`).join('')}</g>` };
   }).sort((one, two) => one.y - two.y).map(({ svg }) => svg).join('');
   return { below: `${lights}${roads}<g class="walks">${reads}</g>`, above: `${app}${pills}${isles}` };
 }
