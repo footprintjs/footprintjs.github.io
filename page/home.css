@@ -184,4 +184,10 @@ main > section:not(.hero) { padding-block: clamp(3.25rem, 7.5vw, 6rem); }
   .menu { grid-column: 1 / -1; justify-content: space-between; gap: 0; margin-inline: -0.5rem; }
   .menu a { padding-inline: 0.5rem; }
 }
-@media (max-width: 52rem) and (max-height: 26rem) { .top { position: static; } }
+/* a phone on its side is not high, so everything stands in one row. A narrower window has no room for that: there the bar goes away with the page */
+@media (min-width: 40rem) and (max-width: 52rem) and (orientation: landscape) {
+  .top-in { grid-template-columns: auto 1fr auto; padding-block: 0.3rem; }
+  .light { grid-area: 1 / 3 / span 2; }
+  .menu { grid-area: 1 / 2 / span 2; justify-content: end; margin: 0; }
+}
+@media (max-width: 39.98rem) and (max-height: 26rem) { .top { position: static; } }

@@ -145,6 +145,26 @@ test('without 3D the story ends with the same two patterns and the same librarie
   assert.match(seen, /Next to it is a trail that nobody planned, with HACI Footprint and VizFootprint\. foottrace stands between the two\.$/);
 });
 
+test('at the drawn end each library has come to its place, and the prints lead from HACI Footprint to foottrace', async () => {
+  const { family } = await import('../pictures/family.ts');
+  const tracks = [];
+  const [away, ends] = [10, 18.2];
+  const { below, above } = family((track) => `data-t="${tracks.push(track) - 1}"`, away, ends);
+  const late = (n, t = ends - 3) => tracks[n].look(t);
+  // all of it can be seen for three seconds, and then goes
+  const isles = new Map([...above.matchAll(/<g class="island" data-t="(\d+)">[\s\S]*?<text y="39">([^<]+)<\/text>/g)].map(([, n, name]) => [name, late(n)]));
+  assert.deepEqual([...isles.keys()].sort(), ISLES.map(({ name }) => name).sort());
+  for (const [name, { o, s }] of isles) assert.deepEqual([o, s], [1, 1], name);
+  const names = [...above.matchAll(/<g class="middle" data-t="(\d+)">/g)].map(([, n]) => late(n).o);
+  assert.deepEqual(names, Object.keys(MIDDLES).map(() => 1));
+  assert.ok(tracks.filter((track) => track.end === ends + 0.35).every((track) => track.look(ends + 0.35).o === 0));
+  // foottrace reads the record of HACI Footprint too
+  const prints = [...below.matchAll(/<g data-t="(\d+)"><g transform="translate\(([\d.]+) ([\d.]+)\)/g)].map(([, n, x, y]) => ({ there: late(n).o, x: Number(x), y: Number(y) }));
+  const far = ({ x, y }, name) => Math.hypot(x - isles.get(name).x, y - isles.get(name).y);
+  assert.ok(prints.length > 5 && prints.every(({ there }) => there === 1));
+  assert.ok(far(prints[0], 'HACI Footprint') < 20 && far(prints.at(-1), 'foottrace') < 20);
+});
+
 test('a path becomes points, and a ribbon is drawn from its beginning to its end', () => {
   assert.deepEqual(along('M0 0L3 0L3 4'), [[[0, 0], [3, 0], [3, 4]]]);
   const curve = along('M0 0C1 0 2 0 3 0', 3)[0];

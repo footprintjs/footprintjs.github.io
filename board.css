@@ -220,8 +220,8 @@ h1 { isolation: isolate; }
 @media (orientation: landscape) and (max-height: 24rem) { .flies .isles a { padding: 0 0.3rem 0.05rem; border-width: 1.5px; font-size: 0.6rem; } .flies .ends .parts { scale: 0.62; } }
 @media (min-width: 40rem) and (orientation: landscape) {
   .flies .story { --beside: 1; }
-  .flies .stage::before { inset: 0 auto 0 0; width: min(47vw, 47rem); height: auto; background: linear-gradient(90deg, var(--paper) 62%, transparent); }
-  .flies [data-say] { inset: 50% auto auto clamp(1.1rem, 4vw, 4.5rem); width: min(33vw, 32rem); translate: 0 calc(-50% + 0.7rem); }
+  .flies .stage::before { inset: 0 auto 0 0; width: clamp(22rem, 47vw, 47rem); height: auto; background: linear-gradient(90deg, var(--paper) 62%, transparent); }
+  .flies [data-say] { inset: 50% auto auto clamp(1.1rem, 4vw, 4.5rem); width: clamp(17rem, 33vw, 32rem); translate: 0 calc(-50% + 0.7rem); }
   .flies [data-say].on, .flies .story:not([data-ready]) .hero-words { translate: 0 -50%; }
   .flies .story h1 { font-size: clamp(1.9rem, min(4.3vw, 9.4svh), 4.7rem); }
   .film-title { font-size: clamp(1.6rem, min(3.4vw, 8svh), 3.6rem); }
@@ -233,17 +233,19 @@ h1 { isolation: isolate; }
   .flies .story .lead, .tells > p:not(.film-title, .source) { margin-top: 0.4rem; font-size: 0.85rem; line-height: 1.4; }
   .flies .story .go { flex-wrap: nowrap; margin-top: 0.6rem; }
   .flies .story .button { min-height: 2.5rem; padding: 0.3rem 0.75rem; font-size: 0.85rem; white-space: nowrap; }
-  .flies .parts { left: auto; right: 1rem; translate: none; scale: 0.8; transform-origin: right bottom; }
-  .flies .ends .parts { right: auto; left: 1rem; transform-origin: left bottom; }
   .flies .scroll-on { right: 1.2rem; bottom: calc(100lvh - 100svh + 2.7rem); font-size: 1.1rem; }
   .flies .stage::before { background: linear-gradient(90deg, var(--paper) 76%, transparent); }
   .isles a { padding: 0.05rem 0.45rem 0.1rem; font-size: 0.7rem; }
   .isles :is(small, .middle) { display: none; }
 }
-/* a small phone on its side: more room for the words, and less for the dots beside them */
-@media (min-width: 40rem) and (orientation: landscape) and (max-height: 24rem) {
-  .flies [data-say] { width: max(33vw, 17rem); }
+/* in a small window on its side the dots stand below the picture, and not below the words */
+@media (orientation: landscape) and (max-height: 30rem), (orientation: landscape) and (max-width: 64rem) and (max-height: 38rem) {
+  .flies .parts { left: auto; right: 1rem; translate: none; scale: 0.8; transform-origin: right bottom; }
+  .flies .ends .parts { right: auto; left: 1rem; transform-origin: left bottom; }
+}
+@media (min-width: 40rem) and (max-width: 42rem) and (orientation: landscape) and (max-height: 38rem) {
   .flies .parts { scale: 0.74; }
+  .flies .scroll-on { right: 0.4rem; padding: 0.1rem 0.2rem; font-size: 0.85rem; }
 }
 .wide > .says { margin-top: 1.4rem; }
 /* The story at the top of the front page: a picture that is a whiteboard, and what is drawn and laid on it. */
@@ -297,7 +299,7 @@ h1 { isolation: isolate; }
 .picture .ink.doubt { stroke: #d8452e; stroke-width: 3; stroke-dasharray: none; }
 .picture .thinks { fill: #fff; stroke: #1d2a5c; stroke-width: 1.8; stroke-linejoin: round; }
 .picture .thought { fill: #1b2350; font: 650 15px Inter, system-ui, sans-serif; text-anchor: middle; }
-/* the flow in the middle, and the libraries around it */
+/* the end of the story: both patterns, and the roads to the libraries of each */
 .picture .orbit { fill: none; stroke: #2d66d8; stroke-opacity: 0.42; stroke-width: 1.5; stroke-dasharray: 1; }
 .picture .middle rect { fill: #ffc83a; }
 .picture .middle text { fill: #1a1400; font: 700 12.5px Inter, system-ui, sans-serif; text-anchor: middle; }
