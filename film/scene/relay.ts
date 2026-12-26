@@ -28,10 +28,10 @@ const there = (step: number) => goes(step) + LONG * 0.62;
 export const wishes = (who: Who, buttons: Readonly<Record<string, string>>): readonly Says[] => LEGS.flatMap(({ who: each, button }, i) => {
   if (each !== who) return [];
   const word = buttons[button]!.split(' ').at(-1)!;
-  return [{ text: word[0]!.toUpperCase() + word.slice(1), color: COLOURS[who], from: goes(i) - 0.09, until: i === LEGS.length - 1 ? T.clears : there(i) + 0.05 }];
+  return [{ text: word[0]!.toUpperCase() + word.slice(1), color: COLOURS[who], from: goes(i) - 0.07, until: i === LEGS.length - 1 ? T.clears : there(i) + 0.03 }];
 });
-/** When it is the turn of somebody. */
-export const turns = (who: Who, t: number): number => Math.max(...LEGS.map(({ who: each }, i) => (each === who ? win(goes(i) - 0.09, goes(i) - 0.03, t) * (1 - win(...(i === LEGS.length - 1 ? [T.clears - 0.04, T.clears + 0.02] as const : [there(i) + 0.02, there(i) + 0.08] as const), t)) : 0)));
+/** When it is the turn of somebody: one lowers the hand, and then the other one raises it. */
+export const turns = (who: Who, t: number): number => Math.max(...LEGS.map(({ who: each }, i) => (each === who ? win(goes(i) - 0.07, goes(i) - 0.01, t) * (1 - win(...(i === LEGS.length - 1 ? [T.clears - 0.04, T.clears + 0.02] as const : [there(i), there(i) + 0.06] as const), t)) : 0)));
 /** What the agent wants stands over its head too, but it is no person. */
 export function overhead(to: Object3D, at: V, says: readonly Says[], aside: number): (t: number) => void {
   const all = says.map((each) => ({ one: bubble(to, each, at, aside), from: each.from, until: each.until }));

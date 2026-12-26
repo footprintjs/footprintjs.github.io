@@ -28,6 +28,8 @@
 .isles a.on { opacity: 1; visibility: visible; pointer-events: auto; }
 .isles .middle { border-color: #1d2a5c; background: #ffc83a; color: #1a1400; }
 .isles .middle::before { inset: 0; }
+/* in a small window the islands stand close together, and nobody may press the name of one and come to another */
+@media (max-height: 43.75rem), (max-width: 23.75rem) { .isles a:not(.middle)::before { inset: -1.5rem -0.1rem -0.1rem; } }
 .isles a:hover { background: #ffe07a; color: #1d2a5c; }
 .isles small { display: block; font-size: 0.76em; font-weight: 550; }
 
@@ -41,9 +43,9 @@
 .parts .past i { border-color: var(--blue); background: var(--blue); }
 .parts [aria-current] i { scale: 1.45; border-color: var(--red); background: var(--red); }
 .parts .over { flex: none; padding: 0.5rem 0.4rem 0.5rem 0.6rem; color: var(--soft); font-size: 0.9rem; font-weight: 600; }
-.flies .scroll-on { position: absolute; z-index: 3; right: clamp(1rem, 4vw, 3rem); bottom: calc(100lvh - 100svh + 0.7rem); display: grid; justify-items: center; gap: 0.2rem; padding: 0.35rem 0.6rem; border-radius: 0.6rem; background: color-mix(in srgb, var(--paper) 88%, transparent); color: var(--red); font-size: 1.5rem; line-height: 1; text-decoration: none; opacity: 0; transition: opacity 0.3s; animation: nods 1.7s ease-in-out 6; }
+.flies .scroll-on { position: absolute; z-index: 3; right: clamp(1rem, 4vw, 3rem); bottom: calc(100lvh - 100svh + 0.7rem); display: grid; justify-items: center; gap: 0.2rem; padding: 0.35rem 0.6rem; border-radius: 0.6rem; background: color-mix(in srgb, var(--paper) 88%, transparent); color: var(--red); font-size: 1.5rem; line-height: 1; text-decoration: none; opacity: 0; pointer-events: none; transition: opacity 0.3s; animation: nods 1.7s ease-in-out 6; }
 .flies:not(.moves) .scroll-on { animation: none; }
-.flies [data-part='0'] .scroll-on { opacity: 1; }
+.flies [data-part='0'] .scroll-on { opacity: 1; pointer-events: auto; }
 .scroll-on .down { width: 1.5rem; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
 @keyframes nods { 50% { translate: 0 0.45rem; } }
 

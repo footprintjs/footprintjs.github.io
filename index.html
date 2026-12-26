@@ -232,9 +232,9 @@ Say no (no#4) [wrote: answer]
               <p>With a plan, footprintjs runs your steps, so it takes the notes itself. Here your app runs as it always did, and the library listens beside it.</p>
               <p>The app can be MVC, React or any other pattern: a button calls your function when somebody clicks it. What comes beside it is event registration, and the library gives you the API for that:</p>
               <ol>
-                <li>You give the button a name.</li>
+                <li>You give the button a name. Without one, nobody can tell later who pressed it.</li>
                 <li>You register your own function under that name. An agent asks for the name, and the same function runs.</li>
-                <li>Listeners take the notes: they hear the clicks of people, and what changes in the app.</li>
+                <li>Listeners take the notes: they hear the clicks of people, and your app tells them what has changed.</li>
               </ol>
               <p>One screen has one trail. Whoever acts next, their print comes after the last one, as a baton goes from hand to hand. Somebody at another computer leaves a trail of their own.</p>
             </div>
@@ -254,7 +254,11 @@ button('Write note', <b>writeNote</b>);</code></pre></div>
 }
 
 <i>// 2. your function under that name</i>
-'write-note': <b>writeNote</b>
+session.registerActions('desk', {
+  handlers: {
+    …, 'write-note': <b>writeNote</b>, …
+  }
+});
 
 <i>// 3. listeners that take notes</i>
 watchPage(session, …);
@@ -266,8 +270,8 @@ onChange((what) =&gt;
           <div class="same">
             <div>
               <h3 data-draws><span class="read">You name the buttons, not the order</span><span class="hand" aria-hidden="true"><svg viewBox="0 -11.5 24.0 16" style="width:1.776em;height:1.184em;--i:0"><path pathLength="1" d="M1.2 -9.9L4.3 -5.1M7.3 -9.9L4.2 -4.9L4.1 0.1M11.9 -5.9C8.3 -6 8.3 0.3 11.7 0.3C15.3 0.3 15.1 -6 11.5 -5.9M17.1 -5.7L17.1 -2.1C17.1 0.9 20.6 0.9 21.4 -1.9M21.4 -5.7L21.4 -0.9C21.4 0.2 22.1 0.3 22.6 0"/></svg> <svg viewBox="0 -11.5 33.1 16" style="width:2.449em;height:1.184em;--i:1"><path pathLength="1" d="M1.5 -6.2L1.5 -0.2M1.5 -4C2.4 -6.6 5.8 -7 5.8 -4L5.8 -0.2M13.1 -5.1C11.7 -6.5 8.5 -5.9 8.5 -2.7C8.5 0.5 11.9 0.7 13.1 -2.1M13.3 -5.9L13.4 -1.3C13.4 -0.1 14.1 0.1 14.7 -0.3M16.9 -6L16.9 0M16.9 -4C17.8 -6.4 20.4 -6.8 20.4 -4L20.4 0M20.4 -4C21.2 -6.4 24 -6.8 24 -4L24 0M26.9 -3L31.3 -3.4C31.5 -6.4 26.7 -6.6 26.7 -2.6C26.7 0.6 29.9 0.8 31.5 -1"/></svg> <svg viewBox="0 -11.5 20.7 16" style="width:1.532em;height:1.184em;--i:2"><path pathLength="1" d="M2.8 -8.8L2.8 -1.6C2.8 -0.2 4 0.1 5 -0.6M1 -6.1L4.8 -6.3M7.4 -9.7L7.3 0.3M7.3 -3.5C8.2 -6.1 11.6 -6.5 11.6 -3.5L11.6 0.3M14.5 -3.4L18.9 -3.8C19.1 -6.8 14.3 -7 14.3 -3C14.3 0.2 17.5 0.4 19.1 -1.4"/></svg> <svg viewBox="0 -11.5 52.3 16" style="width:3.870em;height:1.184em;--i:3"><path pathLength="1" d="M1.6 -9.7L1.5 0.3M1.6 -3.1C2.2 -6.1 6.2 -6.5 6.3 -2.9C6.4 0.7 2.4 1.1 1.5 -1.3M9.2 -6L9.2 -2.4C9.2 0.6 12.7 0.6 13.5 -2.2M13.5 -6L13.5 -1.2C13.5 -0.1 14.2 0 14.7 -0.3M18.4 -8.8L18.4 -1.6C18.4 -0.2 19.6 0.1 20.6 -0.6M16.6 -6.1L20.4 -6.3M24.2 -8.3L24.2 -1.1C24.2 0.3 25.4 0.6 26.4 -0.1M22.4 -5.6L26.2 -5.8M31.2 -6C27.6 -6.1 27.6 0.2 31 0.2C34.6 0.2 34.4 -6.1 30.8 -6M36.4 -6.1L36.4 -0.1M36.4 -3.9C37.3 -6.5 40.7 -6.9 40.7 -3.9L40.7 -0.1M47.5 -5C46.2 -6.3 43.7 -5.9 43.7 -4.3C43.7 -2.3 47.7 -3.1 47.7 -1.2C47.7 0.7 44.6 0.9 43.3 -0.6M50.7 -0.4L50 1.7"/></svg> <svg viewBox="0 -11.5 21.3 16" style="width:1.576em;height:1.184em;--i:4"><path pathLength="1" d="M1.5 -5.8L1.5 0.2M1.5 -3.6C2.4 -6.2 5.8 -6.6 5.8 -3.6L5.8 0.2M11.3 -5.9C7.7 -6 7.7 0.3 11.1 0.3C14.7 0.3 14.5 -6 10.9 -5.9M17.8 -8.9L17.8 -1.7C17.8 -0.3 19 0 20 -0.7M16 -6.2L19.8 -6.4"/></svg> <svg viewBox="0 -11.5 20.7 16" style="width:1.532em;height:1.184em;--i:5"><path pathLength="1" d="M2.8 -8.8L2.8 -1.6C2.8 -0.2 4 0.1 5 -0.6M1 -6.1L4.8 -6.3M7.4 -9.7L7.3 0.3M7.3 -3.5C8.2 -6.1 11.6 -6.5 11.6 -3.5L11.6 0.3M14.5 -3.4L18.9 -3.8C19.1 -6.8 14.3 -7 14.3 -3C14.3 0.2 17.5 0.4 19.1 -1.4"/></svg> <svg viewBox="0 -11.5 34.8 16" style="width:2.575em;height:1.184em;--i:6"><path pathLength="1" d="M4 -5.8C0.4 -5.9 0.4 0.4 3.8 0.4C7.4 0.4 7.2 -5.9 3.6 -5.8M9.2 -5.8L9.2 0.2M9.2 -3.4C9.8 -5.4 11.1 -6.2 12.7 -5.6M19.4 -4.4C18 -6.6 14.6 -5.6 14.6 -2.6C14.6 0.4 18.2 0.6 19.4 -2.4M19.5 -10L19.5 -1.2C19.5 -0.2 20.1 0 20.7 -0.3M22.9 -3L27.3 -3.4C27.5 -6.4 22.7 -6.6 22.7 -2.6C22.7 0.6 25.9 0.8 27.5 -1M30.1 -6.1L30.1 -0.1M30.1 -3.7C30.7 -5.7 32 -6.5 33.6 -5.9"/></svg></span></h3>
-              <p>The code says what each button does and, where you need it, when it may be pressed.</p>
-              <p>The agent tried to send the voucher first, and the screen refused. Later the order was open and the answer was there. Then it worked.</p>
+              <p>The code says what each button does and, where you need it, when an agent may press it. For people, your app decides, as before.</p>
+              <p>The agent tried to send the voucher first, and was refused. Later the order was open and the answer was there. Then it worked.</p>
             </div>
             <pre class="lines" tabindex="0" aria-label="The four buttons in code"><code>'open-order': { does: '<b>Open order</b>', … },
 'see-photos': { does: '<b>See photos</b>', … },

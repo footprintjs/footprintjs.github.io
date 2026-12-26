@@ -4,7 +4,7 @@ import { watchPage } from 'hcifootprint/sensor';
 import { desk, onChange, openOrder, seePhotos, sendVoucher, writeNote } from './app.js';
 import { startedBy } from './voucher.js';
 
-// 1. A name for each button. It says which button on the page that is and, where you need it, when it may be pressed. It does not say in which order.
+// 1. A name for each button. It says which button on the page that is and, where you need it, when an agent may press it. For people the app decides, as before. It does not say in which order.
 const on = (name) => ({ kind: 'element', locator: { role: 'button', name }, actuation: 'click' });
 export const BUTTONS = {
   'open-order': { does: 'Open order', binding: on('Open order'), writes: ['order', 'answer'] },

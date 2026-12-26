@@ -43,7 +43,9 @@ test('the other pattern shows the code, the presses and the way back of the reco
   // the agent came too early once, and the page says so. At that moment the screen offered it the other buttons
   assert.deepEqual([session.early.ok, session.early.by, [[needs.key, needs.value]]], [false, 'agent', session.early.needs]);
   assert.deepEqual(session.early.offered, Object.keys(buttons).filter((id) => id !== needs.button));
-  assert.ok(html.includes('The agent tried to send the voucher first, and the screen refused.'));
+  assert.ok(html.includes('The agent tried to send the voucher first, and was refused.'));
+  // a click of a person goes to the app, and the library does not stop it. So the rule in the names is one for agents
+  assert.ok(html.includes('when an agent may press it. For people, your app decides, as before.'));
   // both of them were there, and what played no part is not on the way back
   assert.deepEqual([...new Set(presses.map(({ by }) => by))].sort(), ['agent', 'user']);
   assert.deepEqual(session.presses.filter(({ button }) => !behind.includes(button)).map(({ button }) => button), ['see-photos', 'write-note']);
@@ -65,6 +67,9 @@ test('the lines of code about the buttons are lines of the two files that ran', 
   for (const [, line] of was) assert.ok(isIn(app, line), line);
   for (const line of added) assert.ok(isIn(beside, line), line);
   assert.deepEqual([added[0].split("'")[1], added[1]], [button, `'${button}': ${runs}`]);
+  // each line stands under its own word, and what is opened in it is closed
+  assert.deepEqual(was.map(([, line]) => line.split(/ = |\(/)[0]), ['desk', runs, 'button']);
+  for (const line of [...was.map(([, one]) => one), ...added]) for (const [open, close] of ['()', '{}']) assert.equal(line.split(open).length, line.split(close).length, line);
   // the same in the boxes of the page
   for (const [label, file, many] of [['The button in the code of the app', app, 3], ['The three things that come beside the button', beside, 4], ['The four buttons in code', beside, 4]]) {
     const lines = boxOf(label);
@@ -77,6 +82,7 @@ test('the lines of code about the buttons are lines of the two files that ran', 
 test('the app knows nothing of what comes beside it, and ends the same without it', () => {
   assert.match(said('Your app is already there.'), /a button calls your function when somebody clicks it\. That stays as it is\.$/);
   assert.doesNotMatch(app.replace(/\/\*[^]*?\*\/|\/\/.*/g, ''), /hcifootprint|session|trail|watchPage|registerActions|serveToAgent/);
+  assert.deepEqual([...app.matchAll(/\bfrom '([^']+)'/g)].map(([, file]) => file), ['./voucher.js']);
   assert.ok(html.includes('Here your app runs as it always did, and the library listens beside it.'));
   assert.deepEqual(session.withoutTrail, session.state);
 });
@@ -269,6 +275,36 @@ test('where nobody has a plan they take turns, each goes on from where the other
   const way = LEGS.map(({ button }) => button);
   assert.deepEqual([...way].sort(), Object.keys(told.trail.buttons).sort());
   assert.ok(way.indexOf('open-order') < way.indexOf('send-voucher'));
+});
+
+test('they take turns like a baton: nobody walks, or wants something, while the other one does', { skip: !existsSync(root + 'node_modules/three') && 'npm install' }, async () => {
+  const { LEGS, turns, wishes } = await import('../film/scene/relay.ts');
+  const { pop } = await import('../film/ink.ts');
+  const { buttons } = told.trail;
+  const moments = Array.from({ length: Math.round((T.clears - T.shown) * 1000) }, (_, i) => T.shown + i / 1000);
+  const order = [];
+  for (const t of moments) {
+    // while the baton goes on, one hand comes down and the other one up. Never are both of them more than half way up
+    const [has, wants] = [(who) => turns(who, t) > 0.5, (who) => wishes(who, buttons).some(({ from, until }) => pop(t, from, until, 0.06) > 0.5)].map((is) => ['you', 'agent'].filter(is));
+    assert.ok(has.length < 2, `both have their turn at ${t}`);
+    assert.ok(wants.length < 2, `both want something at ${t}`);
+    if (has.length && order.at(-1) !== has[0]) order.push(has[0]);
+  }
+  assert.deepEqual(order, LEGS.map(({ who }) => who));
+  // and later, at one button: first the click of a person, then the call of an agent
+  assert.ok(T.clicked <= T.taps && T.tapped <= T.calls && T.called <= T.leaves);
+});
+
+test('who chooses a part of the story sees all that this part tells', () => {
+  const done = [0, T.lands, T.ties, T.guessed, T.built, T.answered, T.walked, T.roamed, T.clicked, T.added, T.called, T.wandered, T.followed, T.backed, T.there];
+  assert.equal(done.length, STOPS.length);
+  STOPS.forEach((stop, i) => assert.ok(stop >= done[i], `stop ${i} is at ${stop}, before ${done[i]}`));
+});
+
+test('a new part makes the way longer, and the story does not run faster', () => {
+  const high = Number(readFileSync(root + 'page/film.css', 'utf8').match(/\.flies \.story \{[^}]*height: (\d+)svh/)[1]);
+  // a window and a bit of scrolling for each part, as it was from the beginning
+  assert.ok(Math.abs((high - 100) / T.end - 110) < 1, `${(high - 100) / T.end}`);
 });
 
 test('every moment can be drawn, in both directions, on a wide and on a high window', { skip: !existsSync(root + 'node_modules/three') && 'npm install' }, async () => {

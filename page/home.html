@@ -194,9 +194,9 @@
               <p>With a plan, footprintjs runs your steps, so it takes the notes itself. Here your app runs as it always did, and the library listens beside it.</p>
               <p>The app can be MVC, React or any other pattern: a button calls your function when somebody clicks it. What comes beside it is event registration, and the library gives you the API for that:</p>
               <ol>
-                <li>You give the button a name.</li>
+                <li>You give the button a name. Without one, nobody can tell later who pressed it.</li>
                 <li>You register your own function under that name. An agent asks for the name, and the same function runs.</li>
-                <li>Listeners take the notes: they hear the clicks of people, and what changes in the app.</li>
+                <li>Listeners take the notes: they hear the clicks of people, and your app tells them what has changed.</li>
               </ol>
               <p>One screen has one trail. Whoever acts next, their print comes after the last one, as a baton goes from hand to hand. Somebody at another computer leaves a trail of their own.</p>
             </div>
@@ -209,8 +209,8 @@
           <div class="same">
             <div>
               <h3 data-hand>You name the buttons, not the order</h3>
-              <p>The code says what each button does and, where you need it, when it may be pressed.</p>
-              <p>The agent tried to send the voucher first, and the screen refused. Later the order was open and the answer was there. Then it worked.</p>
+              <p>The code says what each button does and, where you need it, when an agent may press it. For people, your app decides, as before.</p>
+              <p>The agent tried to send the voucher first, and was refused. Later the order was open and the answer was there. Then it worked.</p>
             </div>
             <pre class="lines" tabindex="0" aria-label="The four buttons in code"><code>{{named}}</code></pre>
           </div>

@@ -24,13 +24,13 @@ export const SESSION = JSON.parse(read('trail.json')) as {
 };
 
 const [app, added] = [read('desk/app.js'), read('desk/trail.js')];
-/** The line of the recorded code that names each button. `when` is what has to be true before somebody can press it. */
+/** The line of the recorded code that names each button. `when` is what has to be true before an agent may press it. */
 export const NAMED = Object.entries(SESSION.buttons).map(([id, name]) => {
   const line = added.match(new RegExp(`('${id}': \\{ does: ')${name}'(, when: \\{.*?\\} \\})?, binding: on\\('${name}'\\), writes`));
   if (!line) throw new Error(`The recorded code has no button "${name}".`);
   return { id, before: line[1]!, name, when: line[2] ?? '' };
 });
-/** The press that the screen refused, because the record had not yet what it needs. */
+/** The press of the agent that was refused, because the record had not yet what it needs. */
 export const NEEDS = { button: SESSION.early.button, key: SESSION.early.needs[0]![0], value: SESSION.early.needs[0]![1] };
 
 /** A line of code that ran. Where less of it is shown, there is a "…". */
@@ -59,7 +59,7 @@ export const LINES = {
   ],
   added: [
     { what: '1. a name for the button', lines: [BESIDE.added[0]], mark: BESIDE.button },
-    { what: '2. your function under that name', lines: [BESIDE.added[1]], mark: BESIDE.runs },
+    { what: '2. your function under that name', lines: [ran(added, `session.registerActions('desk', { handlers: { …, ${BESIDE.added[1]}, … } });`)], mark: BESIDE.runs },
     { what: '3. listeners that take notes', lines: [`${BESIDE.added[2]};`, ran(added, 'onChange((what) => session.updateState(what));')], mark: '' },
   ],
 } as const;

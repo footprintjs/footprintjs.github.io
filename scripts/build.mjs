@@ -113,7 +113,8 @@ const joined = (() => {
   return `Why <code>${esc(state.voucher)}</code>? The order had ${state.points} points, and the rule is “${esc(rule)}”. And why could the agent send it? A person had opened the order, and its answer was <code>${esc(answer)}</code>.`;
 })();
 /* the lines of one button, as it was and with what comes beside it. A long line goes on in the next one, so that it can be read on a phone */
-const inTwo = (line) => (line.length < 37 ? line : line.includes(' => ') ? line.replace(' => ', ' =>\n  ') : line.replace('{ ', '{\n  ').replace(' }', '\n}'));
+const opened = (line) => { let deep = 0; return line.replace(/\{ | \}/g, (at) => (at === '{ ' ? `{\n${'  '.repeat(deep += 1)}` : `\n${'  '.repeat(deep -= 1)}}`)); };
+const inTwo = (line) => (line.length < 37 ? line : line.includes(' => ') ? line.replace(' => ', ' =>\n  ') : opened(line));
 const [was, added] = [LINES.was, LINES.added].map((all) => all.map(({ what, lines, mark }) => `<i>// ${esc(what)}</i>\n${lines.map((line) => esc(inTwo(line)).replace(mark || /$/, (name) => (name ? `<b>${name}</b>` : ''))).join('\n')}`).join('\n\n'));
 const dots = (xs) => xs.map((x) => `<circle cx="${x}" cy="28" r="5.5"/>`).join('');
 const slots = {
