@@ -1,6 +1,6 @@
 /** Footprints: two feet that walk along a way, and the prints that they leave. */
 import { Euler, Group, InstancedMesh, Matrix4, Quaternion, Shape, Vector3, type BufferGeometry, type Object3D } from 'three';
-import { cut, flat, own, put, solid } from '../ink.ts';
+import { cut, flat, own, put, solid, type V } from '../ink.ts';
 import { ease, lerp } from '../math.ts';
 import type { Spot } from '../strokes.ts';
 
@@ -14,6 +14,15 @@ function sole(side: number): Shape[] {
   return [front, heel];
 }
 const flatSole = (side: number, deep: number): BufferGeometry[] => sole(side).map((shape) => cut(shape, deep, 8));
+
+/** One print by itself. It stands upright, and its toes look up. */
+export function print(to: Object3D, color: string, large: number, at: V = [0, 0, 0]): Group {
+  const one = put(to, new Group(), at);
+  for (const shape of flatSole(1, 0.03)) solid(one, shape, flat(color), [0, 0, 0], { line: 0, shadow: false });
+  one.rotation.z = Math.PI / 2;
+  one.scale.setScalar(large);
+  return put(to, new Group().add(one));
+}
 
 /** A way through these places, with a spot for each foot. */
 export interface Step { readonly at: Spot; readonly turn: number; readonly far: number }

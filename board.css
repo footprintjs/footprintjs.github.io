@@ -70,6 +70,7 @@ h1 { isolation: isolate; }
 .pen-line.faint { stroke: var(--faint); }
 .pen-line.asks { stroke: var(--red); }
 .pen-line.good { stroke: var(--green); }
+.pen-line.new { stroke: light-dark(#d99a00, #ffc83a); stroke-width: 3; }
 .pen-line.thick { stroke-width: 5; }
 .pen-line.on-note { stroke: #1d2a5c; }
 .doodle .sheet { fill: var(--card); }
@@ -82,6 +83,13 @@ h1 { isolation: isolate; }
 .code-name.model { fill: var(--green); }
 .code-name.service { fill: var(--red); }
 .code-name.view { fill: light-dark(#6a41c2, #c9adff); }
+.code-name.mine { fill: var(--blue); }
+.code-name.named { fill: #1a1400; }
+.doodle .tag { fill: #ffc83a; stroke: var(--ink); stroke-width: 2.2; stroke-linejoin: round; }
+.doodle .hole { fill: #fff; stroke: var(--ink); stroke-width: 1.5; }
+.doodle .mouse { fill: #fff; stroke: #1d2a5c; stroke-width: 2.2; stroke-linejoin: round; }
+.doodle .ring { fill: var(--card); stroke: var(--ink); stroke-width: 2; }
+.doodle .number { fill: var(--ink); font: 700 13px Inter, system-ui, sans-serif; text-anchor: middle; }
 
 .same { display: grid; gap: 1.25rem 3rem; align-items: center; margin-top: 2.25rem; }
 .same > * { min-width: 0; }
@@ -89,6 +97,7 @@ h1 { isolation: isolate; }
 .lines { margin: 0; padding: 1.1rem 1.25rem; overflow-x: auto; font: 500 0.92rem/1.95 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
 .lines code { font: inherit; }
 .lines b { color: light-dark(#1f4fc4, #ffd36b); }
+.lines i { color: var(--soft); font-style: normal; }
 .born { margin-top: 2.25rem; text-align: center; font-size: clamp(1.7rem, 1.2rem + 1.9vw, 2.5rem); color: var(--blue); }
 
 .four { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: 1.75rem 2rem; margin-top: 2rem; }
@@ -120,6 +129,19 @@ h1 { isolation: isolate; }
 .both > * { min-width: 0; }
 .both :is(h3, p) + p { margin-top: 0.6rem; }
 .both + .same { margin-top: 3rem; }
+/* how a trail comes to be: one button, with its lines of code */
+.how-trail { margin-top: 1.5rem; }
+.how-trail ol { display: grid; gap: 0.35rem; margin-top: 0.6rem; padding-left: 0; list-style: none; counter-reset: thing; color: var(--soft); }
+.how-trail li { position: relative; padding-left: 2.1rem; counter-increment: thing; }
+.how-trail li::before { content: counter(thing); position: absolute; left: 0; top: 0.1rem; display: grid; place-items: center; width: 1.45rem; height: 1.45rem; border: 2px solid light-dark(#1d2a5c, #0b1230); border-radius: 50%; background: var(--gold); color: #1a1400; font-size: 0.85rem; font-weight: 700; }
+.how-trail ol + p { margin-top: 0.9rem; }
+.how-trail > :is(.codes, .asked) { grid-column: 1 / -1; }
+.codes { display: grid; gap: 1rem 1.5rem; align-items: start; }
+.codes > * { min-width: 0; }
+.codes h4 { margin-bottom: 0.45rem; font-size: 1.45rem; line-height: 1.2; }
+.how-trail .lines { background: light-dark(#f6f8fd, #121c3f); }
+.how-trail .lines.new { border-color: light-dark(#d99a00, #ffc83a); background: light-dark(#fffaeb, #221f2c); }
+.how-trail > .asked { margin-top: 0; }
 :is(.both p, .same p, .record) code { font: 600 0.92em 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; white-space: nowrap; }
 .record code { display: block; }
 .board :is(.under, .same p) { text-wrap: pretty; }
@@ -150,6 +172,7 @@ h1 { isolation: isolate; }
   .same { grid-template-columns: 0.9fr 1fr; }
   .kept { grid-template-columns: minmax(max-content, 0.9fr) 1fr; } /* the table gets the room that its rows need */
   .both { grid-template-columns: 1fr 1fr; padding-block: 1.6rem; }
+  .codes { grid-template-columns: 1fr 1fr; }
 }
 
 /* what is built from what */
@@ -172,7 +195,7 @@ h1 { isolation: isolate; }
 /* The story in 3D at the top of the page. It stands still in the window while a reader scrolls through its section, and its words come and go. */
 .stage > :is(canvas, .tells, .isles, .scroll-on, .parts) { display: none; }
 .flies .stage > .run { display: none; }
-.flies .story { --beside: 0; position: relative; height: 1558svh; overflow: visible; }
+.flies .story { --beside: 0; position: relative; height: 1872svh; overflow: visible; }
 .flies .stage { position: sticky; top: var(--bar, 4rem); display: block; max-width: none; height: calc(100lvh - var(--bar, 4rem)); margin: 0; padding: 0; overflow: clip; }
 .flies .stage > canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; opacity: 0; transition: opacity 0.7s; }
 .flies [data-ready] .stage > canvas { opacity: 1; }
@@ -199,6 +222,8 @@ h1 { isolation: isolate; }
 .isles a.on { opacity: 1; visibility: visible; pointer-events: auto; }
 .isles .middle { border-color: #1d2a5c; background: #ffc83a; color: #1a1400; }
 .isles .middle::before { inset: 0; }
+/* in a small window the islands stand close together, and nobody may press the name of one and come to another */
+@media (max-height: 43.75rem), (max-width: 23.75rem) { .isles a:not(.middle)::before { inset: -1.5rem -0.1rem -0.1rem; } }
 .isles a:hover { background: #ffe07a; color: #1d2a5c; }
 .isles small { display: block; font-size: 0.76em; font-weight: 550; }
 
@@ -212,14 +237,15 @@ h1 { isolation: isolate; }
 .parts .past i { border-color: var(--blue); background: var(--blue); }
 .parts [aria-current] i { scale: 1.45; border-color: var(--red); background: var(--red); }
 .parts .over { flex: none; padding: 0.5rem 0.4rem 0.5rem 0.6rem; color: var(--soft); font-size: 0.9rem; font-weight: 600; }
-.flies .scroll-on { position: absolute; z-index: 3; right: clamp(1rem, 4vw, 3rem); bottom: calc(100lvh - 100svh + 0.7rem); display: grid; justify-items: center; gap: 0.2rem; padding: 0.35rem 0.6rem; border-radius: 0.6rem; background: color-mix(in srgb, var(--paper) 88%, transparent); color: var(--red); font-size: 1.5rem; line-height: 1; text-decoration: none; opacity: 0; transition: opacity 0.3s; animation: nods 1.7s ease-in-out 6; }
+.flies .scroll-on { position: absolute; z-index: 3; right: clamp(1rem, 4vw, 3rem); bottom: calc(100lvh - 100svh + 0.7rem); display: grid; justify-items: center; gap: 0.2rem; padding: 0.35rem 0.6rem; border-radius: 0.6rem; background: color-mix(in srgb, var(--paper) 88%, transparent); color: var(--red); font-size: 1.5rem; line-height: 1; text-decoration: none; opacity: 0; pointer-events: none; transition: opacity 0.3s; animation: nods 1.7s ease-in-out 6; }
 .flies:not(.moves) .scroll-on { animation: none; }
-.flies [data-part='0'] .scroll-on { opacity: 1; }
+.flies [data-part='0'] .scroll-on { opacity: 1; pointer-events: auto; }
 .scroll-on .down { width: 1.5rem; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
 @keyframes nods { 50% { translate: 0 0.45rem; } }
 
 @media (max-width: 26rem) { .flies .parts { padding: 0 0.35rem; } .parts .over { padding-inline: 0.3rem; } }
 @media (max-width: 22rem) { .parts .over { font-size: 0.8rem; } }
+@media (orientation: landscape) { .isles br { display: none; } }
 @media (orientation: portrait) { .flies .scroll-on { bottom: calc(100lvh - 100svh + 3.3rem); right: 1.1rem; } .isles small { display: none; } }
 @media (orientation: portrait) and (max-width: 23.75rem), (orientation: portrait) and (max-height: 43.75rem) { .isles a { padding: 0.05rem 0.35rem 0.1rem; border-width: 1.5px; font-size: 0.7rem; } }
 @media (orientation: landscape) and (max-height: 24rem) { .flies .isles a { padding: 0 0.3rem 0.05rem; border-width: 1.5px; font-size: 0.6rem; } .flies .ends .parts { scale: 0.62; } }

@@ -1,5 +1,5 @@
 {
-  "madeBy": "record/trail.mjs",
+  "madeBy": "record/desk/run.mjs",
   "buttons": {
     "open-order": "Open order",
     "see-photos": "See photos",
@@ -10,7 +10,11 @@
     "button": "send-voucher",
     "by": "agent",
     "ok": false,
-    "reason": "GUARD_FAILED",
+    "offered": [
+      "open-order",
+      "see-photos",
+      "write-note"
+    ],
     "needs": [
       [
         "answer",
@@ -100,5 +104,20 @@
         "voucher": "10 euros"
       }
     ]
+  },
+  "twoWays": {
+    "button": "write-note",
+    "by": [
+      "user",
+      "agent"
+    ],
+    "ran": 2
+  },
+  "withoutTrail": {
+    "order": "A-17",
+    "answer": "No refund",
+    "photos": 2,
+    "note": "Good customer",
+    "voucher": "10 euros"
   }
 }

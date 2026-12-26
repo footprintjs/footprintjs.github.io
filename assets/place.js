@@ -1,6 +1,6 @@
 /**
  * A reader who turns the phone stays at the line they were reading. The page gets another length then, and a browser
- * may only keep the distance to its top. A story in 3D that is as long as 15 windows makes the difference very large:
+ * may only keep the distance to its top. A story in 3D that is as long as 19 windows makes the difference very large:
  * the reader would land in another part of the page.
  */
 

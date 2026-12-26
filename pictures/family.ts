@@ -58,10 +58,10 @@ export function family(follow: Moves, away: number, ends: number): { readonly be
   const button = ([a, b]: Spot) => `<rect class="step" x="${a - 11}" y="${b - 6}" width="22" height="12" rx="2.4"/>`;
   const app = `<g transform="translate(${x} ${y})"><g ${follow(new Track({ o: 0, s: 0.6 }).to(opens, 0.45, { o: 1, s: 1 }, 'back').to(ends, 0.35, gone))}><path class="face" d="${line(closed([[-WIDE, -HIGH], [WIDE, -HIGH], [WIDE, HIGH], [-WIDE, HIGH]], 5), 6, 0.8)}Z"/><path class="ink thin" d="${line([[-WIDE, -17], [WIDE, -17]], 4, 0.6)}"/>${BUTTONS.map(button).join('')}<g transform="scale(.5)" class="walks">${feet(WANDERS.replace(/-?[\d.]+/g, (n) => String(Number(n) * 2)), 15, 0.9, opens + 0.35, 0.09)}</g></g></g>`;
 
-  const pills = Object.values(MIDDLES).map(({ id, name }) => {
+  const pills = Object.values(MIDDLES).map(({ id, lines }) => {
     const [a, b] = MIDDLE[id];
-    const half = name.length * 3.35 + 9;
-    return `<g transform="translate(${a} ${b + 56})"><g class="middle" ${follow(new Track({ o: 0, y: -6 }).to(away + COMES[id], 0.5, { o: 1, y: 0 }).to(ends, 0.35, gone))}><rect x="${-half}" y="-11" width="${2 * half}" height="22" rx="11"/><text y="4.500">${name}</text></g></g>`;
+    const [half, high] = [Math.max(...lines.map((one) => one.length)) * 3.35 + 9, 11 + (lines.length - 1) * 7.5];
+    return `<g transform="translate(${a} ${b + 56})"><g class="middle" ${follow(new Track({ o: 0, y: -6 }).to(away + COMES[id], 0.5, { o: 1, y: 0 }).to(ends, 0.35, gone))}><rect x="${-half}" y="${-high}" width="${2 * half}" height="${2 * high}" rx="11"/>${lines.map((one, i) => `<text y="${4.5 + (i - (lines.length - 1) / 2) * 15}">${one}</text>`).join('')}</g></g>`;
   }).join('');
 
   // the libraries come out of their pattern

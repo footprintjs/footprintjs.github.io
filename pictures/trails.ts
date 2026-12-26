@@ -1,7 +1,7 @@
 /** Drawings about the two patterns: work that has a plan and work that has none, and what both are made for. */
 import { closed, line, type Spot } from './kit/hand.ts';
 import { FOOT, Pen, prints, robot } from './pen.ts';
-import { SESSION } from './session.ts';
+import { BESIDE, SESSION } from './session.ts';
 
 /** Somebody knows the way: the steps are drawn first, and the prints follow them. */
 export function planned(): string {
@@ -30,6 +30,32 @@ export function wandering(): string {
   }
   pen.put(prints('M30 238C22 190 24 140 44 104', { kind: 'you', from: 16, gap: 19 }) + prints('M152 100C190 128 196 60 232 78', { kind: 'you', from: 22, gap: 19 }) + prints('M340 92C372 130 330 146 268 138C210 132 236 190 168 198', { kind: 'you', from: 27, gap: 19 }), false);
   return pen.put(prints('M374 246C378 214 366 200 336 192', { kind: 'agent', from: 38, gap: 19 })).done([400, 264], 'The window of an app with four buttons: open order, see photos, write note, send voucher. Blue footprints wander from one to another, and red ones come from the other side to the last button.');
+}
+
+/** One button from near. In blue and black: the app as it was, where a click runs your function. In yellow: the three things that come beside it, with the numbers of the code below the drawing. */
+export function beside(): string {
+  const { button, runs } = BESIDE;
+  const name = SESSION.buttons[button]!;
+  const code = (text: string, [x, y]: Spot, kind: string) => `<text class="code-name ${kind}" x="${x}" y="${y}" text-anchor="middle">${text}</text>`;
+  const ring = (n: number, [x, y]: Spot) => `<circle class="ring" cx="${x}" cy="${y}" r="10.500"/><text class="number" x="${x}" y="${y + 4.7}">${n}</text>`;
+  const pen = new Pen().box([238, 78], 148, 64).draw('M92 38H384');
+  pen.put('<circle cx="106" cy="26" r="5" class="light red"/><circle cx="122" cy="26" r="5" class="light gold"/><circle cx="138" cy="26" r="5" class="light green"/>');
+  // the app as it was
+  pen.box([172, 90], 46, 27, 'way');
+  name.split(' ').forEach((word, i) => pen.words(word, [172, 86 + i * 18], 1.12));
+  pen.arrow([172, 120], [172, 187]).box([172, 218], 70, 27, 'way').put(code(`${runs}()`, [172, 223], 'mine'), true).words('your function', [172, 264], 1.1);
+  // a name, and the same function under it
+  pen.put('<path class="tag" d="M246 76H368V104H246L233 95V85Z"/><circle class="hole" cx="246" cy="90" r="3.500"/>', true).put(code(button, [310, 95], 'named'), true);
+  pen.draw('M286 105C290 172 284 214 246 219M257 211L245 219L258 226', 'new');
+  // somebody who listens and takes notes
+  pen.put('<path class="tag" d="M46 84L58 84L82 68V112L58 96L46 96Z"/>', true).draw('M94 80C99 86 99 94 94 100M105 74C113 84 113 96 105 106', 'new').draw('M52 97V155', 'new');
+  pen.box([44, 200], 36, 43).draw('M15 174H73', 'new').draw('M36 194h30', 'way').draw('M36 219h24', 'asks');
+  pen.put(print([22, 195], 90, 'you', 24, 0.95) + print([22, 220], 90, 'agent', 25, 0.95));
+  // both ways in: the arrow of a mouse, and an agent
+  pen.put('<path class="mouse" d="M196 98L196 124L202.500 118.500L207 128L212 125.500L207.500 116.500L216 116Z"/>', true);
+  pen.put(robot([350, 226], 1.55)).draw('M350 182C352 160 350 136 344 114M336 122L344 112L352 121', 'asks');
+  pen.put(ring(1, [368, 74]) + ring(2, [300, 168]) + ring(3, [32, 74]), true);
+  return pen.done([400, 276], `The window of an app with the button ${name}. From the button an arrow goes to your function, ${runs}. Three yellow things are beside it: a tag with the name ${button}, a line from the tag to the same function, and a horn that listens and takes notes: a print of a person and one of an agent. The arrow of a mouse is on the button, and a robot points at the tag.`);
 }
 
 const print = ([x, y]: Spot, turn: number, kind: string, from: number, large = 1.2) => `<g class="feet ${kind}"><g class="late" style="--i:${from}"><g transform="translate(${x} ${y}) rotate(${turn}) scale(${large})">${FOOT}</g></g></g>`;

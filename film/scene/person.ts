@@ -17,15 +17,22 @@ export function bubble(to: Object3D, { text, color = RED }: Pick<Says, 'text' | 
 
 /** What they say, and when. */
 export interface Says { readonly text: string; readonly color?: string; readonly from: number; readonly until: number }
-export interface Stay {
-  readonly at: V; readonly turn: number; readonly says: readonly Says[];
+/** Where somebody stands and how they turn, from when until when. */
+export interface Stay { readonly at: V; readonly turn: number; readonly comes: number; readonly until: number }
+/** Somebody can stand at one place after the other. Puts them where they are at this moment, or nowhere. */
+export function stands(one: Object3D, stays: readonly Stay[], t: number, large = 1): void {
+  const { at: [x, y, z], turn, comes, until } = stays.findLast((stay) => t >= stay.comes) ?? stays[0]!;
+  one.position.set(x, y, z);
+  one.rotation.y = turn;
+  size(one, pop(t, comes, until) * large);
+}
+interface Somebody {
+  readonly stays: readonly Stay[]; readonly says: readonly Says[];
   /** How far to the right of the head the words stand. */ readonly aside?: number;
-  /** When they come, and when they are gone. */ readonly comes: number; readonly until: number;
   readonly color?: string; readonly skin?: string; readonly hair?: string;
 }
-export function person(to: Object3D, { at, turn, says, aside = -0.1, comes, until, color = GOLD, skin = '#e7b48e', hair = INK }: Stay): (t: number, clock: number) => void {
-  const one = put(to, new Group(), at);
-  one.rotation.y = turn;
+export function person(to: Object3D, { stays, says, aside = -0.1, color = GOLD, skin = '#e7b48e', hair = INK }: Somebody): (t: number, clock: number) => void {
+  const one = put(to, new Group());
   const body = put(one, new Group());
   for (const x of [-0.17, 0.17]) solid(body, tube([[x, 0.75, 0], [x * 1.15, 0.36, 0.03], [x * 1.2, 0.07, 0], [x * 1.2, 0.05, 0.24]], 0.075, 14), paint(INK), [0, 0, 0], { line: 0 });
   solid(body, rod(0.52, 1.15, { top: 0.24, fine: 20 }), color, [0, 1.22, 0]);
@@ -40,7 +47,7 @@ export function person(to: Object3D, { at, turn, says, aside = -0.1, comes, unti
   weld(skull);
   const bubbles = says.map((each) => ({ from: each.from, ends: each.until, ...bubble(one, each, [0, 3.6, 0.1], aside) }));
   return (t, clock) => {
-    size(one, pop(t, comes, until) * 1.08);
+    stands(one, stays, t, 1.08);
     if (!one.visible) return;
     let lifts = 0;
     for (const { from, ends, play } of bubbles) { const there = pop(t, from, ends, 0.07); play(there); lifts = Math.max(lifts, there); }

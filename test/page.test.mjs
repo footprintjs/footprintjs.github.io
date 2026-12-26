@@ -88,6 +88,24 @@ test('every link inside the site leads somewhere', () => {
   }
 });
 
+test('every link to a file of this repository leads to a file that is there', () => {
+  const own = ['index.html', ...LIBRARIES].flatMap((path) => [...read(path).matchAll(/https:\/\/github\.com\/footprintjs\/footprintjs\.github\.io\/(?:blob|tree)\/main\/([^"#]+)/g)].map(([, file]) => file));
+  assert.ok(own.length > 4);
+  for (const file of own) assert.ok(existsSync(root + file), file);
+});
+
+test('the page says how its runs were made', () => {
+  const said = words(html);
+  assert.equal(said.split('a script pressed the buttons').length, 3);
+  assert.ok(said.includes('Somebody at another computer leaves a trail of their own.'));
+});
+
+test('a reader can move every box of code with the keys, and its name says what is in it', () => {
+  const boxes = [...html.matchAll(/<pre class="lines[^"]*"([^>]*)>/g)].map(([, says]) => says);
+  assert.ok(boxes.length > 3);
+  for (const says of boxes) assert.match(says, / tabindex="0" aria-label="[^"]+"/);
+});
+
 test('each library is on the page once, with a link', () => {
   for (const { id } of data.nodes) assert.equal(html.split(`id="card-${id}"`).length, 2, id);
   for (const { id, links } of data.nodes) assert.ok(links?.length, id);

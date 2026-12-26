@@ -17,9 +17,9 @@ import { ISLES, MIDDLES } from '../film/isles.ts';
 import { FROM, WORDS } from '../film/script.ts';
 import { FLOW, PLACES } from '../pictures/run.ts';
 import { FILES, nameOf } from '../pictures/today.ts';
-import { FOR, planned, together, wandering } from '../pictures/trails.ts';
+import { beside, FOR, planned, together, wandering } from '../pictures/trails.ts';
 import { CALLS, universe } from '../pictures/universe.ts';
-import { NAMED, NEEDS, SESSION } from '../pictures/session.ts';
+import { BESIDE, LINES, NAMED, NEEDS, SESSION } from '../pictures/session.ts';
 import { ASKED, system } from '../pictures/system.ts';
 import { TILES } from '../pictures/tiles.ts';
 import { drawnAs, figure, frames } from './figure.mjs';
@@ -63,12 +63,12 @@ const film = {
   marks: told.strokes, boxes: FLOW.boxes, places: PLACES, ran: kept.ran, behind: kept.behindTheAnswer, state: kept.state,
   files: FILES.map(({ name, kind, steps }) => ({ name, kind, steps: steps.map((id) => ({ id, name: nameOf(FLOW.boxes[id]) })) })),
   calls: CALLS.map(({ before, name }) => ({ before, name })),
-  trail: { buttons: SESSION.buttons, calls: NAMED.map(({ before, name, when }) => ({ before, name, when })), presses: SESSION.presses.map(({ button, by, wrote }) => ({ button, by, wrote })), behind: SESSION.behindTheVoucher, needs: NEEDS, inside: { button: SESSION.inside.button, boxes: SESSION.inside.boxes, ran: SESSION.inside.ran, behind: SESSION.inside.behind, state: SESSION.inside.state, rule: SESSION.inside.rule } },
+  trail: { buttons: SESSION.buttons, beside: BESIDE, twoWays: SESSION.twoWays.by, presses: SESSION.presses.map(({ button, by, wrote }) => ({ button, by, wrote })), behind: SESSION.behindTheVoucher, needs: NEEDS, inside: { button: SESSION.inside.button, boxes: SESSION.inside.boxes, ran: SESSION.inside.ran, behind: SESSION.inside.behind, state: SESSION.inside.state, rule: SESSION.inside.rule } },
 };
 if (stepsOf.length !== CALLS.length) throw new Error('A step of the flow has no line of code.');
 const tells = WORDS.map(({ title, text, from }) => `<div class="tells" data-say><p class="film-title">${byHand(title)}</p><p>${esc(text)}</p>${from ? `<p class="source">${esc(FROM[from])}</p>` : ''}</div>`).join('\n          ');
 const isles = ISLES.map(({ id, name, also, href }) => `<a href="${href}" data-isle="${id}">${esc(name)}${also ? `<small>${esc(also)}</small>` : ''}</a>`).join('')
-  + Object.values(MIDDLES).map(({ id, name, also, href }) => `<a class="middle" href="${href}" data-isle="${id}">${esc(name)}<small>${esc(also)}</small></a>`).join('');
+  + Object.values(MIDDLES).map(({ id, lines, also, href }) => `<a class="middle" href="${href}" data-isle="${id}">${lines.map(esc).join(' <br>')}<small>${esc(also)}</small></a>`).join('');
 const stops = ['Build software you can ask why', ...WORDS.map(({ title }) => title)].map((title) => `<a href="#story" data-stop aria-label="${esc(title)}"><i></i></a>`).join('');
 
 /* ── the tiles ── */
@@ -112,6 +112,10 @@ const joined = (() => {
   if (behind.join() !== 'ten,rule,points' || button !== 'send-voucher' || behindTheVoucher.join() !== 'send-voucher,open-order' || who('send-voucher') !== 'agent' || who('open-order') !== 'user' || answer !== 'No refund') throw new Error('The words about both patterns do not fit the record.');
   return `Why <code>${esc(state.voucher)}</code>? The order had ${state.points} points, and the rule is “${esc(rule)}”. And why could the agent send it? A person had opened the order, and its answer was <code>${esc(answer)}</code>.`;
 })();
+/* the lines of one button, as it was and with what comes beside it. A long line goes on in the next one, so that it can be read on a phone */
+const opened = (line) => { let deep = 0; return line.replace(/\{ | \}/g, (at) => (at === '{ ' ? `{\n${'  '.repeat(deep += 1)}` : `\n${'  '.repeat(deep -= 1)}}`)); };
+const inTwo = (line) => (line.length < 37 ? line : line.includes(' => ') ? line.replace(' => ', ' =>\n  ') : opened(line));
+const [was, added] = [LINES.was, LINES.added].map((all) => all.map(({ what, lines, mark }) => `<i>// ${esc(what)}</i>\n${lines.map((line) => esc(inTwo(line)).replace(mark || /$/, (name) => (name ? `<b>${name}</b>` : ''))).join('\n')}`).join('\n\n'));
 const dots = (xs) => xs.map((x) => `<circle cx="${x}" cy="28" r="5.5"/>`).join('');
 const slots = {
   jsonld: structured(data, page),
@@ -126,7 +130,7 @@ const slots = {
   draw: STEPS.draw(), build: STEPS.build(), runs: STEPS.run(), ask: STEPS.ask(),
   code: CALLS.map(({ before, name }) => `${before.startsWith('.') ? '  ' : ''}${esc(before)}<b>${esc(name)}</b>', …)`).join('\n'),
   // the other pattern: its two drawings, the code of the buttons, and what each press left
-  planned: planned(), wandering: wandering(), together: together(), joined, understand: FOR.understand(), better: FOR.build(), debug: FOR.debug(), watch: FOR.watch(),
+  planned: planned(), wandering: wandering(), together: together(), joined, beside: beside(), was, added, understand: FOR.understand(), better: FOR.build(), debug: FOR.debug(), watch: FOR.watch(),
   named: NAMED.map(({ before, name, when }) => (when ? `${esc(before).replace('{ ', '{\n  ')}<b>${esc(name)}</b>',\n  ${esc(when.slice(2))}, …\n},` : `${esc(before)}<b>${esc(name)}</b>', … },`)).join('\n'),
   presses: SESSION.presses.map(({ button, by, wrote }, i) => `<tr class="${by}${SESSION.behindTheVoucher.includes(button) ? ' behind' : ''}"><td>${i + 1}</td><td>${by === 'user' ? 'Person' : 'Agent'}</td><td>${esc(SESSION.buttons[button])}</td><td>${Object.entries(wrote).map(([key, value]) => `<code>${esc(key)}: ${esc(value)}</code>`).join(' ')}</td></tr>`).join(''),
   because,
