@@ -49,9 +49,6 @@ export function glide(keys: readonly (readonly number[])[], at: number, which: n
   return (2 * u3 - 3 * u2 + 1) * a[which]! + (u3 - 2 * u2 + u) * long * pace(n - 1) + (3 * u2 - 2 * u3) * b[which]! + (u3 - u2) * long * pace(n);
 }
 
-/** Whether the story is told for a high window: then the trail lies below the flow and not beside it. The eye and the things ask the same question. */
-export const isHigh = (width: number, height: number): boolean => width <= height;
-
 /** The part of the window that the words leave free, in pixels. */
 export interface Room { readonly x: number; readonly y: number; readonly wide: number; readonly tall: number }
 /** At the beginning, while the story goes on, and at the end. */
@@ -59,8 +56,11 @@ export type Rooms = readonly [first: Room, later: Room, last: Room];
 export interface Eye {
   readonly camera: PerspectiveCamera;
   resize(width: number, height: number, rooms: Rooms): void;
-  /** Goes to its place, and returns what it looks at and how much is seen there. `lean` is where the mouse is, from -1 to 1. */
-  look(t: number, clock: number, lean: readonly [number, number]): { readonly at: Vector3; readonly wide: number };
+  /**
+   * Goes to its place, and returns what it looks at and how much is seen there. `lean` is where the mouse is, from -1 to 1.
+   * `high`: the story is told for a high window, so the trail lies below the flow and not beside it. The things stand where it says.
+   */
+  look(t: number, clock: number, lean: readonly [number, number]): { readonly at: Vector3; readonly wide: number; readonly high: boolean };
 }
 const OPEN = 32;
 export function eye(): Eye {
@@ -76,20 +76,21 @@ export function eye(): Eye {
       camera.aspect = w / h;
     },
     look(t, clock, [right, up]) {
-      const keys = isHigh(width, height) ? NARROW : WIDE;
+      const high = width <= height;
+      const keys = high ? NARROW : WIDE;
       const value = (which: number) => glide(keys, t, which);
       const [goes, ends] = [ease.inOut(win(0.4, 0.75, t)), ease.inOut(win(T.away, T.there, t))];
       const room = (name: keyof Room) => lerp(lerp(rooms[0][name], rooms[1][name], goes), rooms[2][name], ends);
       const half = Math.tan(MathUtils.degToRad(OPEN / 2));
       const [wide, tall] = [value(4), value(5)];
       const far = Math.max((tall / 2 / half) * (height / room('tall')), (wide / 2 / half) * (height / room('wide')));
-      const high = MathUtils.degToRad(clamp(value(6) + Math.sin(clock * 0.31) * 0.35 - up * 1.6, 1, 88));
+      const above = MathUtils.degToRad(clamp(value(6) + Math.sin(clock * 0.31) * 0.35 - up * 1.6, 1, 88));
       const around = MathUtils.degToRad(value(7) + Math.sin(clock * 0.23) * 0.5 + right * 3);
       at.set(value(1), value(2), value(3));
-      camera.position.set(at.x + Math.sin(around) * Math.cos(high) * far, at.y + Math.sin(high) * far, at.z + Math.cos(around) * Math.cos(high) * far);
+      camera.position.set(at.x + Math.sin(around) * Math.cos(above) * far, at.y + Math.sin(above) * far, at.z + Math.cos(around) * Math.cos(above) * far);
       camera.lookAt(at);
       camera.setViewOffset(width, height, width / 2 - (room('x') + room('wide') / 2), height / 2 - (room('y') + room('tall') / 2), width, height);
-      return { at, wide: Math.max(wide, tall) };
+      return { at, wide: Math.max(wide, tall), high };
     },
   };
 }

@@ -1,6 +1,6 @@
 /** Puts the world together, and draws it at one moment. */
 import { Group, PCFShadowMap, Scene, Vector3, WebGLRenderer, type Object3D } from 'three';
-import { eye, isHigh, type Rooms } from './eye.ts';
+import { eye, type Rooms } from './eye.ts';
 import { redraw, type Act } from './ink.ts';
 import { board } from './scene/board.ts';
 import { family, type Family } from './scene/family.ts';
@@ -60,18 +60,16 @@ export function open(canvas: HTMLCanvasElement, told: Told, small: boolean): Fil
   const { camera, resize, look } = eye();
   const spot = new Vector3();
   let [wide, tall] = [1, 1];
-  let high = small;
   return {
     resize(width, height, density, rooms) {
       [wide, tall] = [width, height];
-      high = isHigh(width, height);
       renderer.setPixelRatio(density);
       renderer.setSize(width, height, false);
       resize(width, height, rooms);
     },
     draw(t, clock, ink, lean) {
       redraw(clock);
-      const { at, wide: seen } = look(t, clock, lean);
+      const { at, wide: seen, high } = look(t, clock, lean);
       ground.light(at, seen, camera.position.distanceTo(at));
       const names = play(t, clock, ink, high);
       renderer.render(scene, camera);

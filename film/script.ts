@@ -40,6 +40,11 @@ export const T = {
 } as const;
 /** When the words of each part are there. The first pair is the heading. */
 export const SAYS: readonly (readonly [from: number, until: number])[] = [[-1, 0.42], [0.68, 1.52], [1.66, 2.56], [2.78, 3.66], [3.94, 4.84], [4.94, 5.66], [5.76, 6.58], [6.74, 7.96], [8.04, 8.8], [8.88, 10.18], [10.26, 10.92], [11, 12.56], [12.76, 15]];
+/** Which part of the story a moment belongs to, and whether its words are there. Between the words of two parts it is still the first of the two. */
+export function partOf(t: number): { readonly no: number; readonly says: boolean } {
+  const no = SAYS.findLastIndex(([from]) => t >= from);
+  return { no, says: t < SAYS[no]![1] };
+}
 /** Where the page goes to when somebody chooses a part. */
 export const STOPS = [0, 1.25, 2.45, 3.58, 4.8, 5.62, 6.54, 7.88, 8.7, 10.1, 10.86, 12.46, 13.36] as const;
 
