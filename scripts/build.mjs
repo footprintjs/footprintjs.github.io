@@ -143,7 +143,8 @@ writeFileSync(at('index.html'), html);
 /* ── styles and scripts ── */
 writeFileSync(at('home.css'), read('page/home.css') + read('pictures/kit/picture.css').replace('calc(100svh - var(--sl-nav-height) - 16px)', '88svh') + read('pictures/more.css'));
 mkdirSync(at('assets/pictures'), { recursive: true });
-for (const name of ['track', 'play']) writeFileSync(at(`assets/pictures/${name}.js`), stripTypeScriptTypes(read(`pictures/kit/${name}.ts`)).replaceAll(".ts'", ".js'").replace(/[ \t]+$/gm, '').replace(/\n{3,}/g, '\n\n'));
+const SCRIPTS = { 'assets/pictures/track.js': 'pictures/kit/track.ts', 'assets/pictures/play.js': 'pictures/kit/play.ts', 'assets/place.js': 'page/place.ts' };
+for (const [to, from] of Object.entries(SCRIPTS)) writeFileSync(at(to), stripTypeScriptTypes(read(from)).replaceAll(".ts'", ".js'").replace(/[ \t]+$/gm, '').replace(/\n{3,}/g, '\n\n'));
 writeFileSync(at('home.js'), read('page/home.js'));
 writeFileSync(at('board.css'), read('page/board.css') + read('page/film.css') + read('pictures/board.css'));
 

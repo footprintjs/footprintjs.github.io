@@ -8,7 +8,7 @@ import { FILES, nameOf } from '../pictures/today.ts';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 const read = (path) => readFileSync(root + path, 'utf8');
-const MADE = ['index.html', 'home.css', 'board.css', 'home.js', 'llms.txt', 'story/index.html', 'assets/pictures/play.js', 'assets/pictures/track.js', 'library.css', 'footprint-blueprint/index.html', 'smallbusiness-footprint/index.html'];
+const MADE = ['index.html', 'home.css', 'board.css', 'home.js', 'llms.txt', 'story/index.html', 'assets/pictures/play.js', 'assets/pictures/track.js', 'assets/place.js', 'library.css', 'footprint-blueprint/index.html', 'smallbusiness-footprint/index.html'];
 const LIBRARIES = ['footprint-blueprint/index.html', 'smallbusiness-footprint/index.html'];
 const data = JSON.parse(read('ecosystem-views.json'));
 const html = read('index.html');

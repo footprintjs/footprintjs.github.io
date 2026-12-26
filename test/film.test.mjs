@@ -144,11 +144,8 @@ test('the whole story can be read aloud, also the parts that are not there at th
   assert.doesNotMatch(readFileSync(root + 'film/play.ts', 'utf8'), /\binert\b|aria-hidden/);
 });
 
-test('one button stops all that moves by itself, and no ornament moves without an end', () => {
-  assert.match(html, /<div class="parts">\s*<button type="button" class="play" data-play-pictures hidden>/);
-  // the page keeps the answer, and the film asks for it
-  assert.match(readFileSync(root + 'home.js', 'utf8'), /\[data-play-pictures\]'\)\) button\.addEventListener\('click', \(\) => page\.classList\.toggle\('moves'/);
-  assert.match(readFileSync(root + 'film/play.ts', 'utf8'), /page\.classList\.contains\('moves'\)/);
+test('the button that stops all that moves is part of the story, and no ornament moves without an end', () => {
+  assert.match(html, /<div class="parts">\s*<button type="button" class="play" data-play-pictures hidden>/); // what it does: `visitor.test.mjs`
   const sheets = globSync('{page,pictures}/**/*.css', { cwd: root });
   assert.ok(sheets.length > 5);
   for (const sheet of sheets) for (const [names, says] of rules(sheet)) assert.doesNotMatch(says, /animation[^;]*\binfinite\b/, `${sheet}: ${names}`);

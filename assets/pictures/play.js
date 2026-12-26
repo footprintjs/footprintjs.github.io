@@ -62,7 +62,8 @@ class Player {
   }
 }
 
-export function playPictures()       {
+/** `tells` hears whether anything may move by itself: at the beginning, and when a visitor or the settings of the computer change it. */
+export function playPictures(tells                           = () => {})       {
   const buttons = document.querySelectorAll                   ('[data-play-pictures]');
   const calm = matchMedia('(prefers-reduced-motion: reduce)');
   let moves = !calm.matches;
@@ -88,6 +89,7 @@ export function playPictures()       {
   };
 
   const say = () => {
+    tells(moves);
     for (const button of buttons) {
       button.hidden = false;
       button.dataset['state'] = moves ? 'playing' : 'paused';

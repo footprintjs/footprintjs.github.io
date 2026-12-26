@@ -2,14 +2,14 @@
 import { open, type Film } from './film.ts';
 import type { Room } from './eye.ts';
 import { clamp, win } from './math.ts';
-import { SAYS, STOPS, T, type Told } from './script.ts';
+import { STOPS, T, partOf, type Told } from './script.ts';
 
 /** How long the pen draws at the beginning, and after how long without a visitor's hand everything comes to rest, in seconds. */
 const [DRAWS, RESTS] = [6.2, 40] as const;
 /** How high a name is, in pixels. */
 const NAMES = 44;
 
-export function play(root: HTMLElement): void {
+export function play(root: HTMLElement, opens = open): void {
   const one = <E extends Element>(name: string) => root.querySelector<E>(name)!;
   const [canvas, stage] = [one<HTMLCanvasElement>('canvas'), one<HTMLElement>('.stage')];
   const rail = one<HTMLElement>('.parts');
@@ -21,7 +21,7 @@ export function play(root: HTMLElement): void {
   /** Whether anything may move by itself. A visitor can stop it, here and for all pictures of the page. The story still goes with the page. */
   const lives = () => page.classList.contains('moves');
   const small = innerWidth <= innerHeight;
-  const film: Film = open(canvas, told, small);
+  const film: Film = opens(canvas, told, small);
 
   const dark = matchMedia('(prefers-color-scheme: dark)');
   const night = () => { film.night(page.dataset['theme'] ? page.dataset['theme'] === 'dark' : dark.matches); wake(); };
@@ -35,7 +35,7 @@ export function play(root: HTMLElement): void {
     const { top, height } = root.getBoundingClientRect();
     return clamp((parseFloat(getComputedStyle(stage).top) - top) / (height - stage.offsetHeight)) * T.end;
   };
-  let part = -1;
+  let [part, mark] = [-1, -1]; // whose words are there, and at which mark we are
   /** Paper behind the words, so that they can be read over everything: as much as these words need. */
   const paper = () => { const card = cards[part]; if (card) stage.style.setProperty('--words', `${card.offsetTop + card.offsetHeight}px`); };
   const show = () => {
@@ -46,11 +46,13 @@ export function play(root: HTMLElement): void {
       name.classList.toggle('on', there > 0.5);
     }
     if (!spots.length) for (const name of names.values()) name.classList.remove('on');
-    const now = SAYS.findIndex(([from, until]) => t >= from && t < until);
+    const { no, says } = partOf(t);
+    if (no !== mark) stops.forEach((stop, i) => { stop.classList.toggle('past', i <= no); if (i === no) stop.setAttribute('aria-current', 'step'); else stop.removeAttribute('aria-current'); });
+    mark = no;
+    const now = says ? no : -1;
     if (now === part) return;
     part = now;
     cards.forEach((card, i) => card.classList.toggle('on', i === now));
-    if (now >= 0) stops.forEach((stop, i) => { stop.classList.toggle('past', i <= now); if (i === now) stop.setAttribute('aria-current', 'step'); else stop.removeAttribute('aria-current'); });
     root.dataset['part'] = String(now);
     stage.classList.toggle('ends', now === cards.length - 1);
     paper();
@@ -66,7 +68,7 @@ export function play(root: HTMLElement): void {
     if (lives()) {
       clock += passed;
       if (t < 0.6) ink = clamp(ink + passed / DRAWS);
-    }
+    } else ink = 1; // who stops it while the pen draws sees the whole drawing
     for (const i of [0, 1] as const) lean[i] += (mouse[i] - lean[i]) * (1 - Math.exp(-passed * 4));
     show();
     frame = seen && !document.hidden && (moves || quiet < (lives() ? RESTS : 0)) && fixed === undefined ? requestAnimationFrame(tick) : 0;
