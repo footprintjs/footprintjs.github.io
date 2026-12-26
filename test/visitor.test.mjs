@@ -161,16 +161,19 @@ async function longPage(t) {
   });
   const header = () => ({ bottom: wide > tall ? 60 - y : 60 });
   const edge = () => Math.max(0, header().bottom);
+  /** How far the page goes until a line is over. The story is over when its end comes into the window. */
+  const way = (name) => places()[name][1] - (name === 'story' ? tall + bar - edge() : 0);
   standIn(t, { document: { documentElement: page }, get innerHeight() { return tall + bar; }, addEventListener: (name, act) => { on[name] = act; }, scrollBy: ({ top }) => { y += top; } });
   keepPlace({ getBoundingClientRect: header }, line('story'), ['title', 'first', 'hidden', 'card', 'other', 'inside'].map(line));
   const scroll = (to) => { y = to; on.scroll(); };
+  const above = (name) => y + edge() - places()[name][0];
   return {
     scroll, y: () => y,
     /** How many pixels of a line are above the edge: what is higher is under the header, or outside the window. */
-    above(name) { return y + edge() - places()[name][0]; },
-    high: (name) => places()[name][1],
-    /** Goes to where so many pixels of a line are above the edge, and stays there for a moment. */
-    read(name, pixels) { y = 9999; scroll(places()[name][0] + pixels - edge()); t.mock.timers.tick(200); },
+    above,
+    gone: (name) => above(name) / way(name),
+    /** Goes to where a line has gone this part of its way, or is so many pixels below the edge, and stays there for a moment. */
+    read(name, part, below = 0) { y = 9999; scroll(places()[name][0] + part * way(name) - below - edge()); t.mock.timers.tick(200); },
     turn(scrollsFirst) { [wide, tall] = [tall, wide]; if (scrollsFirst) scroll(y / 2); on.resize(); },
     hidesItsBar(by) { bar = by; on.resize(); },
     opens(high) { opened = high; },
@@ -178,36 +181,35 @@ async function longPage(t) {
 }
 
 test('who turns the phone stays at the line they were reading', async (t) => {
-  const { above, high, read, turn, y } = await longPage(t);
+  const { gone, read, turn, y } = await longPage(t);
   turn();
   assert.equal(y(), 0, 'at the top nothing changes');
   turn();
-  for (const [name, part] of [['story', 0], ['story', 0.4], ['story', 0.98], ['title', 0.5], ['first', 0.7], ['card', 0.2], ['inside', 0.6]]) {
-    read(name, part * high(name));
+  for (const [name, part] of [['story', 0], ['story', 0.4], ['story', 0.999], ['story', 1.02], ['title', 0.5], ['first', 0.7], ['card', 0.2], ['inside', 0.6]]) {
+    read(name, part);
     const before = y();
     turn();
-    near(above(name) / high(name), part, name);
+    near(gone(name), part, name);
     assert.ok(name === 'story' && !part ? y() === before : Math.abs(y() - before) > 5, `${name}: the page has gone there`);
     turn();
     near(y(), before, `${name}, and back`);
     turn(true);
-    near(above(name) / high(name), part, `${name}, in a browser that scrolls by itself first`);
+    near(gone(name), part, `${name}, in a browser that scrolls by itself first`);
     turn();
   }
 });
 
 test('of two cards side by side it is the first one, and between two lines it is the next one', async (t) => {
-  const { above, high, read, turn } = await longPage(t);
+  const { above, gone, read, turn } = await longPage(t);
   turn(); // now the cards stand side by side
-  read('card', 0.3 * high('card'));
+  read('card', 0.3);
   turn();
-  near(above('card') / high('card'), 0.3, 'the first card');
-  read('title', -56); // who came by a link has the title there
-  turn();
-  near(above('title'), -56, 'the title is as far below the header as before');
-  read('card', -300); // in the drawing. What is hidden is nowhere
-  turn();
-  near(above('card'), -300, 'the first card is as far below the header as before');
+  near(gone('card'), 0.3, 'the first card');
+  for (const [name, below] of [['title', 56], ['card', 300]]) { // who came by a link has the title there. Above the card is a drawing, and what is hidden is nowhere
+    read(name, 0, below);
+    turn();
+    near(above(name), -below, `${name}, as far below the header as before`);
+  }
 });
 
 test('the page never jumps because a phone hides its address bar', async (t) => {

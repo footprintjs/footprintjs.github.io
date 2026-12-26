@@ -6,6 +6,8 @@
 
 /** The place is taken when nobody has scrolled for so long, in ms. */
 const RESTS = 150;
+/** What is higher than so many windows is a story: it stands still in the window while it goes by, and is over when its end comes into the window. */
+const LONG = 4;
 
 /**
  * `bar` stays at the top of the window, and people read below it. `story` is as long as many windows, so the height of
@@ -18,8 +20,10 @@ export function keepPlace(bar         , story                    , lines        
   const layout = () => `${page.clientWidth} ${story?.offsetHeight}`;
   /** Where the page can be read from, in pixels from the top of the window. */
   const edge = () => Math.max(0, bar.getBoundingClientRect().bottom);
-  /** The first line that can be seen: which part of it is above the edge, or how many pixels it is below. */
-  let place                                                                                                      ;
+  /** How far the page goes until a line is over, in pixels. */
+  const way = (height        , at        ) => (height > LONG * innerHeight ? height - innerHeight + at : height);
+  /** The first line that can be seen: which part of its way it has gone, or how many pixels it is below the edge. */
+  let place                                                                                                     ;
   const take = () => {
     const [at, laid] = [edge(), layout()];
     place = undefined;
@@ -27,7 +31,7 @@ export function keepPlace(bar         , story                    , lines        
       const { top, bottom, height } = line.getBoundingClientRect();
       // of two lines inside each other it is the inner one. What is hidden has its end at 0
       if (bottom <= at || (place && !place.line.contains(line))) continue;
-      place = { line, above: Math.max(0, at - top) / height, below: Math.max(0, top - at), laid };
+      place = { line, gone: Math.max(0, at - top) / way(height, at), below: Math.max(0, top - at), laid };
     }
   };
   let rests                                           ;
@@ -36,7 +40,8 @@ export function keepPlace(bar         , story                    , lines        
     const laid = layout();
     if (!place || place.laid === laid) return;
     place.laid = laid;
+    const at = edge();
     const { top, height } = place.line.getBoundingClientRect();
-    scrollBy({ top: top + height * place.above - place.below - edge(), behavior: 'instant' });
+    scrollBy({ top: top + way(height, at) * place.gone - place.below - at, behavior: 'instant' });
   });
 }
