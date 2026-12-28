@@ -36,14 +36,14 @@ Here is the code.
 00:00:29.631 --> 00:00:31.897
 Each step is a small function with a name.
 
-00:00:33.122 --> 00:00:34.808
+00:00:34.522 --> 00:00:36.208
 Each step leaves what it wrote.
 
-00:00:35.321 --> 00:00:38.028
+00:00:36.721 --> 00:00:39.428
 The total, the tier, and the day, in this order.
 
-00:00:40.191 --> 00:00:41.875
+00:00:41.591 --> 00:00:43.275
 That is step by step.
 
-00:00:42.811 --> 00:00:45.597
+00:00:44.211 --> 00:00:46.997
 One step hands over to the next, and you can read the whole way.
