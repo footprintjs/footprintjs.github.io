@@ -9,35 +9,35 @@ Its notes were in its memory.
 00:00:05.343 --> 00:00:06.304
 So they are gone too.
 
-00:00:07.571 --> 00:00:11.337
+00:00:08.971 --> 00:00:12.737
 In footprintjs, each step can go to a file as soon as it is done.
 
-00:00:12.701 --> 00:00:14.987
+00:00:14.501 --> 00:00:16.787
 The first step is done, and goes to the file.
 
-00:00:15.741 --> 00:00:17.847
+00:00:17.541 --> 00:00:19.647
 The second step is done, and goes to the file.
 
-00:00:18.582 --> 00:00:19.924
+00:00:20.382 --> 00:00:21.724
 Then the program is killed.
 
-00:00:22.733 --> 00:00:23.635
+00:00:24.733 --> 00:00:25.635
 Here is the code.
 
-00:00:24.272 --> 00:00:25.615
+00:00:26.272 --> 00:00:27.615
 One line names the file.
 
-00:00:26.411 --> 00:00:28.776
+00:00:28.411 --> 00:00:30.776
 And one line reads it, also after a crash.
 
-00:00:30.722 --> 00:00:31.805
+00:00:32.922 --> 00:00:34.005
 We killed it for this film.
 
-00:00:32.441 --> 00:00:34.868
+00:00:34.641 --> 00:00:37.068
 And the file still has both steps, and what they wrote.
 
-00:00:37.391 --> 00:00:39.497
+00:00:39.591 --> 00:00:41.697
 That is a record that outlives the program.
 
-00:00:40.111 --> 00:00:42.218
+00:00:42.311 --> 00:00:44.418
 You can read every step that reached the file.

@@ -30,14 +30,14 @@ Here is the code.
 00:00:27.711 --> 00:00:30.377
 One line: three attempts, and a longer wait each time.
 
-00:00:31.841 --> 00:00:33.546
+00:00:32.941 --> 00:00:34.646
 The failed tries are in the record too.
 
-00:00:34.181 --> 00:00:37.168
+00:00:35.281 --> 00:00:38.268
 You see each one, why it failed, and how long it waited.
 
-00:00:39.112 --> 00:00:40.657
+00:00:40.212 --> 00:00:41.757
 That is try again.
 
-00:00:41.211 --> 00:00:43.737
+00:00:42.311 --> 00:00:44.838
 You set the limit, and every try is in the record.

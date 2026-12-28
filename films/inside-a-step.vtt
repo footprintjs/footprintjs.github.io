@@ -33,11 +33,11 @@ For the rest there are a few helpers.
 00:00:29.412 --> 00:00:30.877
 They all begin with a dollar sign.
 
-00:00:32.300 --> 00:00:36.628
+00:00:33.300 --> 00:00:37.628
 And what you write this way is in the record, without one line of logging in your steps.
 
-00:00:38.512 --> 00:00:40.156
+00:00:39.512 --> 00:00:41.156
 That is what you do inside a step.
 
-00:00:40.811 --> 00:00:43.218
+00:00:41.811 --> 00:00:44.218
 You write plain code, and the record comes with it.
